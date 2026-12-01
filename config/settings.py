@@ -64,11 +64,6 @@ INSTALLED_APPS = [
     "apps.audit.apps.AuditConfig",
 ]
 
-# Optional migration/regression boundary. New edital runtime is independent.
-ENABLE_LEGACY_IMPORT = os.getenv("ENABLE_LEGACY_IMPORT", "true").lower() == "true"
-if ENABLE_LEGACY_IMPORT:
-    INSTALLED_APPS.append("apps.legacy_import")
-
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     # Serve arquivos estáticos em produção (DEBUG=False), inclusive no serverless.
