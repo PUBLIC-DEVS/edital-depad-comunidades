@@ -233,17 +233,20 @@ def section_action(request, edital_id, section, object_id, action):
                 action="CONFIG_DELETE",
                 metadata={"edital_id": edital.pk},
             )
+            success_message = "Item removido da configuração."
         elif action == "desativar" and hasattr(obj, "active"):
             obj.active = False
             EditalConfigurationService.save(obj, request.user)
+            success_message = "Item desativado."
         elif action in {"up", "down"} and isinstance(obj, (Requirement, RequirementCheck)):
             EditalConfigurationService.reorder(obj, action, request.user)
+            success_message = "Ordem atualizada."
         else:
             raise ValidationError("Operação inválida.")
     except ValidationError as exc:
         messages.error(request, "; ".join(exc.messages))
     else:
-        messages.success(request, "Operação realizada com sucesso.")
+        messages.success(request, success_message)
     return redirect("edital-section", edital_id=edital.pk, section=section)
 
 
@@ -257,7 +260,7 @@ def edital_publish(request, edital_id):
     except ValidationError as exc:
         messages.error(request, "; ".join(exc.messages))
     else:
-        messages.success(request, "Edital publicado com sucesso!")
+        messages.success(request, "Edital publicado com sucesso.")
     return redirect("edital-detail", edital_id=edital.pk)
 
 
@@ -305,7 +308,7 @@ def edital_status(request, edital_id):
     except ValidationError as exc:
         messages.error(request, "; ".join(exc.messages))
     else:
-        messages.success(request, "Status do edital atualizado com sucesso!")
+        messages.success(request, "Status do edital atualizado com sucesso.")
     return redirect("edital-detail", edital_id=edital.pk)
 
 
