@@ -275,7 +275,7 @@ class TestEvaluationWorkspaceIntegration:
         assert '<details class="document-details" open>' in html
         assert f'id="check-card-{cr.pk}"' in html
         assert f'href="#check-card-{cr.pk}"' in html
-        assert "1.1 Requerimento — Assinatura" in html
+        assert "I.1 Requerimento — Assinatura" in html
         assert 'id="analysis-footer-summary"' in html
 
         with pytest.raises(InconsistentEvaluationError, match=r"1\.1 Assinatura"):

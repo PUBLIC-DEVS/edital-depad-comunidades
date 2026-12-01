@@ -283,8 +283,8 @@ def test_2026_anexo_iii_and_document_counts(domain, status, expected):
     domain["sub"].edital = edital
     domain["sub"].save()
     evaluation = EvaluationService.start_evaluation(domain["sub"], domain["analyst"])
-    assert edital.requirements.filter(active=True).count() == 14
-    assert evaluation.check_results.count() == 23
+    assert edital.requirements.filter(active=True).count() == 13
+    assert evaluation.check_results.count() == 22
     payloads = [
         {
             "check_result_id": cr.pk,
@@ -379,8 +379,8 @@ def test_workspace_23_checks_uses_bounded_queries(client, domain):
     with CaptureQueriesContext(connection) as queries:
         response = client.get(reverse("evaluation-workspace", args=[domain["sub"].pk]))
     assert response.status_code == 200
-    assert len(response.context["document_sections"]) == 14
-    assert response.context["assessment"].total_checks == 23
+    assert len(response.context["document_sections"]) == 13
+    assert response.context["assessment"].total_checks == 22
     assert len(queries) <= 20, [q["sql"] for q in queries]
     html = response.content.decode()
     assert 'value="NAO_ENVIADO"' not in html

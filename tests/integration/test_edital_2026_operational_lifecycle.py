@@ -25,8 +25,8 @@ def test_edital_2026_operational_lifecycle_without_workbook(client):
 
     client.force_login(admin)
     edital, program, municipality = configure_2026_through_http(client)
-    assert edital.requirements.filter(active=True).count() == 14
-    assert RequirementCheck.objects.filter(requirement__edital=edital, active=True).count() == 23
+    assert edital.requirements.filter(active=True).count() == 13
+    assert RequirementCheck.objects.filter(requirement__edital=edital, active=True).count() == 22
     assert (
         RequirementValidationRule.objects.filter(
             requirement_check__requirement__edital=edital, active=True
@@ -75,7 +75,8 @@ def test_edital_2026_operational_lifecycle_without_workbook(client):
                 "institution_name": name,
                 "institution_address": "Rua de teste, 10",
                 "institution_postal_code": "01000-000",
-                "municipality_ibge": municipality.ibge_code,
+                "municipality_name": municipality.name,
+                "municipality_uf": municipality.state,
                 "vagas_femininas": female,
                 "vagas_masculinas": male,
                 "vagas_maes_nutrizes": mothers,
@@ -227,5 +228,5 @@ def test_edital_2026_operational_lifecycle_without_workbook(client):
         AuditEvent.objects.filter(
             entity_type="CheckResult", action="FIELD_CHANGE", field="status"
         ).count()
-        == 46
+        == 44
     )

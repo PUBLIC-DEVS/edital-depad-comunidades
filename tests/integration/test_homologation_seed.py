@@ -32,8 +32,8 @@ def seeded(settings):
 
 def test_seed_provides_documentary_structure_and_representative_scenarios(seeded):
     assert Edital.objects.filter(status="ACTIVE").count() == 1
-    assert seeded.requirements.count() == 14
-    assert RequirementCheck.objects.filter(requirement__edital=seeded).count() == 23
+    assert seeded.requirements.count() == 13
+    assert RequirementCheck.objects.filter(requirement__edital=seeded).count() == 22
     assert list(seeded.requirements.values_list("code", flat=True)) == [
         d["code"] for d in DOCUMENTS_2026
     ]
@@ -47,7 +47,7 @@ def test_seed_provides_documentary_structure_and_representative_scenarios(seeded
     assert partial.status == "DRAFT"
     assert partial.check_results.exclude(status="EM_BRANCO").count() == 17
     new = Evaluation.objects.get(submission__processo_sei="HOMOLOG-2026-003")
-    assert new.check_results.filter(status="EM_BRANCO").count() == 23
+    assert new.check_results.filter(status="EM_BRANCO").count() == 22
     review = Review.objects.get(submission__processo_sei="HOMOLOG-2026-004")
     assert review.status == "PENDING"
     assert review.submission.workflow_status == "PENDING_REVIEW"

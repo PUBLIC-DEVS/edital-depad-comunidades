@@ -221,17 +221,6 @@ DOCUMENTS_2026 = (
             }
         ],
     },
-    {
-        "code": "RELATORIO_FOTOGRAFICO",
-        "name": "Relatório fotográfico",
-        "section": "Projeto e estrutura",
-        "checks": [
-            {
-                "code": "FOTOS_UNIDADE",
-                "name": "Relatório fotográfico atualizado da unidade de acolhimento",
-            }
-        ],
-    },
 )
 
 

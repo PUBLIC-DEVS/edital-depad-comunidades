@@ -14,6 +14,7 @@ from apps.editais.operational import operational_edital_required
 from apps.evaluations.assessment import blocking_results, definition_rows
 from apps.evaluations.models import CheckResult
 from apps.evaluations.validation_rules import ValidationRuleEvaluator
+from apps.numbering import to_roman
 from apps.reviews.forms import DiligenceCreateForm, DiligenceResponseForm, ReviewConcludeForm
 from apps.reviews.models import Diligence, Review
 from apps.reviews.services import ReviewService
@@ -103,7 +104,7 @@ def review_detail_view(request: HttpRequest, review_id: int) -> HttpResponse:
             req.pk,
             {
                 "requirement": req,
-                "number": len(sections) + 1,
+                "number": to_roman(len(sections) + 1),
                 "checks": [],
                 "has_attention": False,
                 "has_matriz_filial": False,

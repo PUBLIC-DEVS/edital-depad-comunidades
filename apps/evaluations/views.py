@@ -23,6 +23,7 @@ from apps.evaluations.forms import CheckResultForm
 from apps.evaluations.models import Evaluation
 from apps.evaluations.services import EvaluationService, InconsistentEvaluationError
 from apps.evaluations.validation_rules import ValidationRuleEvaluator
+from apps.numbering import to_roman
 from apps.submissions.models import Submission
 from apps.submissions.services.validation import SubmissionAnomalyDetector
 
@@ -305,7 +306,8 @@ def workspace_context(request, evaluation, bound_forms=None):
     counts = {"ATENDE": 0, "NAO_ATENDE": 0, "NAO_APLICAVEL": 0, "EM_BRANCO": 0, "NAO_ENVIADO": 0}
     for requirement, definition, result in rows:
         section = sections.setdefault(
-            requirement.pk, {"requirement": requirement, "number": len(sections) + 1, "checks": []}
+            requirement.pk,
+            {"requirement": requirement, "number": to_roman(len(sections) + 1), "checks": []},
         )
         if result:
             item_number = f"{section['number']}.{len(section['checks']) + 1}"

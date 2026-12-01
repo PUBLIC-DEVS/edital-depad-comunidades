@@ -43,7 +43,7 @@ SYNTHETIC_CNPJS = (
 )
 SCENARIOS = (
     ("Sem distribuição", "G1", "received"),
-    ("Análise parcial 17 de 23", "G2", "partial"),
+    ("Análise parcial 17 de 22", "G2", "partial"),
     ("Análise nova", "G3", "new"),
     ("Revisão pendente", "G1", "review"),
     ("Apta G1", "G1", "apt"),
@@ -181,7 +181,7 @@ class Command(BaseCommand):
             metadata={"dataset_version": DATASET_VERSION},
         )
         self.stdout.write(
-            self.style.SUCCESS("Homologação criada: 8 processos, 14 blocos, 23 critérios.")
+            self.style.SUCCESS("Homologação criada: 8 processos, 13 blocos, 22 critérios.")
         )
         self.print_access()
 

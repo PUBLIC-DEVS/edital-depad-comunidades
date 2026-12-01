@@ -72,20 +72,29 @@ class SubmissionIntakeForm(forms.ModelForm):
             attrs={"class": "form-input", "placeholder": "00000-000", "autocomplete": "postal-code"}
         ),
     )
-    municipality_ibge = forms.CharField(
+    municipality_name = forms.CharField(
         required=False,
-        max_length=7,
-        label="Código IBGE do Município de Execução",
-        help_text="Código IBGE de 7 dígitos do município de execução (deve estar cadastrado na base).",
+        max_length=150,
+        label="Município de Execução",
         widget=forms.TextInput(
             attrs={
                 "class": "form-input",
-                "placeholder": "Ex.: 5300108",
-                "inputmode": "numeric",
-                "maxlength": "7",
-                "pattern": r"\d{7}",
+                "placeholder": "Ex.: Brasília",
+                "autocomplete": "address-level2",
+            }
+        ),
+    )
+    municipality_uf = forms.CharField(
+        required=False,
+        max_length=2,
+        label="UF",
+        widget=forms.TextInput(
+            attrs={
+                "class": "form-input uppercase",
+                "placeholder": "Ex.: DF",
+                "maxlength": "2",
+                "autocapitalize": "characters",
                 "autocorrect": "off",
-                "autocapitalize": "off",
                 "spellcheck": "false",
             }
         ),
@@ -188,10 +197,11 @@ class SubmissionIntakeForm(forms.ModelForm):
                 institution_phone=self.instance.institution.contact_phone,
                 institution_address=self.instance.institution.address,
                 institution_postal_code=self.instance.institution.postal_code,
-                municipality_ibge=(
-                    self.instance.municipality.ibge_code
-                    if self.instance.municipality_id and self.instance.municipality.ibge_code
-                    else ""
+                municipality_name=(
+                    self.instance.municipality.name if self.instance.municipality_id else ""
+                ),
+                municipality_uf=(
+                    self.instance.municipality.state if self.instance.municipality_id else ""
                 ),
                 received_date=self.instance.received_date,
                 received_time=(
@@ -214,24 +224,31 @@ class SubmissionIntakeForm(forms.ModelForm):
     def clean_institution_postal_code(self):
         return normalize_postal_code(self.cleaned_data.get("institution_postal_code", ""))
 
-    def clean_municipality_ibge(self):
-        code = (self.cleaned_data.get("municipality_ibge") or "").strip()
-        if not code:
-            # Vazio: no cadastro novo não há vínculo; na edição administrativa
-            # preserva o município já vinculado (ex.: legado sem código IBGE).
-            if not self.instance.pk:
-                self.instance.municipality = None
-            return code
-        if not (code.isdigit() and len(code) == 7):
-            raise ValidationError("Informe um código IBGE válido de 7 dígitos.")
-        municipality = Municipality.objects.filter(ibge_code=code).first()
+    def _resolve_municipality(self, name, uf):
+        """Resolve/cria o município pelo nome + UF (sem exigir código IBGE)."""
+        name = (name or "").strip()
+        uf = (uf or "").strip().upper()
+        if not name or not uf:
+            return None
+        municipality = Municipality.objects.filter(name__iexact=name, state__iexact=uf).first()
         if municipality is None:
-            raise ValidationError("Código IBGE não cadastrado na base de municípios.")
-        self.instance.municipality = municipality
-        return code
+            municipality = Municipality.objects.create(name=name, state=uf)
+        return municipality
 
     def clean(self):
         cleaned_data = super().clean()
+
+        muni_name = cleaned_data.get("municipality_name")
+        muni_uf = cleaned_data.get("municipality_uf")
+        if muni_name and muni_uf:
+            self.instance.municipality = self._resolve_municipality(muni_name, muni_uf)
+        elif muni_name and not muni_uf:
+            self.add_error("municipality_uf", "Informe a UF do município.")
+        elif muni_uf and not muni_name:
+            self.add_error("municipality_name", "Informe o município.")
+        elif not self.instance.pk:
+            self.instance.municipality = None
+
         r_date = cleaned_data.get("received_date")
         r_time = cleaned_data.get("received_time")
         r_at = cleaned_data.get("received_at")

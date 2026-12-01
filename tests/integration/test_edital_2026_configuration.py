@@ -51,9 +51,9 @@ def edital_2026(db):
 @pytest.mark.django_db
 def test_2026_template_fingerprint_and_conditional_check(edital_2026):
     edital = edital_2026["edital"]
-    assert configuration_fingerprint() == {"requirements": 14, "checks": 23}
-    assert edital.requirements.filter(active=True).count() == 14
-    assert sum(req.checks.filter(active=True).count() for req in edital.requirements.all()) == 23
+    assert configuration_fingerprint() == {"requirements": 13, "checks": 22}
+    assert edital.requirements.filter(active=True).count() == 13
+    assert sum(req.checks.filter(active=True).count() for req in edital.requirements.all()) == 22
     proof = edital.requirements.get(code="ANEXO_III").checks.get(code="COMPROVACAO_AUTODECLARADA")
     assert proof.required
     assert "NAO_APLICAVEL" in proof.allowed_statuses
@@ -304,7 +304,7 @@ def test_seed_command_creates_unpublished_excel_independent_base():
     edital = Edital.objects.get(number="2026-SEED-TEST", year=2026)
     assert edital.status == Edital.Status.DRAFT
     assert edital.validation_reference_date is None
-    assert edital.requirements.filter(active=True).count() == 14
+    assert edital.requirements.filter(active=True).count() == 13
     assert AuditEvent.objects.filter(
         actor=admin,
         entity_type="Edital",
