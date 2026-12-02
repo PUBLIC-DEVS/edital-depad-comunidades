@@ -335,6 +335,7 @@ class EvaluationService:
         )
         cls.enforce_edit(evaluation, actor)
         from apps.evaluations.assessment import definition_rows, is_required, status_rules
+        from apps.numbering import to_roman
 
         rows = definition_rows(evaluation)
         assessment = cls.calculate_assessment(evaluation, rows=rows)
@@ -346,7 +347,7 @@ class EvaluationService:
                 if req.pk not in seen_reqs:
                     seen_reqs[req.pk] = {"num": len(seen_reqs) + 1, "count": 0}
                 seen_reqs[req.pk]["count"] += 1
-                item_num = f"{seen_reqs[req.pk]['num']}.{seen_reqs[req.pk]['count']}"
+                item_num = f"{to_roman(seen_reqs[req.pk]['num'])}.{seen_reqs[req.pk]['count']}"
                 status = result.status if result else "EM_BRANCO"
                 accepted, failures = status_rules(definition)
                 if is_required(req, definition) and (

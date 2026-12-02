@@ -278,5 +278,5 @@ class TestEvaluationWorkspaceIntegration:
         assert "I.1 Requerimento — Assinatura" in html
         assert 'id="analysis-footer-summary"' in html
 
-        with pytest.raises(InconsistentEvaluationError, match=r"1\.1 Assinatura"):
+        with pytest.raises(InconsistentEvaluationError, match=r"I\.1 Assinatura"):
             EvaluationService.conclude_evaluation(eval_obj, actor=analyst_a)
