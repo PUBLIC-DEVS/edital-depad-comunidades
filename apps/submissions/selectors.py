@@ -1,11 +1,11 @@
 """Spreadsheet-like operational list shared by home and process distribution."""
 
 from django.core.paginator import Paginator
-from django.db.models import Prefetch, Q
+from django.db.models import Count, Prefetch, Q
 
 from apps.accounts.models import User
 from apps.accounts.permissions import RolePermissionPolicy, ScopedQuerySetSelector
-from apps.submissions.models import Assignment
+from apps.submissions.models import Assignment, ParticipationRestriction, Submission
 
 STATUS_LABELS = {
     "RECEIVED": "Recebida",
@@ -61,6 +61,20 @@ def operational_process_context(request, *, distribute=True):
     page = Paginator(qs.order_by("received_at", "processo_sei"), 25).get_page(
         request.GET.get("page")
     )
+    # Sinalização da planilha de distribuição: vermelho = contrato vigente
+    # (participação vedada, item 2.5.3), amarelo = CNPJ duplicado no edital.
+    restricted_cnpjs = set(
+        ParticipationRestriction.objects.filter(edital=edital, active=True).values_list(
+            "cnpj", flat=True
+        )
+    )
+    duplicate_cnpjs = {
+        row["institution__cnpj"]
+        for row in Submission.objects.filter(edital=edital)
+        .values("institution__cnpj")
+        .annotate(total=Count("id"))
+        .filter(total__gt=1)
+    }
     for sub in page:
         sub.operational_status = STATUS_LABELS.get(sub.workflow_status, "Registro histórico")
         sub.operational_analyst = (
@@ -69,6 +83,8 @@ def operational_process_context(request, *, distribute=True):
         sub.can_assign = sub.workflow_status in {"RECEIVED", "ASSIGNED"} and not hasattr(
             sub, "evaluation"
         )
+        sub.is_contrato_vigente = sub.institution.cnpj in restricted_cnpjs
+        sub.is_duplicate = sub.institution.cnpj in duplicate_cnpjs
     query = request.GET.copy()
     query.pop("page", None)
     query.pop("edital", None)

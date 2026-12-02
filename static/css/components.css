@@ -507,6 +507,16 @@ html,
 .operational-table tr:last-child td {border:0;}
 .operational-table tbody tr:hover {background:var(--surface-page);}
 .operational-table a:hover {text-decoration:underline;}
+/* Sinalização da planilha de distribuição: vermelho = contrato vigente, amarelo = duplicidade */
+.operational-table tbody tr.row-contrato-vigente,
+.operational-table tbody tr.row-contrato-vigente:hover {background:var(--danger-bg);}
+.operational-table tbody tr.row-contrato-vigente td:first-child {box-shadow:inset 3px 0 0 var(--danger-text);}
+.operational-table tbody tr.row-duplicidade,
+.operational-table tbody tr.row-duplicidade:hover {background:var(--warning-bg);}
+.operational-table tbody tr.row-duplicidade td:first-child {box-shadow:inset 3px 0 0 var(--warning-text);}
+.flag-chip {display:inline-block; margin-left:.4rem; padding:.05rem .45rem; border-radius:var(--radius-full); font-size:.6rem; font-weight:700; letter-spacing:.03em; text-transform:uppercase; vertical-align:middle; white-space:nowrap; border:1px solid transparent;}
+.flag-contrato-vigente {background:var(--danger-text); color:#fff; border-color:var(--danger-text);}
+.flag-duplicidade {background:var(--warning-text); color:#fff; border-color:var(--warning-text);}
 .bulk-toolbar {display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; background:var(--action-50); padding:.75rem 1rem; border-radius:.5rem;}
 .bulk-toolbar select {max-width:16rem; margin-left:auto;}
 .empty-state {padding:3rem 1.5rem; text-align:center; color:var(--text-secondary); background:var(--surface-raised); border-radius:.6rem;}
