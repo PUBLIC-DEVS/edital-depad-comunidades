@@ -11,6 +11,7 @@ from .cnpj import (
     is_matriz_cnpj,
     normalize_cnpj,
 )
+from .text import normalize_name
 
 
 class Municipality(models.Model):
@@ -26,6 +27,14 @@ class Municipality(models.Model):
         help_text="Código IBGE oficial de 7 dígitos.",
     )
     name = models.CharField(max_length=150, verbose_name="Nome do Município")
+    normalized_name = models.CharField(
+        max_length=150,
+        blank=True,
+        default="",
+        db_index=True,
+        verbose_name="Nome normalizado",
+        help_text="Nome sem acento/caixa/pontuação, usado para casamento tolerante.",
+    )
     state = models.CharField(max_length=2, verbose_name="UF", db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -41,6 +50,17 @@ class Municipality(models.Model):
                 name="unique_unresolved_municipality_name_state",
             ),
         ]
+
+    def save(self, *args, **kwargs):
+        self.normalized_name = normalize_name(self.name)
+        update_fields = kwargs.get("update_fields")
+        if (
+            update_fields is not None
+            and "name" in update_fields
+            and "normalized_name" not in update_fields
+        ):
+            kwargs["update_fields"] = list(update_fields) + ["normalized_name"]
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.name}/{self.state} ({self.ibge_code})"

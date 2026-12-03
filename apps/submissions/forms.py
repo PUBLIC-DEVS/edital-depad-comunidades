@@ -12,6 +12,7 @@ from apps.editais.models import Edital, TargetGroup
 from apps.institutions.cnpj import cnpj_validator, normalize_cnpj
 from apps.institutions.models import Institution, Municipality
 from apps.institutions.postal import normalize_postal_code
+from apps.institutions.text import normalize_name
 from apps.submissions.models import ParticipationRestriction, Submission
 from apps.submissions.services.funding import FundingRuleNotFoundError, FundingService
 
@@ -225,12 +226,21 @@ class SubmissionIntakeForm(forms.ModelForm):
         return normalize_postal_code(self.cleaned_data.get("institution_postal_code", ""))
 
     def _resolve_municipality(self, name, uf):
-        """Resolve/cria o município pelo nome + UF (sem exigir código IBGE)."""
+        """Resolve/cria o município pelo nome + UF (sem exigir código IBGE).
+
+        O casamento é tolerante a acento, caixa e pontuação (via nome normalizado),
+        de modo que "Sao Goncalo" encontre o "São Gonçalo" já cadastrado em vez de
+        criar um município novo — o que faria a entidade escapar do grupo PRONASCI.
+        """
         name = (name or "").strip()
         uf = (uf or "").strip().upper()
         if not name or not uf:
             return None
-        municipality = Municipality.objects.filter(name__iexact=name, state__iexact=uf).first()
+        norm = normalize_name(name)
+        municipality = (
+            Municipality.objects.filter(normalized_name=norm, state__iexact=uf).first()
+            or Municipality.objects.filter(name__iexact=name, state__iexact=uf).first()
+        )
         if municipality is None:
             municipality = Municipality.objects.create(name=name, state=uf)
         return municipality

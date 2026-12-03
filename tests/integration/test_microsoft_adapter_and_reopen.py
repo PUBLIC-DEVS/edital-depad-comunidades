@@ -149,8 +149,8 @@ def test_ensure_team_provisions_analysts_and_reviewers_and_binds_email_later():
     assert User.objects.filter(role=User.Role.REVISOR, is_active=True).count() == 6
 
     # Preparado para vincular o e-mail @mds.gov.br quando disponível e autenticar via Entra ID
-    call_command("ensure_team", email_mappings=["heloise=heloise.mds@mds.gov.br"])
-    heloise = User.objects.get(username="heloise")
+    call_command("ensure_team", email_mappings=["heloise.andrade=heloise.mds@mds.gov.br"])
+    heloise = User.objects.get(username="heloise.andrade")
     assert heloise.email == "heloise.mds@mds.gov.br"
     assert heloise.role == User.Role.REVISOR
 

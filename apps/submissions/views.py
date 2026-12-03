@@ -9,7 +9,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Count, Prefetch, Q
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
@@ -21,9 +21,10 @@ from apps.accounts.permissions import (
     require_role,
 )
 from apps.audit.models import AuditEvent
-from apps.editais.models import Edital
+from apps.editais.models import Edital, ProgramMunicipality
 from apps.editais.operational import operational_edital_required
 from apps.institutions.models import Municipality
+from apps.institutions.text import normalize_name
 from apps.ranking.services import ClassificationService
 from apps.submissions.forms import (
     BulkAssignmentForm,
@@ -139,6 +140,37 @@ def distribution_overview_view(request: HttpRequest) -> HttpResponse:
             "base_querystring": params.urlencode(),
         },
     )
+
+
+@login_required
+@require_role(User.Role.DISTRIBUIDOR, User.Role.COORDENADOR, User.Role.ADMINISTRADOR)
+def municipality_search_view(request: HttpRequest) -> JsonResponse:
+    """Autocomplete de municípios já cadastrados para a tela de inscrição.
+
+    Casa pelo nome normalizado (sem acento/caixa/pontuação) e sinaliza quais
+    municípios estão associados ao PRONASCI no edital informado, ajudando o
+    operador a escolher a grafia canônica em vez de digitar e criar duplicata.
+    """
+    norm = normalize_name(request.GET.get("q", ""))
+    if len(norm) < 2:
+        return JsonResponse({"results": []})
+
+    pronasci_ids: set[int] = set()
+    edital_id = request.GET.get("edital")
+    if edital_id:
+        pronasci_ids = set(
+            ProgramMunicipality.objects.filter(
+                edital_id=edital_id, program__code="PRONASCI", active=True
+            ).values_list("municipality_id", flat=True)
+        )
+
+    municipalities = Municipality.objects.filter(normalized_name__contains=norm).order_by(
+        "state", "name"
+    )[:15]
+    results = [
+        {"name": m.name, "uf": m.state, "pronasci": m.id in pronasci_ids} for m in municipalities
+    ]
+    return JsonResponse({"results": results})
 
 
 @login_required

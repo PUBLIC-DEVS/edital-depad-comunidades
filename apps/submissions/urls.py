@@ -14,6 +14,7 @@ urlpatterns = [
     path("importar-csv/", views.submission_import_csv_view, name="submission-import-csv"),
     path("distribuicoes/", views.distribution_overview_view, name="distribution-overview"),
     path("novo/", views.submission_create_view, name="submission-create"),
+    path("municipios/buscar/", views.municipality_search_view, name="municipality-search"),
     path(
         "<int:submission_id>/corrigir-cnpj/",
         views.submission_cnpj_correction_view,
