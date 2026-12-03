@@ -69,31 +69,31 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div x-data="{
-                        name: '{{ form.municipality_name.value|default:''|escapejs }}',
-                        uf: '{{ form.municipality_uf.value|default:''|escapejs }}',
-                        editalId: '{{ form.edital.value|default:'' }}',
-                        results: [],
-                        open: false,
-                        async search() {
-                            const q = (this.name || '').trim();
-                            if (q.length < 2) { this.results = []; this.open = false; return; }
-                            try {
-                                const resp = await fetch('{% url 'municipality-search' %}?q=' + encodeURIComponent(q) + '&edital=' + encodeURIComponent(this.editalId), { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
-                                const data = await resp.json();
-                                this.results = data.results || [];
-                                this.open = this.results.length > 0;
-                            } catch (e) { this.results = []; this.open = false; }
-                        },
-                        pick(r) { this.name = r.name; this.uf = r.uf; this.open = false; this.results = []; }
-                    }">
-                    <label for="{{ form.municipality_name.id_for_label }}" class="block font-semibold text-slate-700 mb-1">Município de Execução / UF:</label>
-                    <div class="flex gap-2">
-                        <div class="flex-1 relative">
+            <div x-data="{
+                    name: '{{ form.municipality_name.value|default:''|escapejs }}',
+                    uf: '{{ form.municipality_uf.value|default:''|escapejs }}',
+                    editalId: '{{ form.edital.value|default:'' }}',
+                    results: [],
+                    open: false,
+                    async search() {
+                        const q = (this.name || '').trim();
+                        if (q.length < 2) { this.results = []; this.open = false; return; }
+                        try {
+                            const resp = await fetch('{% url 'municipality-search' %}?q=' + encodeURIComponent(q) + '&edital=' + encodeURIComponent(this.editalId), { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                            const data = await resp.json();
+                            this.results = data.results || [];
+                            this.open = this.results.length > 0;
+                        } catch (e) { this.results = []; this.open = false; }
+                    },
+                    pick(r) { this.name = r.name; this.uf = r.uf; this.open = false; this.results = []; }
+                }">
+                <div class="flex gap-3 items-start">
+                    <div class="flex-1">
+                        <label for="{{ form.municipality_name.id_for_label }}" class="block font-semibold text-slate-700 mb-1">Município</label>
+                        <div class="relative">
                             <input type="text" name="{{ form.municipality_name.html_name }}" id="{{ form.municipality_name.id_for_label }}"
                                    x-model="name" @input.debounce.250ms="search()" @focus="search()" @click.away="open = false"
-                                   autocomplete="off" class="form-input" placeholder="Ex.: Brasília">
+                                   autocomplete="off" class="form-input" placeholder="Digite o município e escolha da lista">
                             <div x-show="open" x-cloak @mousedown.prevent
                                  class="absolute z-20 left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-lg max-h-56 overflow-auto text-sm">
                                 <template x-for="r in results" :key="r.name + '/' + r.uf">
@@ -104,17 +104,21 @@
                                     </button>
                                 </template>
                             </div>
-                            {{ form.municipality_name.errors }}
                         </div>
-                        <div class="w-16">
-                            <input type="text" name="{{ form.municipality_uf.html_name }}" id="{{ form.municipality_uf.id_for_label }}"
-                                   x-model="uf" maxlength="2" autocapitalize="characters" autocorrect="off" spellcheck="false"
-                                   autocomplete="off" class="form-input uppercase" placeholder="Ex.: DF">
-                            {{ form.municipality_uf.errors }}
-                        </div>
+                        {{ form.municipality_name.errors }}
                     </div>
-                    <p class="text-[11px] text-slate-500 mt-1">Escolha da lista para garantir a grafia; municípios do PRONASCI aparecem destacados.</p>
+                    <div class="w-24">
+                        <label for="{{ form.municipality_uf.id_for_label }}" class="block font-semibold text-slate-700 mb-1">UF</label>
+                        <input type="text" name="{{ form.municipality_uf.html_name }}" id="{{ form.municipality_uf.id_for_label }}"
+                               x-model="uf" maxlength="2" autocapitalize="characters" autocorrect="off" spellcheck="false"
+                               autocomplete="off" class="form-input uppercase" placeholder="UF">
+                        {{ form.municipality_uf.errors }}
+                    </div>
                 </div>
+                <p class="text-[11px] text-slate-500 mt-1">Escolha da lista para garantir a grafia; municípios do PRONASCI aparecem destacados.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="{{ form.received_date.id_for_label }}" class="block font-semibold text-slate-700 mb-1">Data de Recebimento:</label>
                     {{ form.received_date }}
