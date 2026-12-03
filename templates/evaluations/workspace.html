@@ -73,7 +73,7 @@
       <div id="check-cnpj-summary-{{ item.result.pk }}">
        {% if item.cnpj_rel and item.cnpj_rel.relation != 'MISSING_DOCUMENT' %}
        <p class="text-xs mb-3 px-2.5 py-1.5 rounded {% if item.cnpj_rel.relation == 'SAME_ROOT_MATRIZ_FILIAL' %}bg-amber-50 text-amber-900 border border-amber-200{% elif item.cnpj_rel.relation == 'DIFFERENT_ROOT' %}bg-red-50 text-red-900 border border-red-200{% else %}bg-slate-50 text-slate-700{% endif %}">
-        <strong>Análise Matriz/Filial:</strong> {{ item.cnpj_rel.summary }}
+        <strong>Conferência de CNPJ:</strong> {{ item.cnpj_rel.summary }}
        </p>
        {% endif %}
       </div>

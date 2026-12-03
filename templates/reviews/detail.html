@@ -62,9 +62,10 @@
    </span>
   </div>
   <p class="text-xs text-slate-600">
-   O requerimento (Anexo I) está vinculado ao CNPJ <strong>{{ submission.institution.formatted_cnpj }}</strong>
-   (<strong>{{ submission.institution.cnpj_hierarchy_label|default:"Unidade não identificada" }}</strong>).
-   Documentos emitidos pela Matriz (<code>/0001</code>) para Filial (ou vice-versa) com a mesma raiz de 8 dígitos são destacados abaixo para decisão da revisão.
+   Esta proposta está no CNPJ <strong>{{ submission.institution.formatted_cnpj }}</strong>
+   (<strong>{{ submission.institution.cnpj_hierarchy_label|default:"unidade não identificada" }}</strong>).
+   Para a sua decisão, destacamos abaixo os documentos emitidos por <strong>outra unidade da mesma instituição</strong>
+   (matriz e filial compartilham o começo do CNPJ) e as <strong>outras propostas da mesma organização</strong> neste edital.
   </p>
 
   {% if matriz_filial_items %}
@@ -83,7 +84,7 @@
 
   {% if related_root_submissions %}
   <div class="rounded border border-indigo-200 bg-indigo-50/70 p-3 text-xs text-indigo-950 space-y-1">
-   <p class="font-semibold">Outros requerimentos no mesmo edital com a mesma raiz de CNPJ ({{ submission.institution.formatted_cnpj_root }}):</p>
+   <p class="font-semibold">Outras propostas da mesma organização neste edital (mesmo CNPJ&#8209;raiz {{ submission.institution.formatted_cnpj_root }}):</p>
    <ul class="list-disc list-inside space-y-1">
     {% for rel_sub in related_root_submissions %}
     <li>
@@ -189,7 +190,7 @@
 
     {% if item.cnpj_rel and item.cnpj_rel.relation != 'MISSING_DOCUMENT' %}
     <div class="text-xs mb-3 px-3 py-2 rounded {% if item.cnpj_rel.relation == 'SAME_ROOT_MATRIZ_FILIAL' %}bg-amber-50 text-amber-950 border border-amber-200{% elif item.cnpj_rel.relation == 'DIFFERENT_ROOT' %}bg-red-50 text-red-950 border border-red-200{% else %}bg-slate-50 text-slate-700{% endif %}">
-     <strong>Vínculo CNPJ (Requerimento vs. Documento):</strong> {{ item.cnpj_rel.summary }}
+     <strong>Conferência de CNPJ:</strong> {{ item.cnpj_rel.summary }}
     </div>
     {% endif %}
 
