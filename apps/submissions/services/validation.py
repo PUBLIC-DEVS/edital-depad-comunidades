@@ -159,16 +159,16 @@ class SubmissionAnomalyDetector:
                 )
             )
 
-        # 4b. Faixa de vagas: Mães + Feminino >= 5
+        # 4b. Faixa de vagas: 5 <= Mães + Feminino <= 60
         soma_fem_maes = submission.vagas_femininas + submission.vagas_maes_nutrizes
-        if soma_fem_maes > 0 and soma_fem_maes < 5:
+        if soma_fem_maes > 0 and not (5 <= soma_fem_maes <= 60):
             alerts.append(
                 AnomalyAlert(
                     code="MIN_VACANCIES_FEMALE_MOTHERS",
                     severity="warning",
                     message=(
-                        f"Mães + Feminino ({soma_fem_maes}) abaixo do mínimo de referência "
-                        f"(Mães + Feminino >= 5; informado: {submission.vagas_femininas} femininas + "
+                        f"Mães + Feminino ({soma_fem_maes}) fora da faixa de referência "
+                        f"(5 <= Mães + Feminino <= 60; informado: {submission.vagas_femininas} femininas + "
                         f"{submission.vagas_maes_nutrizes} mães nutrizes)."
                     ),
                 )

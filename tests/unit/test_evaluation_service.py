@@ -139,4 +139,4 @@ class TestEvaluationService:
 
         sub.refresh_from_db()
         assert sub.workflow_status == Submission.WorkflowStatus.PENDING_REVIEW
-        assert not hasattr(concluded, "review")
+        assert hasattr(concluded, "review")

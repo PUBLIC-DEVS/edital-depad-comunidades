@@ -140,12 +140,12 @@
                 get somaFemMaes() { return (parseInt(this.fem) || 0) + (parseInt(this.maes) || 0); },
                 get numMasc() { return parseInt(this.masc) || 0; },
                 get total() { return this.somaFemMaes + this.numMasc; },
-                get warnFemMaes() { return this.somaFemMaes > 0 && this.somaFemMaes < 5; },
+                get warnFemMaes() { return this.somaFemMaes > 0 && (this.somaFemMaes < 5 || this.somaFemMaes > 60); },
                 get warnMasc() { return this.numMasc > 0 && (this.numMasc < 10 || this.numMasc > 60); }
             }">
                 <legend class="font-bold text-slate-700 uppercase tracking-wider text-[11px] mb-1">Distribuição de Vagas Solicitadas</legend>
                 <p id="vacancy-rules-hint" class="text-[11px] text-slate-500 mb-3">
-                    Faixas de referência para triagem: <strong>Mães + Feminino &ge; 5</strong> &middot; <strong>10 &le; Masculino &le; 60</strong> (valores fora da faixa geram alerta de triagem sem bloquear o cadastro).
+                    Faixas de referência para triagem: <strong>5 &le; Mães + Feminino &le; 60</strong> &middot; <strong>10 &le; Masculino &le; 60</strong> (valores fora da faixa geram alerta de triagem sem bloquear o cadastro).
                 </p>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
@@ -171,7 +171,7 @@
                     </div>
                 </div>
                 <div x-show="warnFemMaes || warnMasc" class="mt-3 p-2.5 bg-amber-50 border border-amber-300 rounded text-amber-900 text-xs space-y-1" role="status" aria-live="polite">
-                    <p x-show="warnFemMaes">&#9888; <strong>Atenção (Triagem):</strong> A soma de Mães + Feminino (<span x-text="somaFemMaes"></span>) está abaixo do mínimo de referência (&ge; 5).</p>
+                    <p x-show="warnFemMaes">&#9888; <strong>Atenção (Triagem):</strong> A soma de Mães + Feminino (<span x-text="somaFemMaes"></span>) está fora da faixa de referência (5 &le; Mães + Feminino &le; 60).</p>
                     <p x-show="warnMasc">&#9888; <strong>Atenção (Triagem):</strong> Vagas Masculinas (<span x-text="numMasc"></span>) fora da faixa de referência (10 &le; Masculino &le; 60).</p>
                 </div>
             </fieldset>
