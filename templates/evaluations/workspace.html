@@ -20,18 +20,28 @@
   </p>
  </header>
  {% if related_root_submissions or submission_alerts %}
- <section class="card p-4 bg-amber-50/70 border border-amber-200 space-y-2 text-xs text-amber-950" aria-label="Alertas de triagem e vínculo Matriz/Filial">
-  <p class="font-bold uppercase tracking-wider text-amber-900">Apoio à Conferência — Triagem &amp; Matriz/Filial</p>
+ <section class="card p-4 bg-amber-50/70 border border-amber-200 space-y-3 text-amber-950" aria-label="Alertas de triagem e vínculo Matriz/Filial">
+  <p class="font-bold uppercase tracking-wider text-amber-900 text-xs">Apoio à conferência</p>
   {% if related_root_submissions %}
-  <p>
-   <strong>Vínculo Matriz/Filial detectado no edital (Raiz {{ submission.institution.formatted_cnpj_root }}):</strong>
-   {% for rel_sub in related_root_submissions %}
-   <span class="font-mono">{{ rel_sub.processo_sei }}</span> ({{ rel_sub.institution.formatted_cnpj }} — {{ rel_sub.institution.cnpj_hierarchy_label }}){% if not forloop.last %}; {% endif %}
-   {% endfor %}
-  </p>
+  <div class="space-y-2 text-sm">
+   <p>Há <strong>{{ related_root_submissions|length }} outro(s) processo(s)</strong> neste edital com o <strong>mesmo CNPJ&#8209;raiz</strong> (<span class="font-mono">{{ submission.institution.formatted_cnpj_root }}</span>) — ou seja, da <strong>mesma organização</strong> (matriz e suas filiais).</p>
+   <p class="text-amber-900">É apenas um aviso para você conferir: confirme se são entidades distintas e se não há duplicidade na mesma vaga.</p>
+   <ul class="divide-y divide-amber-200 border border-amber-200 rounded-lg bg-white/70 overflow-hidden">
+    {% for rel_sub in related_root_submissions %}
+    <li class="px-3 py-2">
+     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+      <span class="font-mono font-semibold">{{ rel_sub.processo_sei }}</span>
+      <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold {% if rel_sub.institution.is_matriz %}bg-sky-100 text-sky-900{% else %}bg-indigo-100 text-indigo-900{% endif %}">{{ rel_sub.institution.cnpj_hierarchy_label }}</span>
+      <span class="font-mono text-xs text-slate-600">{{ rel_sub.institution.formatted_cnpj }}</span>
+     </div>
+     <div class="text-xs text-slate-600 mt-0.5">{{ rel_sub.institution.name }}</div>
+    </li>
+    {% endfor %}
+   </ul>
+  </div>
   {% endif %}
   {% for alert in submission_alerts %}
-  <p>⚠ <strong>{{ alert.label }}:</strong> {{ alert.description }}</p>
+  <p class="text-sm">⚠ <strong>{{ alert.label }}:</strong> {{ alert.description }}</p>
   {% endfor %}
  </section>
  {% endif %}
