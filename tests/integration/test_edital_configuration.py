@@ -183,7 +183,7 @@ def test_csv_intake_is_transactional_and_excel_independent(configured, client):
     EditalConfigurationService.publish(d["edital"], d["admin"])
     client.force_login(d["distributor"])
     header = "processo_sei,recebido_em,cnpj,instituicao,ibge,vagas_femininas,vagas_masculinas,vagas_maes_nutrizes,vagas_solicitadas,capacidade_total,contato_email"
-    stamp = timezone.localtime().strftime("%Y-%m-%dT%H:%M")
+    stamp = (timezone.localtime() + timedelta(minutes=5)).strftime("%Y-%m-%dT%H:%M")
     valid = f"CSV-1,{stamp},11222333000181,Entidade CSV,3550308,0,5,0,5,10,contato@csv.example"
     invalid = f"CSV-2,{stamp},00000000000353,Outra entidade,9999999,0,4,0,4,10,"
 

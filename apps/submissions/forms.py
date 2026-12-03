@@ -1,6 +1,7 @@
 """Formulários de captação e distribuição de processos."""
 
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from django import forms
 from django.conf import settings
@@ -15,6 +16,9 @@ from apps.institutions.postal import normalize_postal_code
 from apps.institutions.text import normalize_name
 from apps.submissions.models import ParticipationRestriction, Submission
 from apps.submissions.services.funding import FundingRuleNotFoundError, FundingService
+
+# Data/hora mínima de encaminhamento aceita no cadastro (início do recebimento).
+ENCAMINHAMENTO_MINIMO = datetime(2026, 12, 3, 0, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
 
 
 class SubmissionIntakeForm(forms.ModelForm):
@@ -297,6 +301,14 @@ class SubmissionIntakeForm(forms.ModelForm):
 
         if solic > (cleaned_data.get("capacidade_total") or 0):
             self.add_error("capacidade_total", "Capacidade inferior às vagas solicitadas.")
+        received_at = cleaned_data.get("received_at")
+        if received_at and received_at < ENCAMINHAMENTO_MINIMO:
+            self.add_error(
+                "received_date",
+                "O encaminhamento não pode ser anterior a "
+                f"{ENCAMINHAMENTO_MINIMO:%d/%m/%Y %H:%M} "
+                "(início do recebimento de propostas).",
+            )
         edital = cleaned_data.get("edital")
         group = cleaned_data.get("target_group_definition")
         if edital:
