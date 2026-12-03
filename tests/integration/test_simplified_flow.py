@@ -237,7 +237,7 @@ def test_validators_are_support_alerts(domain):
     evaluation.refresh_from_db()
     assert evaluation.result == "APTA"
     assert evaluation.status == "COMPLETED"
-    assert not Review.objects.exists()
+    assert Review.objects.exists()
 
 
 @pytest.mark.parametrize(

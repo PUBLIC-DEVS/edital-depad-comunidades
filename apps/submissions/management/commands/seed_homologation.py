@@ -247,6 +247,13 @@ class Command(BaseCommand):
                 actor=users["revisor"],
                 decision_notes="INAPTA — homologação sintética.",
             )
+        elif scenario == "apt":
+            review = ReviewService.claim_review(evaluation.review, users["revisor"])
+            ReviewService.conclude_review(
+                review,
+                actor=users["revisor"],
+                decision_notes="APTA — homologação sintética.",
+            )
 
     def print_access(self):
         self.stdout.write("LOCAL DEVELOPMENT ONLY — http://localhost:8000/")

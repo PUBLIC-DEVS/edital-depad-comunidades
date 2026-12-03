@@ -146,7 +146,7 @@ class TestEvaluationWorkspaceIntegration:
         assert eval_obj.result == Evaluation.Result.APTA
 
         sub.refresh_from_db()
-        assert sub.workflow_status == Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING
+        assert sub.workflow_status == Submission.WorkflowStatus.PENDING_REVIEW
 
     def test_analyst_b_forbidden_from_analyst_a_workspace(self, client, setup_data):
         analyst_b = setup_data["b"]

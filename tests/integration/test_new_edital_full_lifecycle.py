@@ -209,10 +209,19 @@ def test_new_edital_full_lifecycle(client):
         post("evaluation-save-draft", [evaluation.pk], payload)
         post("evaluation-conclude", [evaluation.pk])
     subs[0].refresh_from_db()
-    assert subs[0].workflow_status == "ELIGIBLE_FOR_RANKING"
-    assert not Review.objects.filter(submission=subs[0]).exists()
-    review = Review.objects.get(submission=subs[1])
+    assert subs[0].workflow_status == "PENDING_REVIEW"
     reviewer = User.objects.get(username="revisor")
+    client.force_login(reviewer)
+    apta_review = Review.objects.get(submission=subs[0])
+    post("review-claim", [apta_review.pk])
+    post(
+        "review-conclude",
+        [apta_review.pk],
+        {"preliminary_result": "PRE_HABILITADO", "decision_notes": "Análise apta confirmada"},
+    )
+    subs[0].refresh_from_db()
+    assert subs[0].workflow_status == "ELIGIBLE_FOR_RANKING"
+    review = Review.objects.get(submission=subs[1])
     client.force_login(reviewer)
     post("review-claim", [review.pk])
     post(

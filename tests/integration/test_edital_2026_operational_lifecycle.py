@@ -195,8 +195,22 @@ def test_edital_2026_operational_lifecycle_without_workbook(client):
             client.force_login(analyst)
         else:
             assert evaluation.result == Evaluation.Result.APTA
+            assert submission.workflow_status == Submission.WorkflowStatus.PENDING_REVIEW
+            review = Review.objects.get(evaluation=evaluation)
+            client.force_login(reviewer)
+            post_ok(client, "review-claim", [review.pk])
+            post_ok(
+                client,
+                "review-conclude",
+                [review.pk],
+                {
+                    "preliminary_result": "PRE_HABILITADO",
+                    "decision_notes": "Análise apta confirmada na revisão.",
+                },
+            )
+            submission.refresh_from_db()
             assert submission.workflow_status == Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING
-            assert not Review.objects.filter(evaluation=evaluation).exists()
+            client.force_login(analyst)
 
     client.force_login(admin)
     post_ok(

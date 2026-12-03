@@ -126,9 +126,10 @@ def test_reopen_blocked_when_review_already_claimed(domain):
 
 
 def test_reopen_blocked_when_apta_and_eligible_for_ranking(domain):
-    ev = _conclude(domain, "ATENDE")  # APTA -> ELIGIBLE_FOR_RANKING
-    domain["sub"].refresh_from_db()
-    assert domain["sub"].workflow_status == Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING
+    ev = _conclude(domain, "ATENDE")  # APTA -> PENDING_REVIEW (revisão obrigatória)
+    # Após a revisão a submissão fica elegível; nesse estado a reabertura é bloqueada.
+    domain["sub"].workflow_status = Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING
+    domain["sub"].save(update_fields=["workflow_status"])
 
     with pytest.raises(ValidationError):
         EvaluationService.reopen_evaluation(ev, domain["analyst"])

@@ -231,16 +231,7 @@ class WorkflowService:
 
         if evaluation.result not in (Evaluation.Result.APTA, Evaluation.Result.INAPTA):
             raise ValidationError("Análise em andamento não pode ser concluída.")
-        if evaluation.result == Evaluation.Result.APTA:
-            cls.transition(
-                submission,
-                Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
-                actor,
-                reason="Análise apta concluída.",
-            )
-            return
-
-        # Only inapt evaluations require a review task.
+        # Toda análise concluída (apta ou inapta) passa pela revisão.
         cls.transition(
             submission=submission,
             target_status=Submission.WorkflowStatus.PENDING_REVIEW,

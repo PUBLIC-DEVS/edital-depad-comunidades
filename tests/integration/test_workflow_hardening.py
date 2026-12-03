@@ -24,7 +24,7 @@ def complete(domain, status):
 
 @pytest.mark.parametrize(
     "status,target,reviews",
-    [("ATENDE", "ELIGIBLE_FOR_RANKING", 0), ("NAO_ATENDE", "PENDING_REVIEW", 1)],
+    [("ATENDE", "PENDING_REVIEW", 1), ("NAO_ATENDE", "PENDING_REVIEW", 1)],
 )
 def test_completion_routes(domain, status, target, reviews):
     ev = complete(domain, status)

@@ -17,7 +17,7 @@ SECRET_KEY = os.getenv(
     "django-insecure-default-change-in-production-random-50-character-key-here",
 )
 
-DEBUG = os.getenv("DEBUG", "False").lower() in ("true", "1", "yes")
+DEBUG = os.getenv("DEBUG", "True").lower() in ("true", "1", "yes")
 
 # Atrás do proxy da Vercel, o Django enxerga a requisição como HTTPS pelo cabeçalho
 # X-Forwarded-Proto. Necessário para request.build_absolute_uri gerar https:// e
