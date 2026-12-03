@@ -1,7 +1,7 @@
 {% if page_obj.object_list %}
 <div class="table-wrapper"><div class="overflow-x-auto">
 <table class="operational-table"><caption class="sr-only">Inscrições por ordem de recebimento</caption>
-<thead><tr>{% if can_distribute %}<th><span class="sr-only">Selecionar</span></th>{% endif %}<th>Processo SEI</th><th class="desktop-cell">Data Receb.</th><th class="desktop-cell">Hora Receb.</th><th>Instituição</th><th class="desktop-cell">CNPJ</th><th class="desktop-cell">Município/UF</th><th class="desktop-cell">Vagas</th><th class="desktop-cell">Grupo</th><th class="desktop-cell">Analista</th><th>Status</th><th class="desktop-cell">Ações</th></tr></thead>
+<thead><tr>{% if can_distribute %}<th><span class="sr-only">Selecionar</span></th>{% endif %}<th>Processo SEI</th><th class="desktop-cell">Data Encam.</th><th class="desktop-cell">Hora Encam.</th><th>Instituição</th><th class="desktop-cell">CNPJ</th><th class="desktop-cell">Município/UF</th><th class="desktop-cell">Vagas</th><th class="desktop-cell">Grupo</th><th class="desktop-cell">Analista</th><th>Status</th><th class="desktop-cell">Ações</th></tr></thead>
 <tbody>{% for sub in page_obj %}<tr class="{% if sub.is_contrato_vigente %}row-contrato-vigente{% elif sub.is_duplicate %}row-duplicidade{% endif %}">
 {% if can_distribute %}<td>{% if sub.can_assign %}<input type="checkbox" class="submission-checkbox" value="{{ sub.pk }}" x-model="selectedIds" aria-label="Selecionar {{ sub.processo_sei }}">{% endif %}</td>{% endif %}
 <td><a class="font-mono font-semibold text-action-700" href="{% url 'submission-detail' sub.pk %}">{{ sub.processo_sei }}</a></td>
