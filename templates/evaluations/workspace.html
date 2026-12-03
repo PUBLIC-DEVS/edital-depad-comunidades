@@ -15,7 +15,7 @@
    {% endif %}
   </p>
   <p class="text-xs text-slate-500 mt-1">
-   Recebimento: <strong>Data {{ submission.received_date|date:"d/m/Y" }}</strong> · <strong>Hora {{ submission.received_time|time:"H:i" }}</strong>
+   Encaminhamento: <strong>Data {{ submission.received_date|date:"d/m/Y" }}</strong> · <strong>Hora {{ submission.received_time|time:"H:i" }}</strong>
    · Vagas: <strong>{{ submission.total_vagas }}</strong> (Fem: {{ submission.vagas_femininas }} · Mães: {{ submission.vagas_maes_nutrizes }} · Masc: {{ submission.vagas_masculinas }})
   </p>
  </header>

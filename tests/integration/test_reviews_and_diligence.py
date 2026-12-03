@@ -101,8 +101,8 @@ class TestReviewsAndDiligenceIntegration:
         assert "review-summary-bar" in det_html
         assert "Conferência Matriz e Filial do Requerimento" in det_html
         assert "Filial (0002)" in det_html
-        assert "Data de Recebimento" in det_html
-        assert "Hora de Recebimento" in det_html
+        assert "Data de Encaminhamento" in det_html
+        assert "Hora de Encaminhamento" in det_html
 
     def test_review_item_decision_agreement_and_divergence(self, setup_data):
         review = setup_data["review"]

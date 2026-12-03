@@ -27,8 +27,8 @@
         <div class="p-4 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-600 max-w-md mx-auto text-left space-y-1.5">
             <div><strong>Edital:</strong> {{ submission.edital.number }}/{{ submission.edital.year }}</div>
             <div><strong>Grupo:</strong> {{ submission.target_group }}</div>
-            <div><strong>Data de Recebimento:</strong> {{ submission.received_date|date:"d/m/Y" }}</div>
-            <div><strong>Hora de Recebimento:</strong> {{ submission.received_time|time:"H:i" }}</div>
+            <div><strong>Data de Encaminhamento:</strong> {{ submission.received_date|date:"d/m/Y" }}</div>
+            <div><strong>Hora de Encaminhamento:</strong> {{ submission.received_time|time:"H:i" }}</div>
         </div>
 
         <p class="text-xs text-slate-500">A análise documental ainda não foi formalmente iniciada para este processo.</p>

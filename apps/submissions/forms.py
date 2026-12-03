@@ -102,7 +102,7 @@ class SubmissionIntakeForm(forms.ModelForm):
     )
     received_date = forms.DateField(
         required=False,
-        label="Data de Recebimento",
+        label="Data de Encaminhamento",
         widget=forms.DateInput(
             attrs={"type": "date", "class": "form-input"},
             format="%Y-%m-%d",
@@ -110,7 +110,7 @@ class SubmissionIntakeForm(forms.ModelForm):
     )
     received_time = forms.TimeField(
         required=False,
-        label="Hora de Recebimento",
+        label="Hora de Encaminhamento",
         input_formats=["%H:%M", "%H:%M:%S"],
         widget=forms.TimeInput(
             attrs={"type": "time", "class": "form-input"},
@@ -271,10 +271,10 @@ class SubmissionIntakeForm(forms.ModelForm):
             self.instance.received_at = combined
         elif r_date is not None and r_time is None:
             if "received_time" not in self.errors:
-                self.add_error("received_time", "Informe a hora de recebimento.")
+                self.add_error("received_time", "Informe a hora de encaminhamento.")
         elif r_time is not None and r_date is None:
             if "received_date" not in self.errors:
-                self.add_error("received_date", "Informe a data de recebimento.")
+                self.add_error("received_date", "Informe a data de encaminhamento.")
         elif r_at is not None:
             local_dt = timezone.localtime(r_at) if timezone.is_aware(r_at) else r_at
             cleaned_data["received_date"] = local_dt.date()
@@ -286,8 +286,8 @@ class SubmissionIntakeForm(forms.ModelForm):
                 and "received_time" not in self.errors
                 and "received_at" not in self.errors
             ):
-                self.add_error("received_date", "Informe a data de recebimento.")
-                self.add_error("received_time", "Informe a hora de recebimento.")
+                self.add_error("received_date", "Informe a data de encaminhamento.")
+                self.add_error("received_time", "Informe a hora de encaminhamento.")
 
         fem = cleaned_data.get("vagas_femininas") or 0
         masc = cleaned_data.get("vagas_masculinas") or 0
