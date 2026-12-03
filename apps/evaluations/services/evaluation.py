@@ -200,18 +200,9 @@ class EvaluationService:
         evaluation.save(
             update_fields=["result", "failed_requirement_codes", "general_notes", "updated_at"]
         )
-
-        AuditEvent.objects.create(
-            actor=actor,
-            entity_type="Evaluation",
-            entity_id=str(evaluation.id),
-            action="SAVE_DRAFT",
-            new_value=assessment.result,
-            metadata={
-                "evaluated_checks": assessment.evaluated_checks,
-                "pending_checks": assessment.pending_checks,
-            },
-        )
+        # Auditoria por rascunho é feita pelos FIELD_CHANGE de cada campo alterado
+        # (acima/em update_result). Não gravamos um evento SAVE_DRAFT por autosave,
+        # que antes escrevia a cada tecla sem ser consultado em lugar nenhum.
         return assessment
 
     @staticmethod
