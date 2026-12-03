@@ -89,6 +89,7 @@ def test_operational_home_is_not_metrics_redirect(client, operational, role):
             [
                 "Início",
                 "Processos",
+                "Análise",
                 "Revisão",
                 "Classificação",
                 "Métricas",
@@ -98,14 +99,30 @@ def test_operational_home_is_not_metrics_redirect(client, operational, role):
         ),
         (
             "coord",
-            ["Início", "Processos", "Revisão", "Classificação", "Métricas", "Administração"],
+            [
+                "Início",
+                "Processos",
+                "Análise",
+                "Revisão",
+                "Classificação",
+                "Métricas",
+                "Administração",
+            ],
         ),
         ("distributor", ["Processos"]),
         ("analyst", ["Minhas Análises"]),
         # Revisor passa a enxergar todas as abas, incluindo Métricas e Administração.
         (
             "reviewer",
-            ["Início", "Processos", "Revisão", "Classificação", "Métricas", "Administração"],
+            [
+                "Início",
+                "Processos",
+                "Análise",
+                "Revisão",
+                "Classificação",
+                "Métricas",
+                "Administração",
+            ],
         ),
         ("consulta", ["Início", "Processos", "Classificação", "Métricas"]),
     ],

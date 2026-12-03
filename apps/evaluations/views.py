@@ -24,8 +24,80 @@ from apps.evaluations.models import Evaluation
 from apps.evaluations.services import EvaluationService, InconsistentEvaluationError
 from apps.evaluations.validation_rules import ValidationRuleEvaluator
 from apps.numbering import to_roman
-from apps.submissions.models import Submission
+from apps.submissions.models import Assignment, Submission
 from apps.submissions.services.validation import SubmissionAnomalyDetector
+
+
+@login_required
+@require_role(User.Role.REVISOR, User.Role.COORDENADOR, User.Role.ADMINISTRADOR)
+@operational_edital_required
+def analysis_overview_view(request: HttpRequest) -> HttpResponse:
+    """Acompanhamento das análises do edital (visão de gestão/coordenação).
+
+    Espelha a fila de Revisão, mas para a etapa de análise documental: lista os
+    processos distribuídos / em análise, com o analista responsável e a situação
+    da avaliação, para a coordenação acompanhar o andamento.
+    """
+    status_filter = request.GET.get("status", "").strip()
+    search = request.GET.get("q", "").strip()
+
+    qs = (
+        Submission.objects.filter(
+            edital=request.operational_edital,
+            workflow_status__in=[
+                Submission.WorkflowStatus.ASSIGNED,
+                Submission.WorkflowStatus.UNDER_ANALYSIS,
+            ],
+        )
+        .select_related("institution", "target_group_definition")
+        .order_by("received_at")
+    )
+    if search:
+        qs = qs.filter(processo_sei__icontains=search)
+
+    submissions = list(qs)
+    active_assignments = {
+        a.submission_id: a
+        for a in Assignment.objects.filter(
+            submission__in=submissions, status=Assignment.Status.ACTIVE
+        ).select_related("analyst")
+    }
+    evaluations = {
+        e.submission_id: e
+        for e in Evaluation.objects.filter(submission__in=submissions).select_related("analyst")
+    }
+
+    rows = []
+    for submission in submissions:
+        assignment = active_assignments.get(submission.id)
+        evaluation = evaluations.get(submission.id)
+        if evaluation is None:
+            situacao = "NOT_STARTED"
+        elif evaluation.status == Evaluation.Status.COMPLETED:
+            situacao = "COMPLETED"
+        else:
+            situacao = "IN_PROGRESS"
+        if status_filter and status_filter != situacao:
+            continue
+        rows.append(
+            {
+                "submission": submission,
+                "analyst": assignment.analyst if assignment else None,
+                "evaluation": evaluation,
+                "situacao": situacao,
+            }
+        )
+
+    return render(
+        request,
+        "evaluations/analysis_overview.html",
+        {
+            "rows": rows,
+            "status_filter": status_filter,
+            "search": search,
+            "total_count": len(rows),
+        },
+    )
 
 
 @login_required
