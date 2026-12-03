@@ -1,15 +1,16 @@
-"""Garante o provisionamento nominal dos analistas e revisores da equipe DEPAD/MDS.
+"""Garante o provisionamento nominal da equipe operacional DEPAD/MDS.
 
-Cria (ou atualiza de forma idempotente) os 12 analistas e 6 revisores nominais para que
-já apareçam imediatamente nas listas de distribuição de processos e fila de revisão.
+Cria (ou atualiza de forma idempotente) o distribuidor, os 12 analistas e os 6 revisores
+nominais, já com e-mail institucional (@mds.gov.br), para que apareçam imediatamente nas
+listas de distribuição de processos e fila de revisão.
 
-Preparado para vinculação posterior de e-mails institucionais (@mds.gov.br) para login
-via Microsoft Entra ID: basta preencher o campo ``email`` na tabela abaixo ou passar
-``--email username=nome.sobrenome@mds.gov.br`` na linha de comando.
+As contas usam senha inutilizável — o acesso ocorre via login Microsoft (Entra ID), e o
+adaptador de autenticação vincula o OID à conta pré-provisionada no primeiro acesso
+(casando por e-mail/UPN), preservando o papel atribuído aqui.
 
 Uso:
     python manage.py ensure_team
-    python manage.py ensure_team --email cleiton=cleiton.silva@mds.gov.br
+    python manage.py ensure_team --email cleiton.psilva=cleiton.psilva@mds.gov.br
 """
 
 from django.core.management.base import BaseCommand, CommandError
@@ -18,38 +19,132 @@ from django.db.models import Q
 
 from apps.accounts.models import User
 
-TEAM_ANALYSTS: tuple[dict[str, str], ...] = (
-    {"username": "cleiton", "first_name": "Cleiton", "last_name": "", "email": ""},
-    {"username": "wlairton", "first_name": "Wlairton", "last_name": "", "email": ""},
-    {"username": "mathews", "first_name": "Mathews", "last_name": "", "email": ""},
-    {"username": "sandra", "first_name": "Sandra", "last_name": "", "email": ""},
-    {"username": "elieny", "first_name": "Elieny", "last_name": "", "email": ""},
+TEAM_DISTRIBUTORS: tuple[dict[str, str], ...] = (
     {
-        "username": "juliana.bezerra",
+        "username": "gilson.sousa",
+        "first_name": "Gilson",
+        "last_name": "Sousa",
+        "email": "gilson.sousa@mds.gov.br",
+    },
+)
+
+TEAM_ANALYSTS: tuple[dict[str, str], ...] = (
+    {
+        "username": "cleiton.psilva",
+        "first_name": "Cleiton",
+        "last_name": "",
+        "email": "cleiton.psilva@mds.gov.br",
+    },
+    {
+        "username": "wlairton.beserra",
+        "first_name": "Wlairton",
+        "last_name": "Beserra",
+        "email": "wlairton.beserra@mds.gov.br",
+    },
+    {
+        "username": "mathews.jesus",
+        "first_name": "Mathews",
+        "last_name": "Jesus",
+        "email": "mathews.jesus@mds.gov.br",
+    },
+    {
+        "username": "sandra.dutra",
+        "first_name": "Sandra",
+        "last_name": "Dutra",
+        "email": "sandra.dutra@mds.gov.br",
+    },
+    {
+        "username": "elieny.siqueira",
+        "first_name": "Elieny",
+        "last_name": "Siqueira",
+        "email": "elieny.siqueira@mds.gov.br",
+    },
+    {
+        "username": "juliana.santos",
         "first_name": "Juliana",
         "last_name": "Bezerra",
-        "email": "",
+        "email": "juliana.santos@mds.gov.br",
     },
-    {"username": "juliana.viana", "first_name": "Juliana", "last_name": "Viana", "email": ""},
-    {"username": "andre.frazol", "first_name": "Andre", "last_name": "Frazol", "email": ""},
-    {"username": "leide", "first_name": "Leide", "last_name": "", "email": ""},
-    {"username": "nilson", "first_name": "Nilson", "last_name": "", "email": ""},
-    {"username": "katia", "first_name": "Katia", "last_name": "", "email": ""},
-    {"username": "gigi", "first_name": "Gigi", "last_name": "", "email": ""},
+    {
+        "username": "juliana.viana",
+        "first_name": "Juliana",
+        "last_name": "Viana",
+        "email": "juliana.viana@mds.gov.br",
+    },
+    {
+        "username": "andre.franzol",
+        "first_name": "André",
+        "last_name": "Franzol",
+        "email": "andre.franzol@mds.gov.br",
+    },
+    {
+        "username": "bruna.souza",
+        "first_name": "Bruna",
+        "last_name": "Ribeiro",
+        "email": "bruna.souza@mds.gov.br",
+    },
+    {
+        "username": "katia.hall",
+        "first_name": "Kátia",
+        "last_name": "Hall",
+        "email": "katia.hall@mds.gov.br",
+    },
+    {
+        "username": "fernanda.ponte",
+        "first_name": "Fernanda",
+        "last_name": "Ponte",
+        "email": "fernanda.ponte@mds.gov.br",
+    },
+    {
+        "username": "leonardo.spereira",
+        "first_name": "Leonardo",
+        "last_name": "Pereira",
+        "email": "leonardo.spereira@mds.gov.br",
+    },
 )
 
 TEAM_REVIEWERS: tuple[dict[str, str], ...] = (
-    {"username": "heloise", "first_name": "Heloise", "last_name": "", "email": ""},
-    {"username": "viviane", "first_name": "Viviane", "last_name": "", "email": ""},
-    {"username": "karol", "first_name": "Karol", "last_name": "", "email": ""},
-    {"username": "zenilda", "first_name": "Zenilda", "last_name": "", "email": ""},
-    {"username": "flaviane", "first_name": "Flaviane", "last_name": "", "email": ""},
-    {"username": "gedalias", "first_name": "Gedalias", "last_name": "", "email": ""},
+    {
+        "username": "heloise.andrade",
+        "first_name": "Heloise",
+        "last_name": "Andrade",
+        "email": "heloise.andrade@mds.gov.br",
+    },
+    {
+        "username": "danielle.oliveira",
+        "first_name": "Danielle",
+        "last_name": "Oliveira",
+        "email": "danielle.oliveira@mds.gov.br",
+    },
+    {
+        "username": "estevao.sousa",
+        "first_name": "Estevão",
+        "last_name": "Sousa",
+        "email": "estevao.sousa@mds.gov.br",
+    },
+    {
+        "username": "viviane.figueiredo",
+        "first_name": "Viviane",
+        "last_name": "Figueiredo",
+        "email": "viviane.figueiredo@mds.gov.br",
+    },
+    {
+        "username": "diego.monte",
+        "first_name": "Diego",
+        "last_name": "Monte",
+        "email": "diego.monte@mds.gov.br",
+    },
+    {
+        "username": "samio.mendes",
+        "first_name": "Sâmio",
+        "last_name": "Mendes",
+        "email": "samio.mendes@mds.gov.br",
+    },
 )
 
 
 class Command(BaseCommand):
-    help = "Garante que os 12 analistas e 6 revisores da equipe existam e estejam ativos."
+    help = "Garante que o distribuidor, os 12 analistas e 6 revisores da equipe existam e estejam ativos."
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -88,6 +183,7 @@ class Command(BaseCommand):
         password = (options.get("password") or "").strip()
 
         roster = [
+            *[(member, User.Role.DISTRIBUIDOR) for member in TEAM_DISTRIBUTORS],
             *[(member, User.Role.ANALISTA) for member in TEAM_ANALYSTS],
             *[(member, User.Role.REVISOR) for member in TEAM_REVIEWERS],
         ]
