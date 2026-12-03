@@ -257,7 +257,13 @@ def evaluation_save_draft_view(request: HttpRequest, evaluation_id: int) -> Http
         except ValidationError as exc:
             valid = False
             errors.extend(exc.messages)
-    evaluation.refresh_from_db()
+    evaluation = (
+        Evaluation.objects.select_related(
+            "submission__institution", "submission__municipality", "submission__edital"
+        )
+        .filter(pk=evaluation.pk)
+        .first()
+    )
     if not valid:
         errors.extend(
             str(error)

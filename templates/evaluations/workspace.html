@@ -51,7 +51,7 @@
   <section class="document-block" aria-labelledby="document-{{ section.number }}">
     <h2 id="document-{{ section.number }}"><span class="document-number">{{ section.number }}</span>{{ section.requirement.name }}</h2>
     {% for item in section.checks %}
-    <form id="check-card-{{ item.result.pk }}" class="check-form" method="post" action="{% url 'evaluation-save-draft' evaluation.pk %}" {% if can_edit %}hx-post="{% url 'evaluation-save-draft' evaluation.pk %}" hx-trigger="change, submit" hx-target="#analysis-summary" hx-swap="outerHTML" hx-sync="#analysis-workspace:queue all"{% endif %}>
+    <form id="check-card-{{ item.result.pk }}" class="check-form" method="post" action="{% url 'evaluation-save-draft' evaluation.pk %}" {% if can_edit %}hx-post="{% url 'evaluation-save-draft' evaluation.pk %}" hx-trigger="change delay:500ms, submit" hx-target="#analysis-summary" hx-swap="outerHTML" hx-sync="#analysis-workspace:queue all"{% endif %}>
      {% csrf_token %}
      <fieldset {% if not can_edit %}disabled{% endif %}>
       <legend class="check-title">
