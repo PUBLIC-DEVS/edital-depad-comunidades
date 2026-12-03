@@ -159,6 +159,24 @@ class SubmissionAnomalyDetector:
                 )
             )
 
+        # 4a. Nenhuma vaga declarada: base para inaptidão (comunidade não informou vagas)
+        total_vagas = (
+            submission.vagas_femininas
+            + submission.vagas_masculinas
+            + submission.vagas_maes_nutrizes
+        )
+        if total_vagas == 0:
+            alerts.append(
+                AnomalyAlert(
+                    code="NO_VACANCIES_DECLARED",
+                    severity="danger",
+                    message=(
+                        "A comunidade NÃO declarou número de vagas (total = 0). "
+                        "Base para inaptidão — confira e marque os itens como Não Atende conforme o edital."
+                    ),
+                )
+            )
+
         # 4b. Faixa de vagas: 5 <= Mães + Feminino <= 60
         soma_fem_maes = submission.vagas_femininas + submission.vagas_maes_nutrizes
         if soma_fem_maes > 0 and not (5 <= soma_fem_maes <= 60):

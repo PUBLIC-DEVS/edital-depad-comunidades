@@ -41,7 +41,7 @@
   </div>
   {% endif %}
   {% for alert in submission_alerts %}
-  <p class="text-sm">⚠ <strong>{{ alert.label }}:</strong> {{ alert.description }}</p>
+  <p class="text-sm {% if alert.severity == 'danger' %}text-red-800 font-semibold{% endif %}">⚠ {{ alert.message }}</p>
   {% endfor %}
  </section>
  {% endif %}
