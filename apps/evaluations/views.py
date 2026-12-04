@@ -284,13 +284,12 @@ def evaluation_save_draft_view(request: HttpRequest, evaluation_id: int) -> Http
                     oob_items.append(item)
         response = render(
             request,
-            "evaluations/partials/summary_panel.html",
+            "evaluations/partials/summary_update.html",
             {
                 **context,
                 "draft_saved": valid,
                 "validation_errors": errors,
                 "oob_items": oob_items,
-                "oob_footer": True,
             },
         )
         response["X-Draft-Saved"] = "true" if valid else "false"

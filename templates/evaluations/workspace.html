@@ -51,7 +51,7 @@
   <section class="document-block" aria-labelledby="document-{{ section.number }}">
     <h2 id="document-{{ section.number }}"><span class="document-number">{{ section.number }}</span>{{ section.requirement.name }}</h2>
     {% for item in section.checks %}
-    <form id="check-card-{{ item.result.pk }}" class="check-form" method="post" action="{% url 'evaluation-save-draft' evaluation.pk %}" {% if can_edit %}hx-post="{% url 'evaluation-save-draft' evaluation.pk %}" hx-trigger="change delay:500ms, submit" hx-target="#analysis-summary" hx-swap="outerHTML" hx-sync="#analysis-workspace:queue all"{% endif %}>
+    <form id="check-card-{{ item.result.pk }}" class="check-form" method="post" action="{% url 'evaluation-save-draft' evaluation.pk %}" {% if can_edit %}hx-post="{% url 'evaluation-save-draft' evaluation.pk %}" hx-trigger="change delay:500ms, submit" hx-swap="none" hx-sync="#analysis-workspace:queue all"{% endif %}>
      {% csrf_token %}
      <fieldset {% if not can_edit %}disabled{% endif %}>
       <legend class="check-title">
@@ -96,14 +96,13 @@
   </section>
  {% endfor %}
  </div>
- {% if can_edit %}<form class="check-form card p-5" method="post" action="{% url 'evaluation-save-draft' evaluation.pk %}" hx-post="{% url 'evaluation-save-draft' evaluation.pk %}" hx-target="#analysis-summary" hx-swap="outerHTML" hx-trigger="change, submit" hx-sync="#analysis-workspace:queue all">{% csrf_token %}<label for="general-notes" class="form-label">Observação geral da análise (opcional)</label><textarea id="general-notes" name="general_notes" class="form-input" rows="2">{{ evaluation.general_notes }}</textarea><button class="btn-secondary mt-3" type="submit">Salvar rascunho</button></form>{% endif %}
+ {% if can_edit %}<form class="check-form card p-5" method="post" action="{% url 'evaluation-save-draft' evaluation.pk %}" hx-post="{% url 'evaluation-save-draft' evaluation.pk %}" hx-swap="none" hx-trigger="change delay:500ms, submit" hx-sync="#analysis-workspace:queue all">{% csrf_token %}<label for="general-notes" class="form-label">Observação geral da análise (opcional)</label><textarea id="general-notes" name="general_notes" class="form-input" rows="2">{{ evaluation.general_notes }}</textarea><button class="btn-secondary mt-3" type="submit">Salvar rascunho</button></form>{% endif %}
  <section id="analysis-footer-summary" class="analysis-summary" aria-label="Conclusão da análise no rodapé">
   <div class="flex flex-wrap justify-between items-center gap-4">
-   <div><h2 class="text-base font-bold">Conclusão da análise documental</h2><p class="text-sm text-slate-600 mt-0.5">{{ assessment.evaluated_checks }} de {{ assessment.total_checks }} itens avaliados · Pendentes: {{ counts.EM_BRANCO }}</p></div>
+   <h2 class="text-base font-bold">Conclusão da análise documental</h2>
    {% if can_edit %}<form method="post" action="{% url 'evaluation-conclude' evaluation.pk %}" hx-post="{% url 'evaluation-conclude' evaluation.pk %}" hx-sync="#analysis-workspace:queue all" hx-target="#analysis-summary" hx-swap="outerHTML">{% csrf_token %}<button type="submit" class="btn-primary" data-conclude>Concluir análise</button></form>{% endif %}
   </div>
-  {% if pending_items %}<details class="support-alerts mt-2" open><summary>{{ pending_items|length }} item(ns) pendente(s) para concluir</summary><ul class="mt-1.5 space-y-1 text-xs list-disc list-inside">{% for p in pending_items %}<li><a href="#check-card-{{ p.result_pk }}" class="underline hover:text-amber-950 font-medium">{{ p.number }} {{ p.requirement_name }} — {{ p.check_name }}</a></li>{% endfor %}</ul></details>{% endif %}
-  {% if validation_errors %}<div class="text-sm text-red-800 mt-3" role="alert">{% for error in validation_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+  <div id="analysis-footer-summary-body">{% include "evaluations/partials/footer_body.html" %}</div>
  </section>
 </div>
 {% endblock %}
