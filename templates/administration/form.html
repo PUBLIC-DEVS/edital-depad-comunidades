@@ -27,6 +27,9 @@
         {% endif %}
 
         {% for field in form %}
+            {% if field.is_hidden %}
+                {{ field }}
+            {% else %}
             <div class="space-y-1.5">
                 <label for="{{ field.id_for_label }}" class="form-label">
                     {{ field.label }}
@@ -40,6 +43,7 @@
                     <div role="alert" class="text-xs text-[#B4232A] font-semibold mt-1">{{ field.errors }}</div>
                 {% endif %}
             </div>
+            {% endif %}
         {% endfor %}
 
         <div class="pt-5 border-t border-slate-100 flex items-center gap-3">
