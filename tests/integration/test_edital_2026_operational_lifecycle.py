@@ -70,7 +70,7 @@ def test_edital_2026_operational_lifecycle_without_workbook(client):
             data={
                 "edital": edital.pk,
                 "processo_sei": sei,
-                "received_at": f"2026-12-15T10:{minute:02d}",
+                "received_at": f"2026-08-01T10:{minute:02d}",
                 "institution_cnpj": cnpj,
                 "institution_name": name,
                 "institution_address": "Rua de teste, 10",

@@ -1,5 +1,3 @@
-from datetime import timedelta
-
 import pytest
 from django.urls import reverse
 from django.utils import timezone
@@ -37,7 +35,7 @@ class TestSubmissionsIntakeAndDistribution:
         )
         now = timezone.now()
         edital = Edital.objects.create(
-            name="Edital Intake", number="10", year=2024, opens_at=now - timedelta(days=400), closes_at=now
+            name="Edital Intake", number="10", year=2024, opens_at=now, closes_at=now
         )
 
         return {
@@ -205,7 +203,7 @@ class TestSubmissionsIntakeAndDistribution:
             data={
                 "edital": setup_data["edital"].pk,
                 "processo_sei": "71000.SEPARADO/2024",
-                "received_date": "2026-12-15",
+                "received_date": "2026-04-15",
                 "received_time": "14:35",
                 "institution_cnpj": "00.000.000/0001-91",
                 "institution_name": "OSC Matriz",
@@ -220,6 +218,6 @@ class TestSubmissionsIntakeAndDistribution:
         )
         assert form.is_valid(), form.errors
         submission = form.save()
-        assert submission.received_date.isoformat() == "2026-12-15"
+        assert submission.received_date.isoformat() == "2026-04-15"
         assert submission.received_time.strftime("%H:%M") == "14:35"
         assert submission.total_vagas == 8

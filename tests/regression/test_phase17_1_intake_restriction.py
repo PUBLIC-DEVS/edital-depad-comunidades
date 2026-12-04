@@ -37,8 +37,7 @@ def block(domain):
 def test_intake_manual_csv_same_screening(client, domain, kind):
     edital = domain["edital"]
     edital.requires_financial_rules = False
-    edital.opens_at = edital.opens_at - timedelta(days=400)
-    edital.closes_at = edital.opens_at + timedelta(days=430)
+    edital.closes_at = edital.opens_at + timedelta(days=30)
     edital.save()
     ProgramMunicipality.objects.create(
         edital=edital,
@@ -62,7 +61,7 @@ def test_intake_manual_csv_same_screening(client, domain, kind):
         "municipality_name": domain["sub"].municipality.name,
         "municipality_uf": domain["sub"].municipality.state,
         "processo_sei": "MANUAL",
-        "received_at": "2026-12-15T10:00",
+        "received_at": "2026-06-01T10:00",
         "institution_cnpj": cnpj,
         "institution_name": name,
         "vagas_femininas": 0,
