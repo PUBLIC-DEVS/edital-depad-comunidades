@@ -77,12 +77,18 @@
        </p>
        {% endif %}
       </div>
+      {% if item.prior_contract %}
+      <div class="flex flex-wrap items-center gap-2 text-xs mb-3 px-2.5 py-2 rounded bg-sky-50 text-sky-900 border border-sky-200">
+       <span>🔵 <strong>Experiência prévia:</strong> CNPJ já teve contrato com a gente{% if item.prior_contract.periods %} ({{ item.prior_contract.periods|join:", " }}){% endif %}.</span>
+       {% if can_edit %}<button type="button" class="underline font-semibold text-sky-800 hover:text-sky-950" data-insert-note="{{ item.prior_contract.text }}">Inserir na observação</button>{% endif %}
+      </div>
+      {% endif %}
       {% if item.result.status == 'NAO_ENVIADO' %}<p class="text-xs text-amber-900 mb-3">Não enviado (histórico). Registre a decisão atual para concluir.</p>{% endif %}
       <div id="check-status-{{ item.result.pk }}">
        <input type="hidden" name="{{ item.form.status.html_name }}" value="{% if item.result.status == 'NAO_ENVIADO' %}NAO_ENVIADO{% else %}EM_BRANCO{% endif %}">
        <div class="status-options">
        {% for value,label in item.status_choices %}
-         <label class="status-option status-{{ value }}"><input type="radio" name="{{ item.form.status.html_name }}" value="{{ value }}" {% if item.form.status.value == value %}checked{% endif %}><span>{% if value == 'ATENDE' %}✓ ATENDE{% elif value == 'NAO_ATENDE' %}✕ NÃO ATENDE{% else %}— NÃO SE APLICA{% endif %}</span></label>
+         <label class="status-option status-{{ value }}"><input type="radio" name="{{ item.form.status.html_name }}" value="{{ value }}" {% if item.form.status.value == value %}checked{% endif %}><span>{% if value == 'ATENDE' %}✓ ATENDE{% elif value == 'NAO_ATENDE' %}✕ NÃO ATENDE{% elif value == 'DOC_NAO_APRESENTADO' %}⊘ DOC. NÃO APRESENTADO{% elif value == 'NAO_APLICAVEL' %}— NÃO SE APLICA{% else %}{{ label }}{% endif %}</span></label>
        {% endfor %}
        </div>
       </div>
@@ -105,5 +111,6 @@
   <div id="analysis-footer-summary-body">{% include "evaluations/partials/footer_body.html" %}</div>
  </section>
 </div>
+{% include "partials/notes_tool.html" with notes_key=submission.processo_sei notes_scope="análise" %}
 {% endblock %}
 {% block extra_scripts %}<script src="{% static 'js/documentary-workspace.js' %}"></script>{% endblock %}

@@ -43,7 +43,12 @@ def review_list_view(request: HttpRequest) -> HttpResponse:
         .annotate(
             failed_count=Count(
                 "evaluation__check_results",
-                filter=Q(evaluation__check_results__status="NAO_ATENDE"),
+                filter=Q(
+                    evaluation__check_results__status__in=[
+                        "NAO_ATENDE",
+                        "DOC_NAO_APRESENTADO",
+                    ]
+                ),
             )
         )
         .order_by("created_at")
@@ -125,7 +130,7 @@ def review_detail_view(request: HttpRequest, review_id: int) -> HttpResponse:
             ]
             cnpj_rel = result.cnpj_relationship
             is_attention = bool(
-                result.status in {"NAO_ATENDE", "NAO_ENVIADO"}
+                result.status in {"NAO_ATENDE", "NAO_ENVIADO", "DOC_NAO_APRESENTADO"}
                 or (decision and not decision.agrees_with_analyst)
                 or cnpj_rel.get("is_matriz_filial")
             )

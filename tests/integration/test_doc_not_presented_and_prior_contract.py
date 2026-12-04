@@ -1,0 +1,126 @@
+import pytest
+from django.urls import reverse
+from django.utils import timezone
+
+from apps.accounts.models import User
+from apps.editais.models import Edital, Requirement, RequirementCheck
+from apps.evaluations.models import CheckResult, Evaluation
+from apps.evaluations.services import EvaluationService
+from apps.institutions.models import Institution, Municipality
+from apps.submissions.models import Assignment, ParticipationRestriction, Submission
+
+
+@pytest.mark.django_db
+class TestDocNotPresentedAndPriorContract:
+    @pytest.fixture
+    def setup_data(self):
+        analyst = User.objects.create_user(
+            username="analyst_dna", email="dna@mds.gov.br", role=User.Role.ANALISTA
+        )
+        coord = User.objects.create_user(
+            username="coord_dna", email="coord_dna@mds.gov.br", role=User.Role.COORDENADOR
+        )
+        mun = Municipality.objects.create(ibge_code="3550308", name="São Paulo", state="SP")
+        inst = Institution.objects.create(
+            cnpj="00000000000191", name="OSC Prévia", municipality=mun
+        )
+        now = timezone.now()
+        edital = Edital.objects.create(
+            name="Edital DNA",
+            number="99",
+            year=2026,
+            opens_at=now,
+            closes_at=now,
+            validation_reference_date=now.date(),
+        )
+        # Requisito obrigatório com um check (permite NAO_ATENDE por padrão).
+        req = Requirement.objects.create(
+            edital=edital, code="ANEXO_III", name="Experiência Prévia", mandatory=True
+        )
+        check = RequirementCheck.objects.create(
+            requirement=req, code="EXPERIENCIA", name="Anexo III atende?"
+        )
+        sub = Submission.objects.create(
+            edital=edital,
+            institution=inst,
+            processo_sei="71000.999/2026",
+            received_at=now,
+            municipality=mun,
+            workflow_status=Submission.WorkflowStatus.ASSIGNED,
+        )
+        Assignment.objects.create(
+            submission=sub, analyst=analyst, assigned_by=coord, status=Assignment.Status.ACTIVE
+        )
+        from tests.operational_helpers import publish_fixture
+
+        publish_fixture(edital)
+        return {
+            "analyst": analyst,
+            "coord": coord,
+            "edital": edital,
+            "sub": sub,
+            "check": check,
+            "inst": inst,
+        }
+
+    def test_doc_not_presented_blocks_and_clears_evidence(self, client, setup_data):
+        analyst = setup_data["analyst"]
+        sub = setup_data["sub"]
+        check = setup_data["check"]
+        client.force_login(analyst)
+        eval_obj = EvaluationService.start_evaluation(sub, analyst=analyst)
+        url_draft = reverse("evaluation-save-draft", kwargs={"evaluation_id": eval_obj.id})
+
+        # Preenche metadados do documento e marca ATENDE.
+        client.post(
+            url_draft,
+            {
+                f"check_{check.id}_status": CheckResult.Status.ATENDE,
+                f"check_{check.id}_sei_number": "SEI-123",
+            },
+            HTTP_HX_REQUEST="true",
+        )
+        cr = CheckResult.objects.get(evaluation=eval_obj, requirement_check=check)
+        assert cr.sei_number == "SEI-123"
+
+        # Marca "Documento não apresentado": limpa metadados no servidor.
+        client.post(
+            url_draft,
+            {f"check_{check.id}_status": "DOC_NAO_APRESENTADO"},
+            HTTP_HX_REQUEST="true",
+        )
+        cr.refresh_from_db()
+        assert cr.status == "DOC_NAO_APRESENTADO"
+        assert cr.sei_number == ""
+
+        # É decisão terminal impeditiva: concluível e resultado INAPTA.
+        assessment = EvaluationService.calculate_assessment(eval_obj)
+        assert assessment.is_complete
+        assert assessment.result == "INAPTA"
+
+        EvaluationService.conclude_evaluation(eval_obj, actor=analyst)
+        eval_obj.refresh_from_db()
+        assert eval_obj.status == Evaluation.Status.COMPLETED
+        assert eval_obj.result == Evaluation.Result.INAPTA
+
+    def test_prior_contract_advisory_on_experience(self, client, setup_data):
+        analyst = setup_data["analyst"]
+        coord = setup_data["coord"]
+        sub = setup_data["sub"]
+        ParticipationRestriction.objects.create(
+            edital=setup_data["edital"],
+            cnpj=setup_data["inst"].cnpj,
+            reason="Contrato vigente",
+            source="cruzamento",
+            reference_period="2023",
+            active=False,
+            created_by=coord,
+        )
+        client.force_login(analyst)
+        EvaluationService.start_evaluation(sub, analyst=analyst)
+        url_ws = reverse("evaluation-workspace", kwargs={"submission_id": sub.id})
+        response = client.get(url_ws)
+        assert response.status_code == 200
+        body = response.content.decode("utf-8")
+        assert "CNPJ já teve contrato com a gente" in body
+        assert "2023" in body

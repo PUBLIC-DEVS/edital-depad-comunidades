@@ -61,6 +61,46 @@
   document.body.addEventListener('htmx:sendError', finalizeRequest);
   document.body.addEventListener('htmx:responseError', finalizeRequest);
   document.body.addEventListener('htmx:afterSwap', updateConclude);
+
+  /* "Documento não apresentado": bloqueia (e limpa) os metadados do documento,
+     pois não há documento a descrever. A observação permanece editável. */
+  const lockDocFields = form => {
+    const selected = form.querySelector('input[name$="status"][type="radio"]:checked');
+    const missing = selected && selected.value === 'DOC_NAO_APRESENTADO';
+    const details = form.querySelector('.document-details');
+    if (details) {
+      details.classList.toggle('doc-not-presented', !!missing);
+      details.querySelectorAll('input, select, textarea').forEach(field => {
+        if (missing && !field.disabled) {
+          if (field.type === 'checkbox' || field.type === 'radio') field.checked = false;
+          else field.value = '';
+        }
+        field.disabled = !!missing;
+      });
+    }
+  };
+  const applyDocLocks = () => workspace.querySelectorAll('.check-form').forEach(lockDocFields);
+  workspace.addEventListener('change', event => {
+    if (event.target.matches('input[name$="status"][type="radio"]')) {
+      lockDocFields(event.target.closest('.check-form'));
+    }
+  }, true);
+  document.body.addEventListener('htmx:afterSwap', applyDocLocks);
+  applyDocLocks();
+
+  /* Aviso de experiência prévia: botão para inserir o texto na observação. */
+  workspace.addEventListener('click', event => {
+    const button = event.target.closest('[data-insert-note]');
+    if (!button) return;
+    event.preventDefault();
+    const form = button.closest('.check-form');
+    const notes = form && form.querySelector('textarea[name$="notes"]');
+    if (!notes || notes.disabled) return;
+    const text = button.getAttribute('data-insert-note');
+    if (notes.value.includes(text)) return;
+    notes.value = (notes.value.trim() ? notes.value.trim() + '\n' : '') + text;
+    notes.dispatchEvent(new Event('change', {bubbles: true}));
+  });
   window.addEventListener('beforeunload', event => {
     if (dirty.size || inFlight.size) {event.preventDefault(); event.returnValue = '';}
   });

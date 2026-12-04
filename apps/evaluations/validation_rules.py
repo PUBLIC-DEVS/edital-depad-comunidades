@@ -153,7 +153,7 @@ class ValidationRuleEvaluator:
     @classmethod
     def evaluate_result(cls, result):
         status = getattr(result, "status", None)
-        if status in {"NAO_ATENDE", "NAO_APLICAVEL"}:
+        if status in {"NAO_ATENDE", "NAO_APLICAVEL", "DOC_NAO_APRESENTADO"}:
             return []
         rules = (
             [rule for rule in result.requirement_check.validation_rules.all() if rule.active]

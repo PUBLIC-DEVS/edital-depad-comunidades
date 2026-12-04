@@ -45,9 +45,21 @@ def update_result(evaluation, payload, actor):
     allowed = set(definition.allowed_statuses) | {"EM_BRANCO"}
     if result.status != "NAO_ENVIADO":
         allowed.discard("NAO_ENVIADO")
-    if payload.get("status", result.status) not in allowed:
+    if "NAO_ATENDE" in definition.allowed_statuses:
+        allowed.add("DOC_NAO_APRESENTADO")
+    new_status = payload.get("status", result.status)
+    if new_status not in allowed:
         raise ValidationError("Resultado não permitido para este item.")
     values = {name: payload[name] for name in ("status", *EVIDENCE_FIELDS) if name in payload}
+    # "Documento não apresentado": não há documento, portanto os metadados do
+    # documento são limpos no servidor (os campos também ficam bloqueados na UI).
+    # A observação (notes) é preservada para a justificativa do analista.
+    if new_status == "DOC_NAO_APRESENTADO":
+        _blank = {"sei_number": "", "pages": "", "document_cnpj": "", "cnae": ""}
+        for name in EVIDENCE_FIELDS:
+            if name == "notes" or name not in definition.evidence_fields:
+                continue
+            values[name] = _blank.get(name, None)
     for name in EVIDENCE_FIELDS:
         if name in values and name not in definition.evidence_fields:
             if values[name] not in (None, ""):

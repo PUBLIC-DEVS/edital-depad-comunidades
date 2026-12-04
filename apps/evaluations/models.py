@@ -77,6 +77,7 @@ class CheckResult(models.Model):
     class Status(models.TextChoices):
         ATENDE = "ATENDE", "Atende"
         NAO_ATENDE = "NAO_ATENDE", "Não Atende"
+        DOC_NAO_APRESENTADO = "DOC_NAO_APRESENTADO", "Documento não apresentado"
         NAO_ENVIADO = "NAO_ENVIADO", "Não Enviado"
         NAO_APLICAVEL = "NAO_APLICAVEL", "Não Aplicável"
         EM_BRANCO = "EM_BRANCO", "Não Avaliado"

@@ -542,7 +542,10 @@ html,
 .status-ATENDE:has(input:checked) {background:var(--success-bg);color:var(--success-text);border-color:var(--success-text);}
 .status-NAO_ATENDE:has(input:checked) {background:var(--danger-bg,var(--accent-red-50));color:var(--accent-red-900);border-color:var(--accent-red-700);}
 .status-NAO_APLICAVEL:has(input:checked) {background:var(--surface-muted);border-color:var(--text-secondary);}
+.status-DOC_NAO_APRESENTADO:has(input:checked) {background:var(--danger-bg,var(--accent-red-50));color:var(--accent-red-900);border-color:var(--accent-red-700);border-style:dashed;}
 .status-option:focus-within {outline:2px solid var(--action-600);outline-offset:3px;}
+.document-details.doc-not-presented {opacity:.5;}
+.document-details.doc-not-presented summary::after {content:" — sem documento (bloqueado)";color:var(--accent-red-700);font-weight:600;}
 .check-notes {margin-top:1rem;max-width:42rem;}
 .check-notes textarea {min-height:3rem;}
 .document-details {margin-top:1rem;color:var(--text-secondary);font-size:.8rem;}

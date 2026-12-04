@@ -10,12 +10,18 @@ class CheckResultForm(forms.Form):
         super().__init__(*args, prefix=result.input_prefix, **kwargs)
         self.result = result
         definition = result.definition
+        # "Documento não apresentado" é oferecido sempre que "Não atende" estiver
+        # disponível para o item, como decisão terminal de ausência do documento.
+        offers_doc_missing = "NAO_ATENDE" in definition.allowed_statuses
         self.fields["status"] = forms.ChoiceField(
             label="Resultado",
             choices=[
                 (value, label)
                 for value, label in CheckResult.Status.choices
-                if value in {*definition.allowed_statuses, "EM_BRANCO"}
+                if (
+                    value in {*definition.allowed_statuses, "EM_BRANCO"}
+                    or (value == "DOC_NAO_APRESENTADO" and offers_doc_missing)
+                )
                 and (value != "NAO_ENVIADO" or result.status == "NAO_ENVIADO")
             ],
             initial=result.status,
@@ -66,7 +72,7 @@ class CheckResultForm(forms.Form):
     def clean(self):
         data = super().clean()
         status = data.get("status") or self.data.get(self.add_prefix("status"))
-        if status in {"NAO_ATENDE", "NAO_APLICAVEL"}:
+        if status in {"NAO_ATENDE", "NAO_APLICAVEL", "DOC_NAO_APRESENTADO"}:
             for optional_field in ("document_cnpj", "valid_until", "opened_on", "numeric_value"):
                 if optional_field in self._errors:
                     self._errors.pop(optional_field, None)

@@ -39,10 +39,13 @@ def is_required(requirement, definition):
 
 
 def status_rules(definition):
-    return (
-        definition.accepted_statuses or ["ATENDE", "NAO_APLICAVEL"],
-        definition.failure_statuses or ["NAO_ATENDE", "NAO_ENVIADO"],
-    )
+    accepted = definition.accepted_statuses or ["ATENDE", "NAO_APLICAVEL"]
+    failures = definition.failure_statuses or ["NAO_ATENDE", "NAO_ENVIADO"]
+    # "Documento não apresentado" é sempre impeditivo e decisão terminal
+    # (nunca pendente), independentemente da configuração armazenada do item.
+    if "DOC_NAO_APRESENTADO" not in failures:
+        failures = [*failures, "DOC_NAO_APRESENTADO"]
+    return accepted, failures
 
 
 def blocking_results(evaluation):

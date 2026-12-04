@@ -371,16 +371,46 @@ def evaluation_conclude_view(request: HttpRequest, evaluation_id: int) -> HttpRe
     return redirect("evaluation-workspace", submission_id=evaluation.submission_id)
 
 
+def _prior_contract_advisory(submission):
+    """Aviso de experiência prévia: este CNPJ já consta na nossa base de contratos.
+
+    A fonte é a base de cruzamento (ParticipationRestriction) carregada com
+    CNPJ + contrato; serve como apoio à conferência do Anexo III (experiência).
+    """
+    from apps.institutions.cnpj import normalize_cnpj
+    from apps.submissions.models import ParticipationRestriction
+
+    cnpj = normalize_cnpj(submission.institution.cnpj or "")
+    if not cnpj:
+        return None
+    records = ParticipationRestriction.objects.filter(
+        edital_id=submission.edital_id, cnpj=cnpj
+    ).values_list("reference_period", flat=True)
+    records = list(records)
+    if not records:
+        return None
+    periods = sorted({period for period in records if period})
+    return {"periods": periods, "text": "CNPJ já teve contrato com a gente."}
+
+
 def workspace_context(request, evaluation, bound_forms=None):
     can_edit = RolePermissionPolicy.can_edit_evaluation(request.user, evaluation)
     can_reopen = RolePermissionPolicy.can_reopen_evaluation(
         request.user, evaluation
     ) and EvaluationService.is_reopenable(evaluation)
     rows = definition_rows(evaluation)
+    prior_contract = _prior_contract_advisory(evaluation.submission)
     sections = {}
     outcomes = []
     pending_items = []
-    counts = {"ATENDE": 0, "NAO_ATENDE": 0, "NAO_APLICAVEL": 0, "EM_BRANCO": 0, "NAO_ENVIADO": 0}
+    counts = {
+        "ATENDE": 0,
+        "NAO_ATENDE": 0,
+        "DOC_NAO_APRESENTADO": 0,
+        "NAO_APLICAVEL": 0,
+        "EM_BRANCO": 0,
+        "NAO_ENVIADO": 0,
+    }
     for requirement, definition, result in rows:
         section = sections.setdefault(
             requirement.pk,
@@ -418,6 +448,9 @@ def workspace_context(request, evaluation, bound_forms=None):
                     "form": form,
                     "number": item_number,
                     "validations": alerts,
+                    "prior_contract": prior_contract
+                    if requirement.code == "ANEXO_III"
+                    else None,
                     "cnpj_rel": result.cnpj_relationship,
                     "detail_fields": [
                         field for field in form if field.name not in {"status", "notes"}
