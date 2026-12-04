@@ -53,9 +53,9 @@ class EvaluationService:
     @transaction.atomic
     def initialize_evaluation(cls, submission: Submission, analyst: User) -> Evaluation:
         """Inicializa ou obtém a avaliação de uma submissão, gerando registros de checagem em branco."""
-        from apps.submissions.services.eligibility import ParticipationEligibilityService
-
-        ParticipationEligibilityService.require_assignable(submission)
+        # Restrição de contrato vigente (cruzamento) é apenas um AVISO ao analista:
+        # ele pode iniciar a análise mesmo assim ou inaptar o processo (ver
+        # reject_for_active_contract). O bloqueio duro foi removido deliberadamente.
         target_analyst = submission.assigned_analyst or analyst
         evaluation, created = Evaluation.objects.get_or_create(
             submission=submission,
@@ -137,9 +137,8 @@ class EvaluationService:
             allowed_statuses.add(Submission.WorkflowStatus.RECEIVED)
         if submission.workflow_status not in allowed_statuses:
             raise ValidationError("Processo não está no estágio de início da análise.")
-        from apps.submissions.services.eligibility import ParticipationEligibilityService
-
-        ParticipationEligibilityService.require_assignable(submission)
+        # A restrição de contrato vigente (cruzamento) deixou de ser bloqueio duro:
+        # é um aviso na tela de início; o analista pode iniciar mesmo assim.
         from apps.submissions.services.workflow import WorkflowService
 
         if submission.workflow_status == Submission.WorkflowStatus.RECEIVED:
@@ -157,6 +156,63 @@ class EvaluationService:
             reason="Análise iniciada por POST.",
         )
         return evaluation
+
+    CONTRACT_REJECTION_REASON = "Contrato de 2024 em diante — não aceito (cruzamento de dados)."
+
+    @classmethod
+    @transaction.atomic
+    def reject_for_active_contract(cls, submission, actor):
+        """Inapta o processo por contrato vigente (2024+) antes de iniciar a análise.
+
+        Alternativa ao "iniciar mesmo assim": o analista/coordenação registra que o
+        impedimento se confirmou. Transita o processo para INELEGÍVEL, encerra as
+        atribuições ativas e deixa o motivo registrado na auditoria.
+        """
+        from apps.submissions.models import Assignment
+        from apps.submissions.services.workflow import WorkflowService
+
+        submission = (
+            Submission.objects.select_for_update()
+            .select_related("edital", "institution")
+            .get(pk=submission.pk)
+        )
+        is_coord_or_admin = actor.is_superuser or actor.role in {
+            User.Role.ADMINISTRADOR,
+            User.Role.COORDENADOR,
+        }
+        is_assigned_analyst = (
+            actor.role == User.Role.ANALISTA and submission.assigned_analyst == actor
+        )
+        if not (is_assigned_analyst or is_coord_or_admin):
+            raise PermissionDenied("Somente o analista atribuído ou a coordenação pode inaptar.")
+        if Evaluation.objects.filter(submission=submission).exists():
+            raise ValidationError("Análise já iniciada; inapte pelo fluxo da análise.")
+        if submission.workflow_status not in {
+            Submission.WorkflowStatus.RECEIVED,
+            Submission.WorkflowStatus.ASSIGNED,
+        }:
+            raise ValidationError("Processo não está no estágio de início da análise.")
+        WorkflowService.transition(
+            submission,
+            Submission.WorkflowStatus.INELIGIBLE,
+            actor,
+            reason=cls.CONTRACT_REJECTION_REASON,
+            metadata={"contract_rejection": True},
+        )
+        for assignment in submission.assignments.filter(status=Assignment.Status.ACTIVE):
+            assignment.status = Assignment.Status.CANCELLED
+            assignment.ended_at = timezone.now()
+            assignment.reason = cls.CONTRACT_REJECTION_REASON
+            assignment.save(update_fields=["status", "ended_at", "reason"])
+        AuditEvent.objects.create(
+            actor=actor,
+            entity_type="Submission",
+            entity_id=str(submission.pk),
+            action="REJECT_ACTIVE_CONTRACT",
+            new_value=Submission.WorkflowStatus.INELIGIBLE,
+            metadata={"reason": cls.CONTRACT_REJECTION_REASON},
+        )
+        return submission
 
     @staticmethod
     def enforce_edit(evaluation, actor):

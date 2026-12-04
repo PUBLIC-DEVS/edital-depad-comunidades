@@ -196,10 +196,24 @@ def evaluation_workspace_view(request: HttpRequest, submission_id: int) -> HttpR
             and submission.workflow_status
             in {Submission.WorkflowStatus.RECEIVED, Submission.WorkflowStatus.ASSIGNED}
         )
+        from apps.submissions.services.eligibility import ParticipationEligibilityService
+
+        restrictions = list(
+            ParticipationEligibilityService.active_restrictions(
+                submission.edital, submission.institution.cnpj
+            )
+        )
         return render(
             request,
             "evaluations/not_started.html",
-            {"submission": submission, "can_start": can_start},
+            {
+                "submission": submission,
+                "can_start": can_start,
+                "contract_restricted": bool(restrictions),
+                "restriction_reasons": sorted(
+                    {r.reason for r in restrictions if r.reason}
+                ),
+            },
         )
 
     context = workspace_context(request, evaluation)
@@ -212,6 +226,27 @@ def evaluation_start_view(request, submission_id):
     submission = enforce_submission_access(request, submission_id)
     EvaluationService.start_evaluation(submission, request.user)
     return redirect("evaluation-workspace", submission_id=submission.pk)
+
+
+@login_required
+@require_POST
+def evaluation_inaptar_view(request: HttpRequest, submission_id: int) -> HttpResponse:
+    """Inapta o processo por contrato vigente (2024+) antes de iniciar a análise."""
+    from django.core.exceptions import PermissionDenied, ValidationError
+
+    submission = enforce_submission_access(request, submission_id)
+    try:
+        EvaluationService.reject_for_active_contract(submission, request.user)
+    except (ValidationError, PermissionDenied) as exc:
+        messages.error(request, "; ".join(getattr(exc, "messages", None) or [str(exc)]))
+        return redirect("evaluation-workspace", submission_id=submission.pk)
+    messages.success(
+        request,
+        f"Processo {submission.processo_sei} inaptado: contrato de 2024 em diante não aceito.",
+    )
+    if request.user.role == User.Role.ANALISTA:
+        return redirect("my-evaluations")
+    return redirect("submission-detail", submission.pk)
 
 
 @login_required
@@ -399,8 +434,15 @@ def workspace_context(request, evaluation, bound_forms=None):
     can_reopen = RolePermissionPolicy.can_reopen_evaluation(
         request.user, evaluation
     ) and EvaluationService.is_reopenable(evaluation)
+    from apps.submissions.services.eligibility import ParticipationEligibilityService
+
     rows = definition_rows(evaluation)
     prior_contract = _prior_contract_advisory(evaluation.submission)
+    active_restrictions = list(
+        ParticipationEligibilityService.active_restrictions(
+            evaluation.submission.edital, evaluation.submission.institution.cnpj
+        )
+    )
     sections = {}
     outcomes = []
     pending_items = []
@@ -485,4 +527,6 @@ def workspace_context(request, evaluation, bound_forms=None):
         "validation_outcomes": outcomes,
         "related_root_submissions": list(evaluation.submission.related_root_submissions),
         "submission_alerts": SubmissionAnomalyDetector.check_submission(evaluation.submission),
+        "contract_restricted": bool(active_restrictions),
+        "restriction_reasons": sorted({r.reason for r in active_restrictions if r.reason}),
     }

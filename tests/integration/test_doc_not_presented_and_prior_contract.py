@@ -127,3 +127,46 @@ class TestDocNotPresentedAndPriorContract:
         # Popup "O que analisar?" para o Anexo III.
         assert "O que analisar?" in body
         assert "Documento III" in body
+
+    def _active_restriction(self, setup_data):
+        return ParticipationRestriction.objects.create(
+            edital=setup_data["edital"],
+            cnpj=setup_data["inst"].cnpj,
+            reason="Contrato vigente (227/2025)",
+            source="cruzamento",
+            reference_period="227/2025",
+            active=True,
+            created_by=setup_data["coord"],
+        )
+
+    def test_warning_and_start_allowed_despite_restriction(self, client, setup_data):
+        analyst = setup_data["analyst"]
+        sub = setup_data["sub"]
+        self._active_restriction(setup_data)
+        client.force_login(analyst)
+        resp = client.get(reverse("evaluation-workspace", kwargs={"submission_id": sub.id}))
+        body = resp.content.decode("utf-8")
+        assert "contrato de 2024 em diante" in body.lower()
+        assert reverse("evaluation-inaptar-contract", kwargs={"submission_id": sub.id}) in body
+        # Iniciar mesmo assim deve funcionar (restrição virou aviso, não bloqueio).
+        ev = EvaluationService.start_evaluation(sub, analyst=analyst)
+        assert ev.pk
+        sub.refresh_from_db()
+        assert sub.workflow_status == Submission.WorkflowStatus.UNDER_ANALYSIS
+
+    def test_inaptar_by_contract(self, client, setup_data):
+        from apps.audit.models import AuditEvent
+
+        analyst = setup_data["analyst"]
+        sub = setup_data["sub"]
+        self._active_restriction(setup_data)
+        client.force_login(analyst)
+        url = reverse("evaluation-inaptar-contract", kwargs={"submission_id": sub.id})
+        resp = client.post(url)
+        assert resp.status_code == 302
+        sub.refresh_from_db()
+        assert sub.workflow_status == Submission.WorkflowStatus.INELIGIBLE
+        assert not sub.assignments.filter(status="ACTIVE").exists()
+        assert AuditEvent.objects.filter(
+            entity_type="Submission", entity_id=str(sub.pk), action="REJECT_ACTIVE_CONTRACT"
+        ).exists()

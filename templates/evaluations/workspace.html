@@ -19,6 +19,12 @@
    · Vagas: <strong>{{ submission.total_vagas }}</strong> (Fem: {{ submission.vagas_femininas }} · Mães: {{ submission.vagas_maes_nutrizes }} · Masc: {{ submission.vagas_masculinas }})
   </p>
  </header>
+ {% if contract_restricted %}
+ <section role="alert" class="rounded-xl border-2 border-red-600 bg-red-50 p-4 text-red-900">
+  <p class="font-extrabold text-red-700 uppercase text-sm">⚠️ CNPJ com contrato de 2024 em diante</p>
+  <p class="text-xs mt-1">Verifique se o contrato consta na base como vigente de 2024 em diante. Se o impedimento se confirmar, inapte o processo.{% if restriction_reasons %} <span class="font-semibold">({{ restriction_reasons|join:"; " }})</span>{% endif %}</p>
+ </section>
+ {% endif %}
  {% if related_root_submissions or submission_alerts %}
  <section class="card p-4 bg-amber-50/70 border border-amber-200 space-y-3 text-amber-950" aria-label="Alertas de triagem e vínculo Matriz/Filial">
   <p class="font-bold uppercase tracking-wider text-amber-900 text-xs">Apoio à conferência</p>

@@ -33,7 +33,41 @@
 
         <p class="text-xs text-slate-500">A análise documental ainda não foi formalmente iniciada para este processo.</p>
 
-        {% if can_start %}
+        {% if can_start and contract_restricted %}
+            <div role="alert" class="mt-2 rounded-xl border-2 border-red-600 bg-red-50 p-5 text-left max-w-xl mx-auto space-y-3">
+                <p class="text-red-700 font-extrabold text-lg sm:text-xl leading-tight uppercase">
+                    ⚠️ CNPJ já tem contrato de 2024 em diante!
+                </p>
+                <p class="text-red-900 font-bold text-sm">
+                    Antes de assumir a análise, verifique se o contrato realmente consta na
+                    nossa base como vigente de 2024 em diante.
+                </p>
+                {% if restriction_reasons %}
+                <ul class="text-xs text-red-800 list-disc list-inside bg-white/60 rounded-lg p-2.5 border border-red-200">
+                    {% for reason in restriction_reasons %}<li>{{ reason }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+                <p class="text-xs text-red-800">
+                    Se o impedimento se confirmar, <strong>inapte o processo</strong>. Caso contrário,
+                    você pode iniciar a análise normalmente.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                    <form method="post" action="{% url 'evaluation-start' submission_id=submission.id %}" class="flex-1">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-secondary w-full text-sm font-semibold px-4 py-2.5">
+                            Iniciar análise mesmo assim
+                        </button>
+                    </form>
+                    <form method="post" action="{% url 'evaluation-inaptar-contract' submission_id=submission.id %}" class="flex-1"
+                          onsubmit="return confirm('Inaptar este processo por contrato de 2024 em diante não aceito?');">
+                        {% csrf_token %}
+                        <button type="submit" class="w-full text-sm font-bold px-4 py-2.5 rounded-lg bg-red-700 text-white hover:bg-red-800 shadow-sm">
+                            Inaptar processo
+                        </button>
+                    </form>
+                </div>
+            </div>
+        {% elif can_start %}
             <form method="post" action="{% url 'evaluation-start' submission_id=submission.id %}" class="pt-2">
                 {% csrf_token %}
                 <button type="submit" class="btn-primary text-sm font-bold px-6 py-2.5 shadow-sm">

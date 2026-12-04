@@ -10,6 +10,11 @@ urlpatterns = [
         name="evaluation-start",
     ),
     path(
+        "processo/<int:submission_id>/inaptar-contrato/",
+        views.evaluation_inaptar_view,
+        name="evaluation-inaptar-contract",
+    ),
+    path(
         "processo/<int:submission_id>/",
         views.evaluation_workspace_view,
         name="evaluation-workspace",
