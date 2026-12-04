@@ -18,6 +18,7 @@ from apps.accounts.permissions import (
     require_role,
 )
 from apps.editais.operational import operational_edital_required
+from apps.evaluations.analysis_guide import guide_for
 from apps.evaluations.assessment import definition_rows, is_required, status_rules
 from apps.evaluations.forms import CheckResultForm
 from apps.evaluations.models import Evaluation
@@ -414,7 +415,12 @@ def workspace_context(request, evaluation, bound_forms=None):
     for requirement, definition, result in rows:
         section = sections.setdefault(
             requirement.pk,
-            {"requirement": requirement, "number": to_roman(len(sections) + 1), "checks": []},
+            {
+                "requirement": requirement,
+                "number": to_roman(len(sections) + 1),
+                "checks": [],
+                "guide": guide_for(requirement.code),
+            },
         )
         if result:
             item_number = f"{section['number']}.{len(section['checks']) + 1}"

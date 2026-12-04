@@ -49,7 +49,7 @@
  <div class="document-list">
  {% for section in document_sections %}
   <section class="document-block" aria-labelledby="document-{{ section.number }}">
-    <h2 id="document-{{ section.number }}"><span class="document-number">{{ section.number }}</span>{{ section.requirement.name }}</h2>
+    <h2 id="document-{{ section.number }}" class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="document-number">{{ section.number }}</span><span>{{ section.requirement.name }}</span>{% include "partials/analysis_guide_modal.html" with guide=section.guide guide_title=section.requirement.name %}</h2>
     {% for item in section.checks %}
     <form id="check-card-{{ item.result.pk }}" class="check-form" method="post" action="{% url 'evaluation-save-draft' evaluation.pk %}" {% if can_edit %}hx-post="{% url 'evaluation-save-draft' evaluation.pk %}" hx-trigger="change delay:500ms, submit" hx-swap="none" hx-sync="#analysis-workspace:queue all"{% endif %}>
      {% csrf_token %}

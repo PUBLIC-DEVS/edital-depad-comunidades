@@ -124,3 +124,6 @@ class TestDocNotPresentedAndPriorContract:
         body = response.content.decode("utf-8")
         assert "CNPJ já teve contrato com a gente" in body
         assert "2023" in body
+        # Popup "O que analisar?" para o Anexo III.
+        assert "O que analisar?" in body
+        assert "Documento III" in body

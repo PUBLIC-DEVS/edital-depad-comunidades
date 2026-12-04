@@ -11,6 +11,7 @@ from django.views.decorators.http import require_POST
 from apps.accounts.models import User
 from apps.accounts.permissions import RolePermissionPolicy, require_role
 from apps.editais.operational import operational_edital_required
+from apps.evaluations.analysis_guide import guide_for
 from apps.evaluations.assessment import blocking_results, definition_rows
 from apps.evaluations.models import CheckResult
 from apps.evaluations.validation_rules import ValidationRuleEvaluator
@@ -113,6 +114,7 @@ def review_detail_view(request: HttpRequest, review_id: int) -> HttpResponse:
                 "checks": [],
                 "has_attention": False,
                 "has_matriz_filial": False,
+                "guide": guide_for(req.code),
             },
         )
         if result:

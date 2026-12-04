@@ -151,7 +151,7 @@
 
  {% for section in req_sections %}
  <section class="document-block" x-show="viewFilter === 'all' || (viewFilter === 'attention' && {{ section.has_attention|yesno:'true,false' }}) || (viewFilter === 'matriz_filial' && {{ section.has_matriz_filial|yesno:'true,false' }})">
-  <h2><span class="document-number">{{ section.number }}</span>{{ section.requirement.name }}</h2>
+  <h2 class="flex flex-wrap items-center gap-x-2 gap-y-1"><span class="document-number">{{ section.number }}</span><span>{{ section.requirement.name }}</span>{% include "partials/analysis_guide_modal.html" with guide=section.guide guide_title=section.requirement.name %}</h2>
   {% for item in section.checks %}
   <form class="check-form {% if item.result.status == 'NAO_ATENDE' or item.result.status == 'NAO_ENVIADO' or item.result.status == 'DOC_NAO_APRESENTADO' %}review-failed{% endif %}"
         method="post"
