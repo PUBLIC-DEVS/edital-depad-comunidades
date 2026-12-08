@@ -223,8 +223,13 @@ def evaluation_workspace_view(request: HttpRequest, submission_id: int) -> HttpR
 @login_required
 @require_POST
 def evaluation_start_view(request, submission_id):
+    from django.core.exceptions import ValidationError
+
     submission = enforce_submission_access(request, submission_id)
-    EvaluationService.start_evaluation(submission, request.user)
+    try:
+        EvaluationService.start_evaluation(submission, request.user)
+    except ValidationError as exc:
+        messages.warning(request, "; ".join(getattr(exc, "messages", None) or [str(exc)]))
     return redirect("evaluation-workspace", submission_id=submission.pk)
 
 

@@ -132,6 +132,11 @@ class EvaluationService:
         )
         if not (is_assigned_analyst or is_coord_or_admin):
             raise PermissionDenied("Somente o analista atribuído pode iniciar análise.")
+        # Idempotência: se a análise já foi iniciada (ex.: duplo clique no botão ou
+        # aba antiga reenviando o POST), não estoura erro — apenas devolve a avaliação
+        # existente para que a view redirecione de volta ao workspace.
+        if submission.workflow_status == Submission.WorkflowStatus.UNDER_ANALYSIS:
+            return cls.initialize_evaluation(submission, analyst)
         allowed_statuses = {Submission.WorkflowStatus.ASSIGNED}
         if is_coord_or_admin:
             allowed_statuses.add(Submission.WorkflowStatus.RECEIVED)

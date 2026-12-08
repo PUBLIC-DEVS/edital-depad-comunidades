@@ -154,6 +154,23 @@ class TestDocNotPresentedAndPriorContract:
         sub.refresh_from_db()
         assert sub.workflow_status == Submission.WorkflowStatus.UNDER_ANALYSIS
 
+    def test_start_is_idempotent_when_already_under_analysis(self, client, setup_data):
+        analyst = setup_data["analyst"]
+        sub = setup_data["sub"]
+        client.force_login(analyst)
+        first = EvaluationService.start_evaluation(sub, analyst=analyst)
+        sub.refresh_from_db()
+        assert sub.workflow_status == Submission.WorkflowStatus.UNDER_ANALYSIS
+
+        # Re-chamar (duplo clique / aba antiga) não estoura: devolve a mesma avaliação.
+        again = EvaluationService.start_evaluation(sub, analyst=analyst)
+        assert again.pk == first.pk
+
+        # E o POST na view redireciona ao workspace em vez de tela 500.
+        resp = client.post(reverse("evaluation-start", kwargs={"submission_id": sub.id}))
+        assert resp.status_code == 302
+        assert resp.url == reverse("evaluation-workspace", kwargs={"submission_id": sub.id})
+
     def test_inaptar_by_contract(self, client, setup_data):
         from apps.audit.models import AuditEvent
 
