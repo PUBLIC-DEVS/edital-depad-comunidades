@@ -101,6 +101,12 @@ TEAM_ANALYSTS: tuple[dict[str, str], ...] = (
         "last_name": "Pereira",
         "email": "leonardo.spereira@mds.gov.br",
     },
+    {
+        "username": "nathalia.neves",
+        "first_name": "Nathalia",
+        "last_name": "Neves",
+        "email": "nathalia.neves@mds.gov.br",
+    },
 )
 
 TEAM_REVIEWERS: tuple[dict[str, str], ...] = (

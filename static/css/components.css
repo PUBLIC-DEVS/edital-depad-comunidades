@@ -552,6 +552,11 @@ html,
 .document-details summary, .support-alerts summary {cursor:pointer;}
 .support-alerts {margin-top:.8rem;color:var(--warning-text);font-size:.75rem;}
 .check-save {margin-top:1rem;}
+.check-save-row {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.check-save-row .check-save, .check-save-row > button {margin-top:0;}
+.check-saved {font-size:.8rem;font-weight:600;color:var(--success-text,#15803d);opacity:0;transform:translateY(2px);transition:opacity .18s ease,transform .18s ease;pointer-events:none;}
+.check-saved.is-visible {opacity:1;transform:translateY(0);}
+.check-saved.is-error {color:var(--accent-red-700);}
 .analyst-summary {display:flex;gap:3rem;padding:1.25rem 0;border-bottom:1px solid var(--border-default);}
 .analyst-summary dt {color:var(--text-secondary);font-size:.8rem;}.analyst-summary dd {font-size:1.75rem;font-weight:700;}
 @media(max-width:639px) {.check-form {padding:1rem;}.document-block h2 {padding:1rem;}.analysis-summary {padding:1rem;}.status-option {padding:.65rem .7rem;font-size:.75rem;}.status-option:has(input:checked) {padding:calc(.65rem - 1px) calc(.7rem - 1px);}.analyst-summary {gap:1.5rem;}}

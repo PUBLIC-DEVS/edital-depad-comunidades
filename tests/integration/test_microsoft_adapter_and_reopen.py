@@ -146,7 +146,7 @@ def test_ensure_team_provisions_analysts_and_reviewers_and_binds_email_later():
     from django.core.management import call_command
 
     call_command("ensure_team")
-    assert User.objects.filter(role=User.Role.ANALISTA, is_active=True).count() == 12
+    assert User.objects.filter(role=User.Role.ANALISTA, is_active=True).count() == 13
     assert User.objects.filter(role=User.Role.REVISOR, is_active=True).count() == 6
 
     # Preparado para vincular o e-mail @mds.gov.br quando disponível e autenticar via Entra ID

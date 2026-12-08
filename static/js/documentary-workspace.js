@@ -32,6 +32,19 @@
       updateConclude();
     }
   });
+  const flashTimers = new WeakMap();
+  const flashSaved = (form, ok) => {
+    const badge = form.querySelector('.check-saved');
+    if (!badge) return;
+    const now = new Date();
+    const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    badge.textContent = ok ? ('✓ Salvo ' + hhmm) : '✕ Não salvo';
+    badge.classList.toggle('is-error', !ok);
+    badge.classList.add('is-visible');
+    const prev = flashTimers.get(badge);
+    if (prev) clearTimeout(prev);
+    if (ok) flashTimers.set(badge, setTimeout(() => badge.classList.remove('is-visible'), 3000));
+  };
   const finalizeRequest = event => {
     const xhr = event.detail && event.detail.xhr;
     if (xhr) inFlight.delete(xhr);
@@ -46,6 +59,9 @@
       else field.removeAttribute('aria-invalid');
     });
     if (versions.get(pending.form) === pending.version) dirty.delete(pending.form);
+    const savedHeader = xhr.getResponseHeader && xhr.getResponseHeader('X-Draft-Saved');
+    const ok = event.detail.successful && savedHeader !== 'false';
+    flashSaved(pending.form, ok);
     if (!event.detail.successful) {
       const summary = document.getElementById('analysis-summary');
       if (summary) {
