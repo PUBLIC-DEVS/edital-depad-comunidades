@@ -196,6 +196,7 @@ def evaluation_workspace_view(request: HttpRequest, submission_id: int) -> HttpR
             and submission.workflow_status
             in {Submission.WorkflowStatus.RECEIVED, Submission.WorkflowStatus.ASSIGNED}
         )
+        from apps.submissions.services.duplicates import DuplicateService
         from apps.submissions.services.eligibility import ParticipationEligibilityService
 
         restrictions = list(
@@ -203,16 +204,18 @@ def evaluation_workspace_view(request: HttpRequest, submission_id: int) -> HttpR
                 submission.edital, submission.institution.cnpj
             )
         )
+        duplicate_winner = DuplicateService.suppressed_duplicate_winner(submission)
         return render(
             request,
             "evaluations/not_started.html",
             {
                 "submission": submission,
-                "can_start": can_start,
+                "can_start": can_start and duplicate_winner is None,
                 "contract_restricted": bool(restrictions),
                 "restriction_reasons": sorted(
                     {r.reason for r in restrictions if r.reason}
                 ),
+                "duplicate_winner": duplicate_winner,
             },
         )
 

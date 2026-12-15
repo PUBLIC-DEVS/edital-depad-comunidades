@@ -33,6 +33,46 @@ class DuplicateService:
         return groups
 
     @classmethod
+    def group_members(cls, submission: Submission) -> list[Submission]:
+        """Todas as inscrições do mesmo edital com o mesmo CNPJ normalizado."""
+        cnpj = normalize_cnpj(submission.institution.cnpj)
+        candidates = Submission.objects.filter(edital=submission.edital).select_related(
+            "institution"
+        )
+        return [s for s in candidates if normalize_cnpj(s.institution.cnpj) == cnpj]
+
+    @classmethod
+    def suppressed_duplicate_winner(cls, submission: Submission):
+        """Se a inscrição é uma duplicata suprimida, devolve a inscrição que prevalece.
+
+        Usa a mesma política/escopo de duplicidade do edital que o ranking oficial, de
+        modo que o bloqueio de distribuição/análise seja idêntico ao que será excluído do
+        ranking. Retorna ``None`` quando a inscrição é a que prevalece (1º registro) ou
+        quando não há duplicidade (ou a política é apenas de aviso).
+        """
+        members = cls.group_members(submission)
+        if len(members) <= 1:
+            return None
+        edital = submission.edital
+        resolution = cls.resolve_duplicates(
+            members,
+            edital.duplicate_policy,
+            include_closed=edital.duplicate_scope == "ABSOLUTE",
+        )
+        if submission.pk not in {s.pk for s in resolution.suppressed}:
+            return None
+        cnpj = normalize_cnpj(submission.institution.cnpj)
+        return next(
+            (s for s in resolution.retained if normalize_cnpj(s.institution.cnpj) == cnpj),
+            None,
+        )
+
+    @classmethod
+    def is_suppressed_duplicate(cls, submission: Submission) -> bool:
+        """True quando a inscrição é uma duplicata que não prevalece (não é o 1º registro)."""
+        return cls.suppressed_duplicate_winner(submission) is not None
+
+    @classmethod
     def resolve_duplicates(
         cls,
         submissions: Iterable[Submission],

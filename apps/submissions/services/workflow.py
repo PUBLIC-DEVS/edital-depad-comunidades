@@ -159,8 +159,16 @@ class WorkflowService:
             raise ValidationError("Processo não está em estágio permitido para distribuição.")
         if analyst.role != User.Role.ANALISTA:
             raise ValidationError("Responsável deve ser analista.")
+        from apps.submissions.services.duplicates import DuplicateService
         from apps.submissions.services.eligibility import ParticipationEligibilityService
 
+        winner = DuplicateService.suppressed_duplicate_winner(submission)
+        if winner is not None:
+            raise ValidationError(
+                "Inscrição duplicada (mesmo CNPJ): a análise cabe apenas ao 1º registro "
+                f"({winner.processo_sei}). Esta inscrição pode ser apenas registrada, "
+                "não distribuída."
+            )
         ParticipationEligibilityService.require_assignable(submission)
         if Evaluation.objects.filter(submission=submission).exists():
             raise ValidationError(

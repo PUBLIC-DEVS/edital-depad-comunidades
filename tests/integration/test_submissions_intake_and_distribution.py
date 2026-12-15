@@ -108,10 +108,16 @@ class TestSubmissionsIntakeAndDistribution:
     def test_bulk_assignment(self, setup_data):
         analyst1 = setup_data["analyst1"]
         distrib = setup_data["distrib"]
+        # Instituições distintas (CNPJs diferentes): não são duplicatas entre si.
+        cnpjs = ["11222333000181", "45997418000153", "33000167000101"]
         subs = [
             Submission.objects.create(
                 edital=setup_data["edital"],
-                institution=setup_data["inst"],
+                institution=Institution.objects.create(
+                    cnpj=cnpjs[i],
+                    name=f"OSC Bulk {i}",
+                    municipality=setup_data["mun"],
+                ),
                 processo_sei=f"71000.20{i}",
                 received_at=setup_data["now"],
                 municipality=setup_data["mun"],

@@ -57,6 +57,19 @@
         </section>
     {% endif %}
 
+    {% if duplicate_winner %}
+        <section role="alert" class="rounded-lg border-2 border-amber-600 bg-amber-50 p-4 text-amber-900 shadow-xs">
+            <h2 class="font-bold text-sm">⚠️ INSCRIÇÃO DUPLICADA (mesmo CNPJ)</h2>
+            <p class="text-xs mt-1">
+                Já existe um registro anterior desta instituição. A análise cabe apenas ao
+                <strong>1º registro</strong>:
+                <a href="{% url 'submission-detail' duplicate_winner.id %}" class="font-mono font-semibold text-[#0248AB] hover:underline">{{ duplicate_winner.processo_sei }}</a>
+                (recebido em {{ duplicate_winner.received_at|date:"d/m/Y H:i" }}).
+                Esta inscrição fica apenas registrada — não pode ser distribuída nem analisada, e não entra no ranking.
+            </p>
+        </section>
+    {% endif %}
+
     {% if can_release_restriction %}
         <section class="card p-5 bg-amber-50/50 border-amber-200">
             <h2 class="font-bold text-amber-900 text-sm">Liberar Bloqueio Pré-Análise</h2>

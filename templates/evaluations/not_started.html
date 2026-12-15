@@ -33,7 +33,24 @@
 
         <p class="text-xs text-slate-500">A análise documental ainda não foi formalmente iniciada para este processo.</p>
 
-        {% if can_start and contract_restricted %}
+        {% if duplicate_winner %}
+            <div role="alert" class="mt-2 rounded-xl border-2 border-amber-600 bg-amber-50 p-5 text-left max-w-xl mx-auto space-y-2">
+                <p class="text-amber-800 font-extrabold text-lg leading-tight">
+                    ⚠️ Inscrição duplicada (mesmo CNPJ)
+                </p>
+                <p class="text-amber-900 text-sm">
+                    Já existe um registro anterior desta instituição. A análise cabe apenas ao
+                    <strong>1º registro</strong>:
+                    <a href="{% url 'evaluation-workspace' submission_id=duplicate_winner.id %}"
+                       class="font-mono font-semibold text-[#0248AB] hover:underline">{{ duplicate_winner.processo_sei }}</a>
+                    (recebido em {{ duplicate_winner.received_at|date:"d/m/Y H:i" }}).
+                </p>
+                <p class="text-xs text-amber-800">
+                    Esta inscrição fica <strong>apenas registrada</strong> — não deve ser distribuída
+                    nem analisada, e não entra no ranking.
+                </p>
+            </div>
+        {% elif can_start and contract_restricted %}
             <div role="alert" class="mt-2 rounded-xl border-2 border-red-600 bg-red-50 p-5 text-left max-w-xl mx-auto space-y-3">
                 <p class="text-red-700 font-extrabold text-lg sm:text-xl leading-tight uppercase">
                     ⚠️ CNPJ já tem contrato de 2024 em diante!

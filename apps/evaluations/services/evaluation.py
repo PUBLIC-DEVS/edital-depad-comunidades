@@ -137,6 +137,16 @@ class EvaluationService:
         # existente para que a view redirecione de volta ao workspace.
         if submission.workflow_status == Submission.WorkflowStatus.UNDER_ANALYSIS:
             return cls.initialize_evaluation(submission, analyst)
+        # Duplicidade por CNPJ: só o 1º registro pode ser analisado. As demais
+        # inscrições do mesmo CNPJ ficam apenas registradas (não entram no ranking).
+        from apps.submissions.services.duplicates import DuplicateService
+
+        winner = DuplicateService.suppressed_duplicate_winner(submission)
+        if winner is not None:
+            raise ValidationError(
+                "Inscrição duplicada (mesmo CNPJ): a análise cabe apenas ao 1º registro "
+                f"({winner.processo_sei}). Esta inscrição não entra no ranking."
+            )
         allowed_statuses = {Submission.WorkflowStatus.ASSIGNED}
         if is_coord_or_admin:
             allowed_statuses.add(Submission.WorkflowStatus.RECEIVED)

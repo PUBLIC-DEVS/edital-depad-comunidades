@@ -211,11 +211,15 @@ def submission_detail_view(request: HttpRequest, submission_id: int) -> HttpResp
         "-assigned_at"
     )
 
+    from apps.submissions.services.duplicates import DuplicateService
+
+    duplicate_winner = DuplicateService.suppressed_duplicate_winner(submission)
     assignment_form = None
     restricted = ParticipationEligibilityService.is_restricted(submission)
     if (
         RolePermissionPolicy.can_distribute_submissions(request.user)
         and not restricted
+        and duplicate_winner is None
         and submission.workflow_status in {"RECEIVED", "ASSIGNED"}
         and not hasattr(submission, "evaluation")
     ):
@@ -226,6 +230,7 @@ def submission_detail_view(request: HttpRequest, submission_id: int) -> HttpResp
         "alerts": alerts,
         "assignment_history": assignment_history,
         "assignment_form": assignment_form,
+        "duplicate_winner": duplicate_winner,
         "can_distribute": RolePermissionPolicy.can_distribute_submissions(request.user),
         "restricted": restricted,
         "can_release_restriction": (
