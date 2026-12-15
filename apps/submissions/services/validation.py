@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 
 from apps.institutions.cnpj import extract_cnpj_root, normalize_cnpj, validate_cnpj
+from apps.institutions.sanctions import EmployerSanctionService
 from apps.submissions.models import Submission
 from apps.submissions.services.eligibility import ParticipationEligibilityService
 
@@ -111,6 +112,36 @@ class SubmissionAnomalyDetector:
                         f"{rule.reason} · {rule.source} · {rule.reference_period}".strip(" ·")
                         for rule in restrictions
                     ),
+                )
+            )
+
+        # 2c. Lista restritiva federal (lista negra): Trabalho Escravo / CEAC
+        sanction_result = EmployerSanctionService.check_cnpj(raw_cnpj)
+        if sanction_result.has_hits:
+            labels = ", ".join(sanction_result.list_labels)
+            details = []
+            for match in sanction_result.all_matches:
+                s = match.sanction
+                scope = (
+                    "mesmo CNPJ"
+                    if match.match_type == "EXACT"
+                    else f"mesma raiz (matriz/filial) — {s.formatted_document}"
+                )
+                who = s.employer_name or s.formatted_document
+                uf = f"/{s.uf}" if s.uf else ""
+                details.append(
+                    f"{s.get_list_type_display()}: {who}{uf} ({scope})"
+                    + (f" · {s.source_reference}" if s.source_reference else "")
+                )
+            alerts.append(
+                AnomalyAlert(
+                    code="EMPLOYER_SANCTION",
+                    severity="danger",
+                    message=(
+                        f"CNPJ consta em lista restritiva federal ({labels}). "
+                        "Verifique o impedimento antes de distribuir/analisar."
+                    ),
+                    details=tuple(details),
                 )
             )
 

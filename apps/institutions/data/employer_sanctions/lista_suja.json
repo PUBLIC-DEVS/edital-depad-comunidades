@@ -1,0 +1,4465 @@
+{
+  "list_type": "LISTA_SUJA",
+  "list_label": "Lista Suja do Trabalho Escravo",
+  "source_reference": "Atualização periódica de 6 de outubro de 2026. Cadastro atualizado em 07/12/2026.",
+  "source_file": "cadastro_de_empregadores.pdf",
+  "generated_at": "2026-12-15T15:00:05.917116+00:00",
+  "count": 495,
+  "entries": [
+    {
+      "document": "45960792000184",
+      "document_type": "CNPJ",
+      "document_root": "45960792",
+      "employer_name": "A. B. PIRES EMPREITEIRA LTDA",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "RUA URUGUAI, 840, IVINHEMA/MS"
+    },
+    {
+      "document": "49502109000116",
+      "document_type": "CNPJ",
+      "document_root": "49502109",
+      "employer_name": "A. C. DE S. MENDONCA LTDA",
+      "uf": "DF",
+      "action_year": "2025",
+      "establishment": "QUADRA QNA 11, LT 33, LOJA 03, TAGUATINGA/DF"
+    },
+    {
+      "document": "54951803000150",
+      "document_type": "CNPJ",
+      "document_root": "54951803",
+      "employer_name": "A2 ENGENHARIA LTDA",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "RUA UM, Nº 50, NOSSA SENHORA DO Ó, IPOJUCA/PE"
+    },
+    {
+      "document": "07680247730",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ABEL PIONA BERNABÉ",
+      "uf": "ES",
+      "action_year": "2024",
+      "establishment": "RODOVIA ES 436, SN, ZONA RURAL, NOVO BRASIL, GOVERNADOR LINDENBERG/ES"
+    },
+    {
+      "document": "59820683000176",
+      "document_type": "CNPJ",
+      "document_root": "59820683",
+      "employer_name": "AC CONSTRUTORA LTDA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "PEDREIRA, ZONA RURAL, ÀS MARGENS DA RODOVIA 122, EXU/PE"
+    },
+    {
+      "document": "14970422672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ADELICIO BARBOSA DE ARAUJO",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA BOA VISTA,ZONA RURAL, JANUÁRIA/MG"
+    },
+    {
+      "document": "82192421672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ADELMO GOMES DA SILVA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "SÍTIO SÃO ROMÃO, ZONA RURAL, IGARAPÉ/MG"
+    },
+    {
+      "document": "46859640120",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ADELSON NERES ALVES (*1)",
+      "uf": "",
+      "action_year": "",
+      "establishment": ""
+    },
+    {
+      "document": "01082981672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ADENIR ALVES DOS SANTOS",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE ADENIR ALVES DOS SANTOS, BELO HORIZONTE/MG"
+    },
+    {
+      "document": "22988881839",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ADILSON FERRAZ GOMES DA SILVA",
+      "uf": "DF",
+      "action_year": "2024",
+      "establishment": "TRAVESSA JOSE YOSHIE YAMAMOTO, 56, JARDIM NOVO OSASCO, OSASCO/SP"
+    },
+    {
+      "document": "81217099972",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ADILSON ROGERIO LEHMKUHL",
+      "uf": "SC",
+      "action_year": "2024",
+      "establishment": "ESTRADA GERAL DO RIO SALTINHO, CHAPADÃO DO LAGEADO/SC"
+    },
+    {
+      "document": "39202836515",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "AELSON CERQUEIRA DE SOUZA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DA COOPEDRAS, POVOADO DE TOMBADOR, JACOBINA/BA"
+    },
+    {
+      "document": "18490881871",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "AGNALDO MOREIRA DA SILVA MARQUES",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DA COOPEDRAS, POVOADO DE TOMBADOR, JACOBINA/BA"
+    },
+    {
+      "document": "29016801863",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "AGNES MEGUMI HORIGUCHI",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "FAZENDA KICTRI, FAZENDA PISCAMBINHA, BR-040, KM 106, ZONA RURAL, CRISTALINA/GO"
+    },
+    {
+      "document": "76647889353",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "AGOSTINHO JOSE RODRIGUES",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "ZONA RURAL, POVOADO FÉRIAS, MAGALHÃES DE ALMEIDA/MA"
+    },
+    {
+      "document": "10525337000176",
+      "document_type": "CNPJ",
+      "document_root": "10525337",
+      "employer_name": "AGROFLORESTAL SERRA DAS ABELHAS LTDA",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "SÍTIO SERRA DAS ABELHAS, ZONA RURAL, EXU-PE"
+    },
+    {
+      "document": "17326694000154",
+      "document_type": "CNPJ",
+      "document_root": "17326694",
+      "employer_name": "AGROPECUARIA FORMOSA LTDA",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "FAZENDA FORMOSA, BONITO/MS"
+    },
+    {
+      "document": "04746187000209",
+      "document_type": "CNPJ",
+      "document_root": "04746187",
+      "employer_name": "AGROPECUARIA OURO FINO LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA PIEDADE, RODOVIA DE FELIXLÂNDIA, SN, KM 01, BALÇA DE POMPÉU ZONA RURAL, FELIXLÂNDIA/MG"
+    },
+    {
+      "document": "57299132000183",
+      "document_type": "CNPJ",
+      "document_root": "57299132",
+      "employer_name": "AIRTON DE ARAUJO GOMES",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA SÃO JOSÉ, MUNICÍPIO DE CORUMBÁ/MS"
+    },
+    {
+      "document": "89240863168",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ALBERTO JUNIOR PELLIN",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA SUCURI II, CARACOL/ MS"
+    },
+    {
+      "document": "51268604100",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ALEXANDRE DUNGUEL PEREIRA",
+      "uf": "DF",
+      "action_year": "2024",
+      "establishment": "CHÁCARA 41/1, LOCALIZADA NO NÚCLEO RESIDENCIAL SOBRADINHO II, SOBRADINHO/ DF"
+    },
+    {
+      "document": "54890003000177",
+      "document_type": "CNPJ",
+      "document_root": "54890003",
+      "employer_name": "ALEXANDRE JUCELINO ZUKOVSKI",
+      "uf": "PR",
+      "action_year": "2024",
+      "establishment": "RUA AUSTRIA, 1028, CASCAVEL VELHO, CASCAVEL/PR"
+    },
+    {
+      "document": "02374844986",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ALEXSANDRO MARCOTI",
+      "uf": "PR",
+      "action_year": "2024",
+      "establishment": "SÍTIO GAROA, ESTRADA GAROA, KM 03, ZONA RURAL, TAPIRA-PR"
+    },
+    {
+      "document": "63060060959",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ALTEMAR ESTEVAM",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA REPRESA, RIBAS DO RIO PARDO/MS"
+    },
+    {
+      "document": "13165805000137",
+      "document_type": "CNPJ",
+      "document_root": "13165805",
+      "employer_name": "ALTENHOFEN COMÉRCIO DE HORTIFRUTIGRANJEIROS LTDA",
+      "uf": "SC",
+      "action_year": "2024",
+      "establishment": "COMUNIDADE LINHA PRESIDENTE BECKER, S/N, ZONA RURAL, ITAPIRANGA/SC"
+    },
+    {
+      "document": "41732445000224",
+      "document_type": "CNPJ",
+      "document_root": "41732445",
+      "employer_name": "ALTO FORTE FLORESTAS LTDA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA PERON, ZONA RURAL, CARAÍ/MG"
+    },
+    {
+      "document": "36014559191",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "AMADEU LUIZ DA SILVA",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "FAZENDA CURRAL PRETO, TERRA INDÍGENA APYTEREWA, ZONA RURAL, SÃO FÉLIX DO XINGU/PA"
+    },
+    {
+      "document": "13675206149",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "AMADO RODRIGUES BATISTA",
+      "uf": "GO",
+      "action_year": "2024",
+      "establishment": "SÍTIO ESPERANÇA, ROD. BR-060, KM 129, ZONA RURAL, GOIANÁPOLIS/GO"
+    },
+    {
+      "document": "75784140000440",
+      "document_type": "CNPJ",
+      "document_root": "75784140",
+      "employer_name": "AMAFIL INDUSTRIA E COMERCIO DE ALIMENTOS LTDA",
+      "uf": "PR",
+      "action_year": "2023",
+      "establishment": "CHÁCARA TRÊS IRMÃOS, CRUZEIRO DO SUL/PR"
+    },
+    {
+      "document": "57072919000108",
+      "document_type": "CNPJ",
+      "document_root": "57072919",
+      "employer_name": "AMBIENTAL HABITACIONAL SOUZA LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "RUA PARA, 1100, SAO GERALDO, ARAXÁ/MG"
+    },
+    {
+      "document": "34217959915",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANA CRISTINA GAYOTTO DE BORBA",
+      "uf": "SC",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE ANA CRISTINA GAYOTTO DE BORBA"
+    },
+    {
+      "document": "91599253615",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANA DE FATIMA AFONSO FERNANDES DA SILVA",
+      "uf": "MG",
+      "action_year": "2026",
+      "establishment": "FAZENDA BOA VISTA, ZONA RURAL, ITAMARANDIBA/MG"
+    },
+    {
+      "document": "97686808653",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANA FLAVIA DE OLIVEIRA LEITE",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA BARBOSA, ZONA RURAL, INGAÍ, MG"
+    },
+    {
+      "document": "09376282001091",
+      "document_type": "CNPJ",
+      "document_root": "09376282",
+      "employer_name": "ANA PAULA FERNANDES DE MENEZES LTDA",
+      "uf": "MT",
+      "action_year": "2026",
+      "establishment": "FAZENDA TAQUARI, ALTO TAQUARI/MT"
+    },
+    {
+      "document": "14270017406",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANDRE ALMEIDA DA SILVA",
+      "uf": "AL",
+      "action_year": "2024",
+      "establishment": "PEDREIRA PEDRA D’ÁGUA, ZONA RURAL DE PEDRA D’ÁGUA, TRAIPU/AL"
+    },
+    {
+      "document": "54909716653",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANDRE FERNANDO ROCHA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA DO AÇUDE, ZONA RURA, SÃO GONÇALO DO RIO PRETO/MG"
+    },
+    {
+      "document": "50079244000180",
+      "document_type": "CNPJ",
+      "document_root": "50079244",
+      "employer_name": "ANDRE LUIZ DA SILVEIRA CARVALHO",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "RUA ANTENOR KJELLIN, 25, LOMBA DO PINHEIRO, PORTO ALEGRE/RS"
+    },
+    {
+      "document": "24773880880",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANDRE OKANO",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA OLHO DO SOL, ZONA RURAL, TAPIRAÍ/MG"
+    },
+    {
+      "document": "06711521650",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANDRE PEREIRA ALVES",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "FAZENDA SÃO THOMAZ, ZONA RURAL, CACONDE/SP"
+    },
+    {
+      "document": "38158108172",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANDREA VALERIA CARVALHO DA SILVA",
+      "uf": "DF",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE ANDREA VALERIA CARVALHO DA SILVA"
+    },
+    {
+      "document": "01795046732",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANGELA MARIA AMARAL DA SILVEIRA",
+      "uf": "RJ",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE ANGELA MARIA AMARAL DA SILVEIRA, RIO DE JANEIRO/RJ"
+    },
+    {
+      "document": "09978372768",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANGELA MARIA PAOLINO REBORDOES",
+      "uf": "RJ",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE ANGELA MARIA PAOLINO REBORDOES, RIO DE JANEIRO/RJ"
+    },
+    {
+      "document": "08220332000193",
+      "document_type": "CNPJ",
+      "document_root": "08220332",
+      "employer_name": "ANTIX CONFECCOES LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA ANTÔNIO LINDORO DA SILVA, Nº 788, CASA 3, VILA ARICANDUVA, SÃO PAULO/SP"
+    },
+    {
+      "document": "38464080697",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO ALONSO DE PAIVA BORGES",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA TRÊS CRUZES, ZONA RURAL, IBIÁ/MG"
+    },
+    {
+      "document": "41402596120",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO BORGES BELFORT",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "FAZENDA SOL NASCENTE, S/N, TERRA INDÌGENA APYTEREWA, MUNICÌPIO DE SÃO FÉLIX DO XINGU/PA"
+    },
+    {
+      "document": "41146301634",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO CARLOS MACHADO DA FONSECA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA BELA VISTA, CANGALHA, ZONA RURAL, CORINTO/MG"
+    },
+    {
+      "document": "08315118854",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO DA SILVA LISBOA",
+      "uf": "PA",
+      "action_year": "2025",
+      "establishment": "FAZENDA ESTRELA DALVA, RODOVIA PA 150, KM 28, ZONA RURAL, NOVA IPIXUNA/PA"
+    },
+    {
+      "document": "00230198406",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO GUILHERME GUSMAO ROCHA",
+      "uf": "RJ",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE ANTONIO GUILHERME GUSMAO ROCHA, RIO DE JANEIRO/RJ"
+    },
+    {
+      "document": "21557390797",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO JOSE BROZEGUINI",
+      "uf": "ES",
+      "action_year": "2025",
+      "establishment": "SÍTIO SANTO ANTÔNIO, ZONA RURAL, SOORETAMA/ES"
+    },
+    {
+      "document": "93182210882",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO JOSE QUESSADA NETO",
+      "uf": "SP",
+      "action_year": "2022",
+      "establishment": "SÍTIO DO TOCO, ZONA RURAL, SÃO JOSÉ DO RIO PARDO/SP"
+    },
+    {
+      "document": "29598664520",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO MARCELINO SOUSA ROCHA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "POVOADO DE TOMBADOR, JACOBINA/BA"
+    },
+    {
+      "document": "51547961104",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO MARCONE QUEIROZ COUTINHO",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "ZONA RURAL DE SÃO FRANCISCO DO MARANHÃO/ MA"
+    },
+    {
+      "document": "98494899449",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO MARCOS CHAVES DA SILVA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DO POVOADO DA CAVALARIA, ZONA RURAL, PARNAMIRIM/PE"
+    },
+    {
+      "document": "55574017920",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "APARECIDO CHRISTOFOLLI",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA SÃO CRISTOVÃO I, NOVA ANDRADINA/MS"
+    },
+    {
+      "document": "98809687604",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "APARECIDO GONCALVES DE FARIA",
+      "uf": "MG",
+      "action_year": "2022",
+      "establishment": "FAZENDA CAPIM VERDE, ZONA RURAL, PERDIGÃO/MG"
+    },
+    {
+      "document": "07440153910",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ARIEL FERNANDO SCHOENHALS RITTER",
+      "uf": "SC",
+      "action_year": "2025",
+      "establishment": "LINHA SEDE CAPELA, ZONA RURAL, ITAPIRANGA/SC"
+    },
+    {
+      "document": "02406276015",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ARIEL MARTIN DE SOUZA MORAIS",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "ZONA RURAL, SÃO MARCOS/RS"
+    },
+    {
+      "document": "87884968487",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ARIELE PACIFICO GOMES",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "PEDREIRA LAJE, ZONA RURAL, TACIMA/PB"
+    },
+    {
+      "document": "11289929220",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ARISTIDES FORMIGHIERI JUNIOR",
+      "uf": "AC",
+      "action_year": "2025",
+      "establishment": "FAZENDA CABREÚVA, BR 364, KM 10, ZONA RURAL, BUJARI/AC"
+    },
+    {
+      "document": "37194000000180",
+      "document_type": "CNPJ",
+      "document_root": "37194000",
+      "employer_name": "ARMANDO CALICHO MONTANO 23476562875",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA FRANCISCO FERREIRA, 186, VILA DIONISIA, SÃO PAULO/SP"
+    },
+    {
+      "document": "01793721572",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ARMANDO PIO DE AZEVEDO FILHO",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "FAZENDA DE ARMANDO PIO DE AZEVEDO FILHO"
+    },
+    {
+      "document": "23317370025",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ARNO DILSON POSPICHIL",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "TERRENO CONTÍGUO À RESIDÊNCIA DE ARNO DILSON POSPICHIL"
+    },
+    {
+      "document": "95881794672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ARTUR GUIMARAES DUARTE",
+      "uf": "MG",
+      "action_year": "2026",
+      "establishment": "CARVOARIA, FAZENDA ALIANÇA, ZONA RUAL DE CORINTO/MG"
+    },
+    {
+      "document": "04434364600",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ATALIBA FERREIRA NETO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "SITIO CST0188, RANCHO QUILOMBO BUGIOS, ZONA RURAL, CRISTAIS/MG"
+    },
+    {
+      "document": "50867032987",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "AUGUSTO CESAR NASCIMENTO LOUREIRO",
+      "uf": "SC",
+      "action_year": "2025",
+      "establishment": "LINHA MORRO AGUDO, ZONA RURAL, JUPIÁ/SC"
+    },
+    {
+      "document": "29067936120",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "AURELIANO JOSE INACIO",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "ZONA RURAL, CALDAS NOVAS/GO"
+    },
+    {
+      "document": "27095036000152",
+      "document_type": "CNPJ",
+      "document_root": "27095036",
+      "employer_name": "BANGLA JEANS COMERCIO DE ROUPAS EIRELI",
+      "uf": "SP",
+      "action_year": "2022",
+      "establishment": "RUA MACLURA, Nº 144, CIDADE LÍDER, SÃO PAULO/SP"
+    },
+    {
+      "document": "38376970534",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "BENEDITA SEBASTIANA SANTOS OLIVEIRA",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE BENEDITA SEBASTIANA SANTOS OLIVEIRA, SANTO ESTÊVÃO/BA"
+    },
+    {
+      "document": "26826771691",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "BERNARDINO AMERICO SOARES GUIMARAES",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "SÍTIO EMPOEIRA, ZONA RURAL, JANUÁRIA/MG"
+    },
+    {
+      "document": "54684689000140",
+      "document_type": "CNPJ",
+      "document_root": "54684689",
+      "employer_name": "BIG BOI COMERCIO DE MADEIRAS E TRANSPORTES LTDA",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "FAZENDA SÃO JOÃO OU FAZENDA SANTA MARIA, ZONA RURAL, ANICUNS/GO"
+    },
+    {
+      "document": "22971106000175",
+      "document_type": "CNPJ",
+      "document_root": "22971106",
+      "employer_name": "BOIZAO EVENTOS LTDA",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "RUA MANOEL DE ABREU, 143, SÃO PAULO/SP"
+    },
+    {
+      "document": "12487414049",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "BRENO ARMINDO MULLER",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "ESTRADA ALVINO MULLER, LINHA TRAVESSAO, PARAÍSO DO SUL/RS"
+    },
+    {
+      "document": "65260163672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "BRENO MAGLIONI DO VALE",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "SÍTIO PINHALZINHO, BAIRRO POUSO DO CAMPO, SANTA RITA DO SAPUCAÍ/MG"
+    },
+    {
+      "document": "33432463000181",
+      "document_type": "CNPJ",
+      "document_root": "33432463",
+      "employer_name": "BRUNO ROGERIO PORTELA FIGUEIREDO LTDA",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "ZONA RURAL, SÃOFRANCISCO DO MARANHÃO/MA"
+    },
+    {
+      "document": "12349284000105",
+      "document_type": "CNPJ",
+      "document_root": "12349284",
+      "employer_name": "BRUVAL TRANSPORTES E SERVICOS AGRICOLAS LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "FAZENDA MANDU, QUILÔMETRO 147 DA RODOVIA FÁBIO TALARICO, GUAÍRA/SP"
+    },
+    {
+      "document": "21876474000171",
+      "document_type": "CNPJ",
+      "document_root": "21876474",
+      "employer_name": "C F T CONSTRUCOES E INCORPORACOES LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "RUA GARIBALDI TEIXEIRA DE CARVALHO, SN, JARDIM OCEANIA, JOÃO PESSOA/ PB"
+    },
+    {
+      "document": "59379513000106",
+      "document_type": "CNPJ",
+      "document_root": "59379513",
+      "employer_name": "CAMILO HF PRESTACAO DE SERVICOS LTDA",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "FAZENDA PISCAMBINHA, BR-040, KM 106 + 2KM, ZONA RURAL, CRISTALINA/GO E ALOJAMENTOS ÀS RUAS AMADOR RODRIGUES DOS SANTOS, S/N, E RUA PROFESSOR DAMASCENO, S/N, DISTRITO DE DOMICIANO RIBEIRO, IPAMERI/GO"
+    },
+    {
+      "document": "20140932887",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CARLOS ALBERTO DE BARROS ANTUNES",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE CARLOS ALBERTO DE BARROS ANTUNES, SÃO PAULO/SP"
+    },
+    {
+      "document": "29085257808",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CARLOS EDUARDO FERREIRA DE ALMEIDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "FAZENDA CAMPOS VERDES, ZONA RURAL, ITAPEVA/SP"
+    },
+    {
+      "document": "01935712000165",
+      "document_type": "CNPJ",
+      "document_root": "01935712",
+      "employer_name": "CENTRO DE EQUOTERAPIA MANAUS",
+      "uf": "AM",
+      "action_year": "2024",
+      "establishment": "RUA TEREZINA, Nº 199, BAIRRO ADRIANÓPOLIS, MANAUS/AM"
+    },
+    {
+      "document": "02896264000109",
+      "document_type": "CNPJ",
+      "document_root": "02896264",
+      "employer_name": "CENTROALCOOL S/A (EM RECUPERACAO JUDICIAL)",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "RUA BAHIA, N. 57, QD. 19, LT. 11, JARDIM SALVADOR, TRINDADE/GO"
+    },
+    {
+      "document": "24985857000176",
+      "document_type": "CNPJ",
+      "document_root": "24985857",
+      "employer_name": "CERAMICA REI MINAS LTDA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "AVENIDA TRES, 208, DISTRITO INDUSTRIAL, TRÊS CORAÇÕES/MG"
+    },
+    {
+      "document": "08160996500",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CESAR JONES LEMOS",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE CESAR JONES LEMOS, SALVADOR/BA."
+    },
+    {
+      "document": "16192532168",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CHRISTIAN JAUNE",
+      "uf": "MT",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DA MÃE DE CHRISTIAN JAUNE, CUIABÁ/MT"
+    },
+    {
+      "document": "01912390000139",
+      "document_type": "CNPJ",
+      "document_root": "01912390",
+      "employer_name": "CHURRASCARIA MARGINAL DO TIETE LTDA",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "MANOEL DE ABREU, 143, BAIRRO DO PARI, SÃO PAULO/SP"
+    },
+    {
+      "document": "17850720482",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CICERO ANTONIO LOBO CRUZ",
+      "uf": "PE",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE CICERO ANTONIO LOBO CRUZ"
+    },
+    {
+      "document": "00747689000112",
+      "document_type": "CNPJ",
+      "document_root": "00747689",
+      "employer_name": "CIDADE DAS AGUAS TRANSPORTES LTDA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "AV JOSÉ ANANIAS DE AGUIAR, 5005, BAIRRO SÃO GERALDO, ARAXÁ/MG"
+    },
+    {
+      "document": "08765283880",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CLAUDINEI LEITE DE QUEIROZ",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA SANTO ANTONIO, ZONA RURAL, CORUMBÁ/MS"
+    },
+    {
+      "document": "67335942004",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CLAUDIO LUIZ LOPES DE MORAES",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "LINHA TERCEIRA MORESCO, S/N, RODOVIA RS 432, ANTA GORDA/RS"
+    },
+    {
+      "document": "33931178000105",
+      "document_type": "CNPJ",
+      "document_root": "33931178",
+      "employer_name": "CLAUDIO MARTINHO ROJAS",
+      "uf": "MS",
+      "action_year": "2022",
+      "establishment": "FAZENDA BANDEIRANTES, PORTO MURTINHO/MS"
+    },
+    {
+      "document": "96603666804",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CLEIDE NUNES VENEZIANO",
+      "uf": "SP",
+      "action_year": "2021",
+      "establishment": "CHÁCARA DE CLEIDE NUNES VENEZIANO, LIMEIRA/SP"
+    },
+    {
+      "document": "43039324187",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CLEMENS MARCELO AGUIAR FONSECA",
+      "uf": "GO",
+      "action_year": "2026",
+      "establishment": "RODOVIA BR-060, KM 400, ZONA RURAL, RIO VERDE/GO"
+    },
+    {
+      "document": "52518963000185",
+      "document_type": "CNPJ",
+      "document_root": "52518963",
+      "employer_name": "CLINICA EM CENTRO TERAPEUTICO MAANAIM LTDA",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "AVENIDA DOUTOR CLAUDIO JOSE GUEIROS LEITE, 7528 - CASA - NOSSA SENHORA DO O - PAULISTA/PE"
+    },
+    {
+      "document": "12373680491",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CLISTHENES JOSE PEREIRA DE ANDRADE LIMA",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "FAZENDA GUABIRABA, ZONA RURAL, LIMOEIRO/PE"
+    },
+    {
+      "document": "45460998000145",
+      "document_type": "CNPJ",
+      "document_root": "45460998",
+      "employer_name": "COLONIAL CONSTRUTORA E INCORPORADORA LTDA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "RUA COLÔNIA BOA UNIÃO, CATU DE ABRANTES, CAMAÇARI/BA - POR QUE CAMAÇARI?"
+    },
+    {
+      "document": "96727656000180",
+      "document_type": "CNPJ",
+      "document_root": "96727656",
+      "employer_name": "COMERCIAL DE ESTIVAS SEIS IRMAOS LTDA",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "AVENIDA EDUARDO FROES DA MOTA, Nº 237, CAMPO LIMPO, FEIRA DE SANTANA/BA"
+    },
+    {
+      "document": "58083934000114",
+      "document_type": "CNPJ",
+      "document_root": "58083934",
+      "employer_name": "COMUNIDADE TERAPEUTICA EL SHADAY",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "RUA REI DAVI, SN, VILA DAVI II, IMPERATRIZ/MA"
+    },
+    {
+      "document": "21513094000172",
+      "document_type": "CNPJ",
+      "document_root": "21513094",
+      "employer_name": "CONDOMINIO RESIDENCIAL PIRACICABA II",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "RUA CORCOVADO, 3550, JARDIM SONIA, PIRACICABA/SP"
+    },
+    {
+      "document": "43473963000115",
+      "document_type": "CNPJ",
+      "document_root": "43473963",
+      "employer_name": "CONFECCOES ANDERSON LTDA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "RUA FILIPE BANDEIRA, N. 19, VILA MARIA ALTA, SÃO PAULO/SP"
+    },
+    {
+      "document": "17620703000115",
+      "document_type": "CNPJ",
+      "document_root": "17620703",
+      "employer_name": "CONSTRUTORA APODI LTDA",
+      "uf": "PB",
+      "action_year": "2024",
+      "establishment": "SÍTIO POCINHO, ZONA RURAL, TAPEROÁ/PB"
+    },
+    {
+      "document": "27708298000145",
+      "document_type": "CNPJ",
+      "document_root": "27708298",
+      "employer_name": "CONSTRUTORA JG LTDA",
+      "uf": "PR",
+      "action_year": "2025",
+      "establishment": "CANTEIRO DE OBRAS, AVENIDA RIO GRANDE DO SUL, S/N, IPÊ, MEDIANEIRA/PR"
+    },
+    {
+      "document": "04209753653",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "COSMO DAMIAO DA SILVA",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA VISTA ALEGRE, NA ZONA RURAL, PATROCÍNIO/MG"
+    },
+    {
+      "document": "60275987515",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CREMILDA SOUZA LOPES",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "FAZ BOA ESPERANÇA, BR 654, POVOADO DE ÁGUA FRIA, ITACARÉ/BA"
+    },
+    {
+      "document": "03010301979",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CRISTIANO DA SILVA",
+      "uf": "SC",
+      "action_year": "2025",
+      "establishment": "PINHEIROS RALOS, DISTRITO DE CERRO PELADO, SÃO JOSÉ DO CERRITO/SC"
+    },
+    {
+      "document": "11495771000113",
+      "document_type": "CNPJ",
+      "document_root": "11495771",
+      "employer_name": "D2 CONSTRUTORA E TRANSPORTE LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "RUA SALINAS, 602 - CASA - CENTRO BARRA DE ALEGRIA - INDAIABIRA/MG"
+    },
+    {
+      "document": "01680137034",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DALTRO DOS REIS",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "FAZENDA SÃO JOSÉ, LINHA CARVALHO, ZONA RURAL, SINIMBU/RS"
+    },
+    {
+      "document": "65636449291",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DALVA DA ROCHA VIANA",
+      "uf": "RR",
+      "action_year": "2025",
+      "establishment": "FAZENDA WD 1, ZONA RURAL, CARACARAÍ/RR"
+    },
+    {
+      "document": "07747806140",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DANIEL MATEUS MARQUES SANTOS",
+      "uf": "GO",
+      "action_year": "2023",
+      "establishment": "FAZENDA LAGOA DO LEITE, ZONA RURAL, TROMBAS/GO"
+    },
+    {
+      "document": "60789348306",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DANIEL RUFINO DOS SANTOS",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "EMBARCAÇÃO \"JULIANO DANIEL\", ATRACADA NO PORTO FLUVIAL DE BARREIRINHAS/MA"
+    },
+    {
+      "document": "01764338057",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DAVISON JUNIOR TEDESCO",
+      "uf": "PR",
+      "action_year": "2026",
+      "establishment": "LINHA CONCÓRDIA, ZONA RURAL, SALGADO FILHO/ PR"
+    },
+    {
+      "document": "65685148291",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DENILSON GOMES VIEIRA",
+      "uf": "PA",
+      "action_year": "2025",
+      "establishment": "SÍTIO SANTA LUZIA, ZONA RURAL, DOM ELISEU/PA"
+    },
+    {
+      "document": "79601391134",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DENIS RODRIGO PALHARES",
+      "uf": "PA",
+      "action_year": "2021",
+      "establishment": "VICINAL APROGIM, KM 23, S/N, ZONA RURAL, NOVO PROGRESSO/PA"
+    },
+    {
+      "document": "72638307000123",
+      "document_type": "CNPJ",
+      "document_root": "72638307",
+      "employer_name": "DEPOSITO DE CARVAO BRASEIRO LTDA",
+      "uf": "DF",
+      "action_year": "2024",
+      "establishment": "NUC SANTA MARIA GALPAO B CHACARA 18-A, SANTA MARIA, BRASÍLIA/DF"
+    },
+    {
+      "document": "05168312675",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DEROSSE DRUMOND",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA CACHOEIRA, ZONA RURAL, DORES DE GUANHÃES/MG"
+    },
+    {
+      "document": "34100075000166",
+      "document_type": "CNPJ",
+      "document_root": "34100075",
+      "employer_name": "DIEGO ARMANDO MOLINARI 06071785901",
+      "uf": "PR",
+      "action_year": "2021",
+      "establishment": "BAIRRO RIOZINHO, IRATI PR."
+    },
+    {
+      "document": "73139653620",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DILMA GOMIDE CORREA",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE DILMA GOMIDE CORREA"
+    },
+    {
+      "document": "48943550510",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DILTON DIAS DE OLIVEIRA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "POVOADO DE TOMBADOR, JACOBINA/BA"
+    },
+    {
+      "document": "05894441000106",
+      "document_type": "CNPJ",
+      "document_root": "05894441",
+      "employer_name": "DIOGENES MESSIAS SILVA ALVES E SOUZA-SALINAS CHICO ROMAO E CHICO BRITO",
+      "uf": "RN",
+      "action_year": "2024",
+      "establishment": "SALINAS DO CHICO ROMÃO E CHICO BRITO REGIÃO DE BOI MORTO, ZONA RURAL, GROSSOS/RN"
+    },
+    {
+      "document": "02367260214",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DIONE CHAVES SOUSA (*2)",
+      "uf": "",
+      "action_year": "",
+      "establishment": ""
+    },
+    {
+      "document": "06960641624",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DIRCELIO EXPEDITO BARBOSA",
+      "uf": "MG",
+      "action_year": "2026",
+      "establishment": "FAZENDA BELA VISTA I, S/N, ZONA RURAL, TAPIRA/MG"
+    },
+    {
+      "document": "57091579968",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DIRCEU SILVEIRA DIAS",
+      "uf": "PR",
+      "action_year": "2026",
+      "establishment": "AVENIDA PARANA, 1616, TERREO, CENTRO, IVATÉ/PR"
+    },
+    {
+      "document": "02148916076",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DIRLEU DE ARAUJO",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "ESTRADA MUNICIPAL AGENOR BERNARDO DE SALLES, Nº 900, DISTRITO DE CRIÚVA, CAXIAS DO SUL/RS"
+    },
+    {
+      "document": "04604549000146",
+      "document_type": "CNPJ",
+      "document_root": "04604549",
+      "employer_name": "DISTRIBUIDORA SO VERDURAS LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "SÍTIO ROCINHA, ZONA RURAL, SARZEDO/MG"
+    },
+    {
+      "document": "20433078000107",
+      "document_type": "CNPJ",
+      "document_root": "20433078",
+      "employer_name": "DIVINA GRILL MEIRELES LTDA",
+      "uf": "CE",
+      "action_year": "2024",
+      "establishment": "AVENIDA SENADOR VIRGÍLIO TÁVORA, 211, MEIRELES, FORTALEZA/CE"
+    },
+    {
+      "document": "07952018000132",
+      "document_type": "CNPJ",
+      "document_root": "07952018",
+      "employer_name": "DIVINO IGARAPAVA TRANSPORTES E COMERCIO DE AUTOPECAS LT",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "AVENIDA JOÃO AUGUSTO DE FREITAS, SEM NÚMERO, CHÁCARA SÃO JOSÉ, IGARAPAVA/SP"
+    },
+    {
+      "document": "42065577304",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DOMINGOS LAURENTINO NETO",
+      "uf": "PI",
+      "action_year": "2023",
+      "establishment": "FAZENDA BOA LEMBRANÇA, ZONA RURAL, BATALHA/PI"
+    },
+    {
+      "document": "23645610600",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "DOMINGOS SAVIO DE ANDRADE",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA DA CAPOEIRA, ZONA RURAL, CONCEIÇÃO DA BARRA DE MINAS/MG"
+    },
+    {
+      "document": "10842734000171",
+      "document_type": "CNPJ",
+      "document_root": "10842734",
+      "employer_name": "DUVALE PROJETOS E CONSTRUCOES LTDA - CNO 90.019.82963/70",
+      "uf": "CE",
+      "action_year": "2024",
+      "establishment": "SÍTIO VOLTA, JAGUARUANA-CE"
+    },
+    {
+      "document": "63222134000177",
+      "document_type": "CNPJ",
+      "document_root": "63222134",
+      "employer_name": "DYNAMIC MOTORS LTDA",
+      "uf": "ES",
+      "action_year": "2026",
+      "establishment": "RUA CASTELO, 720, LETRA B, JARDIM LIMOEIRO, SERRA/ES"
+    },
+    {
+      "document": "26061900000132",
+      "document_type": "CNPJ",
+      "document_root": "26061900",
+      "employer_name": "E M B DA SILVA TRANSPORTES E SERVICOS LTDA",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "FAZENDA CITAG, ZONA RURAL, MOJU-PA"
+    },
+    {
+      "document": "38088842000110",
+      "document_type": "CNPJ",
+      "document_root": "38088842",
+      "employer_name": "ECM ENGENHARIA LTDA",
+      "uf": "AL",
+      "action_year": "2024",
+      "establishment": "EMPREENDIMENTOS TAHAA E HAVEN BEACH, RUA BEVERLY HILLS, SÃO MIGUEL DOS MILAGRES/AL"
+    },
+    {
+      "document": "19257358000122",
+      "document_type": "CNPJ",
+      "document_root": "19257358",
+      "employer_name": "EDEMAR PORTO ALIMENTOS E BEBIDAS LTDA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "MURO ALTO, NOSSA SENHORA DO Ó, IPOJUCA/PE"
+    },
+    {
+      "document": "66765560491",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDILEUZA DIAS PORTELA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DA FILHA DE EDILEUZA DIAS PORTELA, CARUARU/PE"
+    },
+    {
+      "document": "68993226504",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDILTON COSTA DA SILVA",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "FAZENDA OURO PRETO, ZONA RURAL, ITUAÇU/BA"
+    },
+    {
+      "document": "55849776320",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDIMAR DO MONTE ARRAIS",
+      "uf": "MA",
+      "action_year": "2024",
+      "establishment": "POVOADO BURITIRANA, ZONA RURAL, LORETO/MA"
+    },
+    {
+      "document": "36998734000159",
+      "document_type": "CNPJ",
+      "document_root": "36998734",
+      "employer_name": "EDINALDO PINTO DE BRITO",
+      "uf": "MG",
+      "action_year": "2026",
+      "establishment": "FAZENDA BANANAL, A 13 KM DO DISTRITO DE ARGENITA, IBIÁ/MG."
+    },
+    {
+      "document": "45186847372",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDMILSON DUARTE DA SILVA",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "FAZENDA CINCO IRMÃOS, ZONA RURAL, MONÇÃO/MA"
+    },
+    {
+      "document": "46515062168",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDMUR MIGLIOLI JUNIOR",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "FAZENDA PERSISTÊNCIA, ZONA RURAL, ANASTÁCIO/MS"
+    },
+    {
+      "document": "84818182672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDSON LUIZ RODRIGUES SANTANA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE EDSON LUIZ RODRIGUES SANTANA, BELO HORIZONTE/MG"
+    },
+    {
+      "document": "56613725668",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDSON SOUTO FERREIRA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA ILHA BELA, REGIÃO BREJINHO, ZONA RURAL, MONTES CLAROS/MG"
+    },
+    {
+      "document": "49158546634",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDUARDO AMANCIO ALVES",
+      "uf": "MA",
+      "action_year": "2024",
+      "establishment": "FAZENDA PÉ DE SERRA, GLEBA PÉ DE SERRA, FORTALEZA DOS NOGUEIRAS/MA"
+    },
+    {
+      "document": "07896789850",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDUARDO ANTONIO BARROS DA SILVA",
+      "uf": "MT",
+      "action_year": "2023",
+      "establishment": "FAZENDA FILADÉLFIA, ZONA RURAL, NOVA XAVANTINA/MT"
+    },
+    {
+      "document": "00014781174",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDUARDO LOPES PEREIRA",
+      "uf": "TO",
+      "action_year": "2023",
+      "establishment": "FAZENDA DUAS MARIAS I, ZONA RURAL, RIO SONO/TO"
+    },
+    {
+      "document": "69909784149",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDUARDO MARTINS ROSAL",
+      "uf": "PI",
+      "action_year": "2024",
+      "establishment": "FAZENDA CABECEIRA DO BREJO E FAZENDA LARGOS, ZONA RURAL, CURRAIS/PI"
+    },
+    {
+      "document": "28832133806",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EDUARDO NATANAEL DE JESUS",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "GRANJA SONHO DE CRIANÇA, SITIO GAVIÃO, S/N, ZONA RURAL, FREI MIGUELINO/PE"
+    },
+    {
+      "document": "48966967000159",
+      "document_type": "CNPJ",
+      "document_root": "48966967",
+      "employer_name": "EDUARDO ROCHA DE CARVALHO LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "USINA FOTOVOLTAICA, ZONA RURAL, SÃO GONÇALO DO PARÁ/MG"
+    },
+    {
+      "document": "68211988020",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ELEOTERIO BACHI",
+      "uf": "PI",
+      "action_year": "2023",
+      "establishment": "ZONA RURAL, URUÇUÍ-PI"
+    },
+    {
+      "document": "13136771672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ELI ROSA DE OLIVEIRA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA SOBRADINHO, CÓRREGO DANTA/MG"
+    },
+    {
+      "document": "06896421991",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ELIAS BECKER",
+      "uf": "SC",
+      "action_year": "2026",
+      "establishment": "RESIDÊNCIA DE ELIAS BECKER, BENEDITO NOVO/SC"
+    },
+    {
+      "document": "59267631500",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ELSON SANTOS DE OLIVEIRA",
+      "uf": "BA",
+      "action_year": "2023",
+      "establishment": "FAZENDA DO ELSON, RODOVIA BA-084, ÁGUA FRIA/BA"
+    },
+    {
+      "document": "03745676629",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ELZA MARIA MAGALHAES DE FREITAS",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA ESTIVA, ÁREA RURAL, MACHADO/MG"
+    },
+    {
+      "document": "17258243534",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EMANOEL CARLOS FERRAZ MEIRA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "FAZENDA ELDORADO, ENCRUZILHADA/BA"
+    },
+    {
+      "document": "08186537287",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ERONIDES DOS SANTOS DUTRA",
+      "uf": "PA",
+      "action_year": "2025",
+      "establishment": "VICINAL DA FAZENDA ALACY, KM 90, S/N, BACABEIRA, ZONA RURAL, RONDON DO PARÁ/PA"
+    },
+    {
+      "document": "02321549459",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ESMERALDA LUCIA VIEIRA FIALHO",
+      "uf": "PE",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE ESMERALDA LUCIA VIEIRA FIALHO, RECIFE/PE"
+    },
+    {
+      "document": "50605127115",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ESPÓLIO DE PAULO SERGIO ANGELO",
+      "uf": "MS",
+      "action_year": "2026",
+      "establishment": "FAZENDA ALEGRIA, BELA VISTA/ MS"
+    },
+    {
+      "document": "02622470118",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EULALIO ORLANDO DUARTE",
+      "uf": "GO",
+      "action_year": "2024",
+      "establishment": "FAZENDA SANTA RITA DE CÁSSIA, ZONA RURAL, CATALÃO/GO"
+    },
+    {
+      "document": "05629110144",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EURIPEDES GONZAGA DOS SANTOS",
+      "uf": "GO",
+      "action_year": "2024",
+      "establishment": "AVENIDA JOSINO CÂNDIDO BRANQUINHO, 312, CENTRO, PALMELO/GO"
+    },
+    {
+      "document": "53162923000106",
+      "document_type": "CNPJ",
+      "document_root": "53162923",
+      "employer_name": "EVAMBIVALDO FERREIRA GONCALVES",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "AV. MANOEL GOMES DA SILVA, 282, APTO 14, NOSSA SENHORA DO Ó, IPOJUCA/ PE"
+    },
+    {
+      "document": "59796987520",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EVANDRO DO VALE SANTOS",
+      "uf": "BA",
+      "action_year": "2023",
+      "establishment": "ZONA RURAL, CÂNDIDO SALES/BA"
+    },
+    {
+      "document": "79926924620",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "EVANIO CAETANO DA SILVA",
+      "uf": "MG",
+      "action_year": "2022",
+      "establishment": "FAZENDA BAUZINHO, ZONA RURAL, ESTRELA DO INDAIÁ/MG"
+    },
+    {
+      "document": "17460633000185",
+      "document_type": "CNPJ",
+      "document_root": "17460633",
+      "employer_name": "EXPECTATIVA CONSTRUCOES E INCORPORACOES LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "RESIDENCIAL VICTÓRIA, RUA APOSENTADO ABEL ODILON PAULO, S/Nº, COLIBRIS, JOÃO PESSOA/PB"
+    },
+    {
+      "document": "23027583000140",
+      "document_type": "CNPJ",
+      "document_root": "23027583",
+      "employer_name": "F. S. THOME LTDA",
+      "uf": "RR",
+      "action_year": "2026",
+      "establishment": "CHÁCARA DO THOMÉ, GLEBA MURUPU, KM 11, ZONA RURAL, BOA VISTA/RR"
+    },
+    {
+      "document": "85880043991",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FABIANO MANABU OGAWA",
+      "uf": "MG",
+      "action_year": "2022",
+      "establishment": "FAZENDA PCMOR LOTE 20 – PROJETO SUL BRASIL, ZONA RURAL, GUARDA- MOR/MG"
+    },
+    {
+      "document": "29104255000186",
+      "document_type": "CNPJ",
+      "document_root": "29104255",
+      "employer_name": "FABIANO STUANI",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "PROPRIEDADE RURAL, TRAVESSÃO MARQUES DO HERVAL, S/N, DISTRITO DE OTÁVIO ROCHA, FLORES DA CUNHA/RS"
+    },
+    {
+      "document": "00983601089",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FABRICIO PIVA SALTINI",
+      "uf": "SC",
+      "action_year": "2026",
+      "establishment": "RESIDÊNCIA DE FABRICIO PIVA SALTINI, FLORIANÓPOLIS/SC"
+    },
+    {
+      "document": "10501574000105",
+      "document_type": "CNPJ",
+      "document_root": "10501574",
+      "employer_name": "FAM CONSTRUTORA LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "OBRA DO EMPREENDIMENTO RESIDENCIAL MARIA LAURA MAIA, AVENIDA MARIA ROSA, Nº 93-81, MANAÍRA, JOÃO PESSOA/PB"
+    },
+    {
+      "document": "18202675715",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FATIMA LUCIA AMARO DE LACERDA",
+      "uf": "RJ",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE FÁTIMA LUCIA AMARO DE LACERDA"
+    },
+    {
+      "document": "17713469000170",
+      "document_type": "CNPJ",
+      "document_root": "17713469",
+      "employer_name": "FAZENDA SERRADINHO LTDA",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA FORMOSO, ZONA RURAL, BONITO/MS"
+    },
+    {
+      "document": "21610272000264",
+      "document_type": "CNPJ",
+      "document_root": "21610272",
+      "employer_name": "FAZENDAS KLEM IMPORTACAO E EXPORTACAO DE CAFE LTDA",
+      "uf": "MG",
+      "action_year": "2022",
+      "establishment": "FAZENDA DO OURO, S/N, ZONA RURAL, MANHUMIRIM/MG"
+    },
+    {
+      "document": "35960502000149",
+      "document_type": "CNPJ",
+      "document_root": "35960502",
+      "employer_name": "FAZENDAS REUNIDAS SAO BENTO - BOVINOS E CARVAO LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "CARVOARIA SÃO BENTO – FAZENDA SÃO BENTO/FAZENDA BERRO ONÇA, ZONA RURAL, SANTA BÁRBARA DO MONTE VERDE/MG"
+    },
+    {
+      "document": "48759988000101",
+      "document_type": "CNPJ",
+      "document_root": "48759988",
+      "employer_name": "FBC BACKSTAGE EVENTOS LTDA",
+      "uf": "RJ",
+      "action_year": "2024",
+      "establishment": "PARQUE OLÍMPICO, AV. EMBAIXADOR ABELARDO BUENO, N° 3401, BARRA DA TIJUCA, RIO DE JANEIRO/RJ"
+    },
+    {
+      "document": "07495499630",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FELIPE FARIA REIS",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA SÃO JOSÉ, ZONA RURAL, MUNICÍPIO DE CONCEIÇÃO DAS PEDRAS/MG"
+    },
+    {
+      "document": "26414910520",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FERNANDO SANTANA LIMA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "FAZENDA ÁGUA BELA, ZONA RURAL, ITABUNA/BA"
+    },
+    {
+      "document": "23001742000137",
+      "document_type": "CNPJ",
+      "document_root": "23001742",
+      "employer_name": "FLAVIO ANTONIO GIASSON 07786794115",
+      "uf": "PR",
+      "action_year": "2024",
+      "establishment": "ESTACIONAMENTO DUO PARK, AV. VISCONDE DE GUARAPUAVA, 2381, CENTRO, CURITIBA/PR"
+    },
+    {
+      "document": "50964355000179",
+      "document_type": "CNPJ",
+      "document_root": "50964355",
+      "employer_name": "FLAVIO DONIZETI DOS SANTOS",
+      "uf": "SP",
+      "action_year": "2023",
+      "establishment": "AV.DAS ACÁCIAS, N. 400, VILA NAIR, SÃO JOSÉ DOS CAMPOS/SP"
+    },
+    {
+      "document": "45177412000130",
+      "document_type": "CNPJ",
+      "document_root": "45177412",
+      "employer_name": "FLORESTAL SAO BENTO LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA SÃO BENTO, ZONA RURAL, SANTA BÁRBARA DO MONTE VERDE/MG"
+    },
+    {
+      "document": "21106444353",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRANCISCO CIDFABER PAULINO PORTO",
+      "uf": "RR",
+      "action_year": "2024",
+      "establishment": "FAZENDA MARGARIDA, ZONA RURAL, MUCAJAÍ/RR"
+    },
+    {
+      "document": "34121846320",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRANCISCO DAS CHAGAS DIAS ROSAL JUNIOR",
+      "uf": "PI",
+      "action_year": "2024",
+      "establishment": "FAZENDA VEREDA DA GLÓRIA, ZONA RURAL, MONTE ALEGRE DO PIAUÍ/PI"
+    },
+    {
+      "document": "60233306307",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRANCISCO DE ASSIS DOS SANTOS",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "POVOADO DA PEDRA VERMELHA, ZONA RURAL, GENTIO DO OURO/BA"
+    },
+    {
+      "document": "04386515453",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRANCISCO EDVALDO DE SOUSA",
+      "uf": "RR",
+      "action_year": "2025",
+      "establishment": "FAZENDA SÃO FRANCISCO E SÍTIO PECOSA RURAL (CASA BRANCA), ZONA RURAL, AMAJARI/RR"
+    },
+    {
+      "document": "04853934413",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRANCISCO FIRMINO DE OLIVEIRA JUNIOR",
+      "uf": "PI",
+      "action_year": "2025",
+      "establishment": "SÍTIO RETIRO, ZONA RURAL, CALDEIRÃO GRANDE DO PIAUÍ/PI"
+    },
+    {
+      "document": "04836141141",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRANCISCO JACKSON DOS SANTOS NETO",
+      "uf": "MA",
+      "action_year": "2024",
+      "establishment": "PEDREIRA LOCALIZADA NA ZONA RURAL DO MUNICÍPIO DE PASTOS BONS/MA"
+    },
+    {
+      "document": "06012061340",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRANCISCO RAIMUNDO CARNEIRO",
+      "uf": "CE",
+      "action_year": "2023",
+      "establishment": "FAZENDA MUQUÉM, S/N, ZONA RURAL, RERIUTABA/CE"
+    },
+    {
+      "document": "11221231839",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRANCISCO RIBEIRO LIMA FILHO",
+      "uf": "CE",
+      "action_year": "2023",
+      "establishment": "SÍTIO ALEXANDRE, DISTRITO DE FORQUILHA, ZONA RURAL, BEBERIBE/CE"
+    },
+    {
+      "document": "43704069272",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRANCISCO ROBERTO ALENCAR BANDEIRA",
+      "uf": "AM",
+      "action_year": "2025",
+      "establishment": "GRANJA IMPERIAL, KM 21 DA BR-174, RAMAL DO PAU ROSA, ZONA RURAL, MANAUS/AM"
+    },
+    {
+      "document": "40010155104",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FREDERICO AMERICO DE OLIVEIRA",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "FAZENDA SURUBIM, ZONA RURAL, PRESIDENTE DUTRA/MA"
+    },
+    {
+      "document": "47211261749",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FREDERICO AZEVEDO GAMA",
+      "uf": "RJ",
+      "action_year": "2024",
+      "establishment": "FAZENDA IMBURI, ESTRADA DO VISGUEIRO, S\\N - ZONA RURAL, QUISSAMÃ/RJ"
+    },
+    {
+      "document": "08956252610",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FRIEDRICH KARL VON RANDOW",
+      "uf": "MG",
+      "action_year": "2026",
+      "establishment": "FAZENDA TAQUARA, DISTRITO DE OCIDENTE, ZONA RURAL, MUTUM/MG"
+    },
+    {
+      "document": "13873547872",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "FUAD FELIPE",
+      "uf": "MG",
+      "action_year": "2020",
+      "establishment": "FAZENDA BOM JARDIM, DELFINÓPOLIS/MG"
+    },
+    {
+      "document": "62287830000107",
+      "document_type": "CNPJ",
+      "document_root": "62287830",
+      "employer_name": "G L DISTRIBUIDORA E TRANSPORTES LTDA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "AVENIDA SANTO AMARO DE IPITANGA, 1277, VIDA NOVA, LAURO DE FREITAS/BA"
+    },
+    {
+      "document": "13458334000155",
+      "document_type": "CNPJ",
+      "document_root": "13458334",
+      "employer_name": "G10 OLIVEIRA CONSTRUCOES LTDA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "OBRA DO CONDOMÍNIO RESIDENCIAL BRISA IMPERIAL, RUA MINISTRO ANTÔNIO CARLOS MAGALHÃES, 1237, BURAQUINHO, LAURO DE FREITAS/BA"
+    },
+    {
+      "document": "49155495000117",
+      "document_type": "CNPJ",
+      "document_root": "49155495",
+      "employer_name": "GABRIEL CAMPOS VILAR",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "RODOVIA PRESIDENTE DUTRA, Nº 2226, BAIRRO DA PAVUNA, RIO DE JANEIRO/RJ"
+    },
+    {
+      "document": "02289715352",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GABRIELLYAGUIAR ARRUDA",
+      "uf": "DF",
+      "action_year": "2025",
+      "establishment": "BAR DO GAÚCHO/BAR SNOOKER, QUADRA 1 CONJUNTO N, LOTE 4, ITAPUÃ, BRASÍLIA/DF"
+    },
+    {
+      "document": "01862618534",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GERALDO DE ARAGAO BULCAO",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "FAZENDA MORRINHOS, POVOADO ZÉ DE QUELÉ, ZONA RURAL, SERRINHA/BA"
+    },
+    {
+      "document": "08881197987",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GERALDO DONI JUNIOR",
+      "uf": "PR",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DA MÃE DE GERALDO DONI JUNIOR, CURITIBA/PR"
+    },
+    {
+      "document": "29102952734",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GERALDO PINHO",
+      "uf": "RJ",
+      "action_year": "2025",
+      "establishment": "ESTRADA DO DESTERRO, SN, SITIO NOSSA SENHORA DAS VITÓRIAS, ZONA RURAL, DUAS BARRAS/RJ"
+    },
+    {
+      "document": "27518021000150",
+      "document_type": "CNPJ",
+      "document_root": "27518021",
+      "employer_name": "GEREZIM MINERACAO LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA PINDAÍBA, DISTRITO PEDREGOSO DO VALE, ZONA RURAL, BOCAIÚVA/MG"
+    },
+    {
+      "document": "88944972834",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GERONIMO JOAQUIM PEREIRA",
+      "uf": "PB",
+      "action_year": "2024",
+      "establishment": "PEDREIRA, ASSENTAMENTO JOSÉ MOREIRA DA SILVA, SN, ZONA RURAL, TAPEROÁ/PB"
+    },
+    {
+      "document": "40315827220",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GERSON VIEIRA DA SILVA",
+      "uf": "AM",
+      "action_year": "2024",
+      "establishment": "GARIMPO FILÃO DOS ABACAXIS, FLORESTA NACIONAL DE URUPADI, MAUÉS/AM"
+    },
+    {
+      "document": "63512572049",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GERUZA DOS SANTOS REIS",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "ALOJAMENTO, ESTRADA VELHA DO PRADO, ZONA RURAL, VACARIA/RS"
+    },
+    {
+      "document": "41297068000161",
+      "document_type": "CNPJ",
+      "document_root": "41297068",
+      "employer_name": "GILBERTO ELENO BATISTA DOS SANTOS",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "ROD. PREFEITO JOAQUIM SIMÃO, KM 735, CENTRO, IGARATÁ/SP"
+    },
+    {
+      "document": "26455684753",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GILBERTO RESTUM SIQUEIRA",
+      "uf": "RJ",
+      "action_year": "2024",
+      "establishment": "ESTRADA FAZENDA DO BRINCO, SN, SANTO ANTÔNIO DO IMBÉ, SANTA MARIA MADALENA/RJ"
+    },
+    {
+      "document": "38529914000117",
+      "document_type": "CNPJ",
+      "document_root": "38529914",
+      "employer_name": "GILBERTO SILVA CERQUEIRA 00035563443",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA ELISIO DE CASTRO, 349, VILA D. PEDRO I, SÃO PAULO/SP"
+    },
+    {
+      "document": "46810544534",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GILDO MOTA DE ALMEIDA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DA COOPEDRAS, POVOADO DE TOMBADOR, JACOBINA/BA"
+    },
+    {
+      "document": "70614407591",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GILSON LUIZ ALVES DE JESUS",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DA COOPEDRAS, POVOADO DE TOMBADOR, JACOBINA/BA"
+    },
+    {
+      "document": "64611159515",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "GILVAN LEAL DOS SANTOS",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "ZONA RURAL DE BAETINGA, AMARGOSA/BA"
+    },
+    {
+      "document": "46510975000160",
+      "document_type": "CNPJ",
+      "document_root": "46510975",
+      "employer_name": "GUZZI ENGENHARIA E ARQUITETURA LTDA",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "ALOJAMENTO, RUA OSIRES TEIXEIRA, QD. G1, LOTE 4, BAIRRO DE TODOS OS SANTOS, SENADOR CANEDO/GO"
+    },
+    {
+      "document": "22224062000110",
+      "document_type": "CNPJ",
+      "document_root": "22224062",
+      "employer_name": "H S DE MENEZES",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "AV. MANOEL GOMES DA SILVA, 282, APTO 01, NOSSA SENHORA DO Ó, IPOJUCA/PE"
+    },
+    {
+      "document": "76392678468",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "HAROLDO DOS SANTOS ALVES",
+      "uf": "PB",
+      "action_year": "2024",
+      "establishment": "PEDREIRA ASSENTAMENTO JOSÉ MOREIRA, ZONA RURAL DE TAPEROÁ/PB"
+    },
+    {
+      "document": "99109735704",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "HELENIO JOSE DE CARVALHO",
+      "uf": "RJ",
+      "action_year": "2024",
+      "establishment": "SITIO DA SAUDADE, ESTRADA SÃO JOSÉ, 500, VALENÇA/RJ"
+    },
+    {
+      "document": "23828510310",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "HELIO BATISTA DOS SANTOS",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "FAZENDA DOIS IRMÃOS, ZONA RURAL, AÇAILÂNDIA/MA"
+    },
+    {
+      "document": "46022643015",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "HILARIO HENRIQUE DA SILVA",
+      "uf": "SC",
+      "action_year": "2024",
+      "establishment": "CARVOARIA, ESTRADA CERRO DA ÁRVORE, SERRA DOS PEDROSOS, ZONA RURAL, ENCRUZILHADA DO SUL/RS"
+    },
+    {
+      "document": "22382810882",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "HILKIAS KEMPVICZ LINS",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DA MÃE DE HILKIAS KEMPVICZ LINS, ITAPETININGA/SP"
+    },
+    {
+      "document": "57794014387",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "HILO ROCHA GUIMARAES JUNIOR",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "FAZENDA LAGOINHA, ZONA RURAL, DE BENEDITO LEITE/MA"
+    },
+    {
+      "document": "33711795000103",
+      "document_type": "CNPJ",
+      "document_root": "33711795",
+      "employer_name": "HORTIFRUTIGRANJEIROS VACARIA LTDA",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "AVENIDA GLOROCINDO DA FONSECA BARCELOS, BAIRRO BARCELOS, VACARIA/RS"
+    },
+    {
+      "document": "67473348000177",
+      "document_type": "CNPJ",
+      "document_root": "67473348",
+      "employer_name": "HOTEL LEPETIT LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA DR CAMPOS MOURA, 75, ARTUR ALVIM, SÃO PAULO/SP"
+    },
+    {
+      "document": "10716883910",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "IAN GERALDO PEDRINI",
+      "uf": "DF",
+      "action_year": "2024",
+      "establishment": "RUA JOSE CUGNIER, 155 - RESSACADA - ITAJAÍ/SC"
+    },
+    {
+      "document": "40368429000150",
+      "document_type": "CNPJ",
+      "document_root": "40368429",
+      "employer_name": "ILSON JOSÉ DA SILVA",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "ZONA RURAL DOS MUNICÍPIOS DE AMÉRICO DE CAMPOS/SP E MAGDA/SP"
+    },
+    {
+      "document": "04539645000158",
+      "document_type": "CNPJ",
+      "document_root": "04539645",
+      "employer_name": "INDÚSTRIA DE ERVA MATE MACEDO LTDA.",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "LINHA SABADIN, 2800, ARVOREZINHA/RS"
+    },
+    {
+      "document": "28453164000193",
+      "document_type": "CNPJ",
+      "document_root": "28453164",
+      "employer_name": "INOVA TRANSPORTES GLC LTDA",
+      "uf": "MG",
+      "action_year": "2026",
+      "establishment": "FAZENDA SANTA PAULINIA, ZONA RURAL, BURITIZEIRO/MG"
+    },
+    {
+      "document": "27357384268",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "IVAN BELIZARIO DA SILVA",
+      "uf": "AM",
+      "action_year": "2026",
+      "establishment": "BR-174, KM 122, PRESIDENTE FIGUEIREDO/AM"
+    },
+    {
+      "document": "66459314000165",
+      "document_type": "CNPJ",
+      "document_root": "66459314",
+      "employer_name": "IVAN TELES OLIVEIRA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "RUA PROJETADA E, 20, SAO JOAQUIM, PORTEIRINHA/MG"
+    },
+    {
+      "document": "44987897504",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "IZA MARIA MONTEIRO NASCIMENTO BARRETO",
+      "uf": "SE",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE IZA MARIA MONTEIRO NASCIMENTO BARRETO, ARACAJU/SE"
+    },
+    {
+      "document": "28763237000143",
+      "document_type": "CNPJ",
+      "document_root": "28763237",
+      "employer_name": "J A C BRANDAO LTDA",
+      "uf": "MA",
+      "action_year": "2024",
+      "establishment": "UNIDADE DE PRODUÇÃO DE CARVÃO - UPC, FAZENDA CIPÓ E VÃO AZUL, ZONA RURAL, MIRADOR/MA"
+    },
+    {
+      "document": "04345274000688",
+      "document_type": "CNPJ",
+      "document_root": "04345274",
+      "employer_name": "J C CONSTRUCOES E IMOBILIARIA EIRELI",
+      "uf": "MA",
+      "action_year": "2022",
+      "establishment": "CARVOARIA MATA ESCURA, UNIDADE DE PRODUÇÃO DE CARVÃO VEGETAL - UPC, FAZENDA MATA ESCURA (GRUPO MARATÁ), ZONA RURAL, BURITI BAVO/MA"
+    },
+    {
+      "document": "55535614000160",
+      "document_type": "CNPJ",
+      "document_root": "55535614",
+      "employer_name": "J O SILVA EMPREITEIRA DE MAO DE OBRA LTDA",
+      "uf": "GO",
+      "action_year": "2024",
+      "establishment": "ALOJAMENTO: RUA 1064, QD. 261, LT. 13, SETOR PEDRO LUDOVICO, GOIÂNIA/GO"
+    },
+    {
+      "document": "08672027000132",
+      "document_type": "CNPJ",
+      "document_root": "08672027",
+      "employer_name": "J W SOUSA LIMA LTDA",
+      "uf": "MA",
+      "action_year": "2023",
+      "establishment": "PEDREIRA DO POVOADO FORTES, ZONA RURAL, PASTOS BONS/MA."
+    },
+    {
+      "document": "02288610042",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JACIARA PINTO DE LIMA DE FREITAS",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "LINHA ROSITA, S/N, CAPELA SANTO ESTANISLAU, ZONA RURAL, SÃO MARCOS/RS"
+    },
+    {
+      "document": "44264844720",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JACY PEREIRA DE SIQUEIRA",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "RUA SANTA BARBARA, 24 - ALTO DO BONFIM - PIRENÓPOLIS/GO"
+    },
+    {
+      "document": "86290940368",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JAILON OLIVEIRA SAMPAIO",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "IMEDIAÇÕES DO LIXÃO DE CAXIAS/MA"
+    },
+    {
+      "document": "05195020515",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JAIME OLINDA DA COSTA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "LAGOA DO PAULO, ZONA RURAL, ITAPICURU/BA"
+    },
+    {
+      "document": "03908070104",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JAIME RODRIGUES DA CUNHA",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "FAZENDA CAFURNA, ZONA RURAL, HIDROLÂNDIA/GO"
+    },
+    {
+      "document": "45710094000120",
+      "document_type": "CNPJ",
+      "document_root": "45710094",
+      "employer_name": "JAQUELINE ALEXANDRINA DA CONCEICAO CAMP LTDA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "PEDREIRA NO POVOADO CAVALARIA, ZONA RURAL, PARNAMIRIM/PI"
+    },
+    {
+      "document": "24145268822",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JENRY ADAN RAMOS",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "AVENIDA JÚLIO BUONO, 1201, VILA GUSTAVO, SÃO PAULO/SP"
+    },
+    {
+      "document": "23345975890",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JESSICA APARECIDA DOS SANTOS",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "FAZENDA PROGRESSO, DEODÁPOLIS/MS"
+    },
+    {
+      "document": "50170856000183",
+      "document_type": "CNPJ",
+      "document_root": "50170856",
+      "employer_name": "JL PRODUCOES AGROFLORESTAIS LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA CAIXETAS, ZONA RURAL, GUIMARÂNIA/MG"
+    },
+    {
+      "document": "29345710841",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOABE EDSON MIGOTTO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA NOSSA SENHORA DA APARECIDA, ZONA RURAL, SACRAMENTO/MG"
+    },
+    {
+      "document": "04971319433",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOAO ANTONIO DA SILVA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "AVENIDA JOSÉ RODRIGUES DE JESUS, BAIRRO CIDADE ALTA, MUNICÍPIO DE CARUARU/PE"
+    },
+    {
+      "document": "25500779893",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOAO ERALDO MOREIRA DA SILVA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DA COOPEDRAS, POVOADO DE TOMBADOR, JACOBINA/BA"
+    },
+    {
+      "document": "55572952672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOAO FELICIANO DA SILVA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "CORREGO BARROSO DE BAIXO, S/N, ZONA RURAL, SANTA MARGARIDA/MG"
+    },
+    {
+      "document": "39653958000117",
+      "document_type": "CNPJ",
+      "document_root": "39653958",
+      "employer_name": "JOAO LUIZ RIGHETTI LTDA",
+      "uf": "MS",
+      "action_year": "2026",
+      "establishment": "FAZENDA MAMÃE QUERIDA, AQUIDAUANA/MS"
+    },
+    {
+      "document": "01403733570",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOAO MIGUEL GOMES ANDRADE",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE JOÃO MIGUEL GOMES ANDRADE"
+    },
+    {
+      "document": "36553189000197",
+      "document_type": "CNPJ",
+      "document_root": "36553189",
+      "employer_name": "JOAO MILTON DE OLIVEIRA BALDEZ 04880725579",
+      "uf": "MT",
+      "action_year": "2025",
+      "establishment": "OBRAS DO CONDOMÍNIO FLORAIS CHAPADA, RUA VINTE E SEIS, QUADRA 13, LOTE 22 E QUADRA 04, LOTES 13,14 E 15, S/N, BAIRRO BOM CLIMA, CHAPADA DOS GUIMARÃES/MT"
+    },
+    {
+      "document": "05937822838",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOAO SILVA DE SOUZA",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA SÃO LOURENÇO, PONTA PORÃ/ MS"
+    },
+    {
+      "document": "02910540000219",
+      "document_type": "CNPJ",
+      "document_root": "02910540",
+      "employer_name": "JOCA PARTICIPAÇÕES S/A",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "FAZENDA AROEIRA, ZONA RURAL, GETULINA/SP"
+    },
+    {
+      "document": "42182603387",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOCELIO BARBOSA GONDIM",
+      "uf": "CE",
+      "action_year": "2024",
+      "establishment": "ALTO DA CHEIA, ZONA RURAL, ARACATI/CE"
+    },
+    {
+      "document": "10137644000180",
+      "document_type": "CNPJ",
+      "document_root": "10137644",
+      "employer_name": "JOCKEY CLUB RORAIMENSE",
+      "uf": "RR",
+      "action_year": "2023",
+      "establishment": "RUA DOS AMORES, S/N - CINTURAO VERDE - ASA BRANCA - BOA VISTA/RR"
+    },
+    {
+      "document": "00859480631",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOEL CARLOS DE MORAES",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA BOCAINA, ZONA RURAL, CABO VERDE/MG"
+    },
+    {
+      "document": "70777231271",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOEL DOS REIS CRUZ",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "VICINAL VITÓRIA - VILA RENASCER, S/N, ZONA RURAL, SÃO FÉLIX DO XINGU/PA"
+    },
+    {
+      "document": "01067328629",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JORGE FELIX GAVIOLI DO COUTO",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "SÍTIO SÃO JOSÉ COQUEIROS PT 55 – ESTEVÃO PINTO, S/N, ZONA RURAL, MAR DE ESPANHA/MG"
+    },
+    {
+      "document": "21861213875",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE ADEILSON RODRIGUES",
+      "uf": "SP",
+      "action_year": "2022",
+      "establishment": "AV TENENTE AMARO FELICISSIMO DA SILVEIRA, 665, PARQUE NOVO MUNDO, SÃO PAULO/SP"
+    },
+    {
+      "document": "70686165500",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE ALECIO ROCHA MONTENEGRO",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "POVOADO PINHÕES, ZONA RURAL, MORRO DO CHAPÉU/BA"
+    },
+    {
+      "document": "95392351468",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE BELO DA SILVA NETO",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DO PAULO JR., ZONA RURAL, TACIMA/PB."
+    },
+    {
+      "document": "00478938691",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE CAETANO BORGES NETO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA EM UBERABA/MG"
+    },
+    {
+      "document": "00085381586",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE CARDOSO DE OLIVEIRA",
+      "uf": "BA",
+      "action_year": "2023",
+      "establishment": "FAZENDA BOQUEIRÃO DA LAJE, ZONA RURAL, CÂNDIDO SALES/BA"
+    },
+    {
+      "document": "39504298400",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE CARLOS FERNANDES DE AZEVEDO",
+      "uf": "RN",
+      "action_year": "2025",
+      "establishment": "SÍTIO CAJAZEIRAS, LOCALIDADE BARROCAS, ZONA RURAL, MOSSORÓ/RN"
+    },
+    {
+      "document": "45498431449",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE CARLOS PEIXOTO DE OLIVEIRA",
+      "uf": "AL",
+      "action_year": "2024",
+      "establishment": "SÍTIO PORTO VELHO, ZONA RURAL, MURICI/AL"
+    },
+    {
+      "document": "67136117291",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE CARLOS RIBEIRO DOS SANTOS",
+      "uf": "RO",
+      "action_year": "2024",
+      "establishment": "FAZENDA MURIÇOCA, LINHA 2, MINAS NOVAS, DISTRITO DE RIO PARDO, PORTO VELHO/RO"
+    },
+    {
+      "document": "09633235553",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE DE JESUS",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "FAZENDA ZÉ DO BRITO, POVOADO DOS DEZ, ZONA RURAL, NAZARÉ/BA"
+    },
+    {
+      "document": "83548041353",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE DE JESUS PEREIRA DA ROCHA",
+      "uf": "PI",
+      "action_year": "2026",
+      "establishment": "FAZENDA ALMIRANTE, ZONA RURAL, URUÇUÍ/PI"
+    },
+    {
+      "document": "02524864391",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE DO PATROCINIO GUTERRES FILHO",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "FAZENDA NIAGARA, POVOADO ILHINHA - GAMA, ZONA RURAL, PINHEIRO/MA"
+    },
+    {
+      "document": "90879937653",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE EDSON RIBEIRO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA MUTUCA,ZONA RURAL, CAMPOS ALTOS/MG"
+    },
+    {
+      "document": "65861450668",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE GERALDO DE ALMEIDA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "SÍTIO SÃO PEDRO, S/N, DISTRITO DE SÃO SEBASTIÃO DO ALTO, ZONA RURAL, SANTA RITA DO ITUETO/MG"
+    },
+    {
+      "document": "12454435187",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE HUMBERTO DE DEUS",
+      "uf": "PA",
+      "action_year": "2025",
+      "establishment": "FAZENDA BELA VISTA, VICINAL SANTA RITA, ZONA RURAL, PARAUAPEBAS/PA"
+    },
+    {
+      "document": "93958986668",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE MARCIO COELHO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "SÍTIO ÁGUA LIMPA, ZONA RURAL, CÁSSIA/MG"
+    },
+    {
+      "document": "48882500730",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE MARIA PIMENTEL BARCELLOS",
+      "uf": "ES",
+      "action_year": "2024",
+      "establishment": "CÓRREGO DO ENGANO, ZONA RURAL, BOA ESPERANÇA/ES"
+    },
+    {
+      "document": "11886994668",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE PAULO TEIXEIRA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "IMÓVEL RURAL, ESTRADA RURAL COM ACESSO ÀS MARGENS DA ESTRADA DE ACESSO À MONSENHOR HORTA, ZONA RURAL, MARIANA/MG"
+    },
+    {
+      "document": "39617992000136",
+      "document_type": "CNPJ",
+      "document_root": "39617992",
+      "employer_name": "JOSE RODRIGO PANAMA MOROCHO 23862099890",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA CORONEL EMIDIO PIEDADE, 578, BRAS, SÃO PAULO/SP"
+    },
+    {
+      "document": "06438660515",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE SIMOES AMARAL",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "FAZENDA LONDRINA, POVOADO DE LAJEDÃO, ZONA RURAL DE IBITITÁ/BA"
+    },
+    {
+      "document": "32248563604",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE TARCISIO DE SOUZA",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA ÁGUA PARADA, ZONA RURAL, TAPIRA/MG"
+    },
+    {
+      "document": "11432120700",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE VAGNER GUIMARAES BARBOSA JUNIOR",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA D. MARIA CABRITA, ZONA RURAL, DISTRITO DE MUCURI, TEÓFILO OTONI/MG"
+    },
+    {
+      "document": "56063342753",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE VALENTIN FRACAROLI",
+      "uf": "ES",
+      "action_year": "2024",
+      "establishment": "FAZENDA BIANCHI, ZONA RURAL, RIO BANANAL/ES"
+    },
+    {
+      "document": "56628820106",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE VIRGINIO DOS SANTOS FILHO",
+      "uf": "PA",
+      "action_year": "2024",
+      "establishment": "FAZENDA JR, VICINAL XADÁ, KM180, BARRA DO BAÚ, ZONA RURAL, SÃO FÉLIX DO XINGU/PA"
+    },
+    {
+      "document": "21322503591",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE WILSON NUNES MOURA",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "FAZENDA CONCEIÇÃO DO LUCAS, ZONA RURAL, SANTA INÊS – BA,"
+    },
+    {
+      "document": "18872662672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSUE BEGALI DA LUZ",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "SÍTIO CAIXETAS, ZONA RURAL, MACHADO/ MG"
+    },
+    {
+      "document": "34259830910",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSÉ DAVID MOROTSKOSKI",
+      "uf": "SC",
+      "action_year": "2025",
+      "establishment": "RUA GERAL, SANTA CRUZ, ZONA RURAL, IÇARA-SC"
+    },
+    {
+      "document": "26399179000195",
+      "document_type": "CNPJ",
+      "document_root": "26399179",
+      "employer_name": "JULIAN ZEGARRA MAMANI",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA FERNÃO DE MAGALHÃES, 83, BAIRRO BRÁS, SÃO PAULO/SP"
+    },
+    {
+      "document": "32928215840",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JULIANO APARECIDO DA FONSECA BARALDI",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE JULIANO APARECIDO DA FONSECA BERALDI E ECONT EDUCACIONAL, R. ARAGUARI, 720, CENTRO, PLANURA/MG"
+    },
+    {
+      "document": "20555375803",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JULIANO DO CARMO FELTRAN",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA SANTA FÉ (CAIAPÓ), ZONA RURAL, ROMARIA/MG"
+    },
+    {
+      "document": "00344164047",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JULINEI CAMARGO TAVARES",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "IMÓVEL RURAL, AOS FUNDOS DA CABANHA SALAMANDRA, RINCÃO DAS PEDRAS, IMBAÁ, URUGUAIANA/RS"
+    },
+    {
+      "document": "30238304876",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JULIO CESAR CANELA",
+      "uf": "MG",
+      "action_year": "2026",
+      "establishment": "FAZENDA PALMEIRAS, ZONA RURAL, UBERABA/MG"
+    },
+    {
+      "document": "86317105634",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JURACI DE BESSA PEREIRA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "SÍTIO JUMA, DISTRITO DA BAIXA, UBERABA/MG"
+    },
+    {
+      "document": "36406660382",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JUSCELINO DE SOUSA RESENDE",
+      "uf": "MA",
+      "action_year": "2024",
+      "establishment": "FAZENDA SÃO LUÍS, ESTRADA DO POSTO CHAPADÃO, ZONA RURAL, AÇAILÂNDIA - MA"
+    },
+    {
+      "document": "88393100968",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JUSINEI ORTIZ DE CARVALHO",
+      "uf": "PA",
+      "action_year": "2024",
+      "establishment": "FAZENDA FASSANHA, VICINAL MARAJOARA, KM 170, S/N, BR 163, KM 1085, ITAITUBA/PA"
+    },
+    {
+      "document": "10559967969",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "KAIO CESAR RODRIGUES RUBIO",
+      "uf": "PR",
+      "action_year": "2024",
+      "establishment": "FAZENDA SANTA MERCEDES, ZONA RURAL, ALTO PARAISO/PR"
+    },
+    {
+      "document": "11306141000153",
+      "document_type": "CNPJ",
+      "document_root": "11306141",
+      "employer_name": "KANOVA ENGENHARIA E CONSTRUCOES LTDA",
+      "uf": "PB",
+      "action_year": "2024",
+      "establishment": "ALOJAMENTO: RUA LUIS TIBURCIO SPINELI FILHO, 21, BAIRRO VALENTINA DE FIGUEIREDO, JOÃO PESSOA/ PB"
+    },
+    {
+      "document": "23534929837",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "KATIA NINETH PORCEL ROSALES",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE KATIA NINETH PORCEL ROSALES, SÃO PAULO/SP"
+    },
+    {
+      "document": "01671057287",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "KUNIO KOBAYASHI",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "IMÓVEL RURAL, BR, KM 21, ANTIGA COLÔNIA BURGO, ZONA RURAL, TERRA ALTA/PA"
+    },
+    {
+      "document": "51082126000193",
+      "document_type": "CNPJ",
+      "document_root": "51082126",
+      "employer_name": "KYUDO SUSHI RESTAURANTE LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA DAS FLECHAS, Nº 977, VILA SANTA CATARINA, SÃO PAULO/SP"
+    },
+    {
+      "document": "99686074520",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LAELSON FERREIRA DE OLIVEIRA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DA COOPEDRAS, POVOADO DE TOMBADOR, JACOBINA/BA"
+    },
+    {
+      "document": "08282290000115",
+      "document_type": "CNPJ",
+      "document_root": "08282290",
+      "employer_name": "LAMENHA CONSTRUCOES, INCORPORACOES E EMPREENDIMENTOS LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "EDIFÍCIO RESIDENCIAL SR. EITEL SANTIAGO,RUA JOSÉ AMÉRICO DE ALMEIDA FILHO, Nº 516, FORMOSA, CABEDELO/PB"
+    },
+    {
+      "document": "32897989000174",
+      "document_type": "CNPJ",
+      "document_root": "32897989",
+      "employer_name": "LANDSEA SERVICOS TERRESTRES E MARITIMOS LTDA",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "NAVIO STAR DALMATIA, BAÍA DE TODOS OS SANTOS, SALVADOR/BA"
+    },
+    {
+      "document": "05089196000156",
+      "document_type": "CNPJ",
+      "document_root": "05089196",
+      "employer_name": "LAURENCIO RIOS DOS SANTOS",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "RUA DIREITA DA PIEDADE, Nº 18, BARRIS, SALVADOR/BA"
+    },
+    {
+      "document": "07758044603",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LEANDRO APARECIDO MACHADO",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "SÍTIO BARRA DOCE, REGIÃO DA BARRA DOCE, ZONA RURAL, ALPINÓPOLIS/MG"
+    },
+    {
+      "document": "85316903587",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LEANDRO DA SILVA OLIVEIRA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DA COOPEDRAS,POVOADO DE TOMBADOR, JACOBINA/BA"
+    },
+    {
+      "document": "09722621645",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LENE FRANCISCO VILELA SILVA",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA OURO VERDE, VILELÂNDIA, ZONA RURAL DE CARMO DO RIO CLARO /MG"
+    },
+    {
+      "document": "56300034100",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LEONICE VILHARGA DE BRITO",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "FAZENDA SÃO CAMILO, ZONA RURAL, CAMAPUÃ/MS"
+    },
+    {
+      "document": "04538255831",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LEONILDO MARLINS BARBOSA DE CASTRO",
+      "uf": "MT",
+      "action_year": "2025",
+      "establishment": "AVENIDA CARMINDO DE CAMPOS, 855, BAIRRO DOM AQUINO, CUIABÁ/MT"
+    },
+    {
+      "document": "32954670000133",
+      "document_type": "CNPJ",
+      "document_root": "32954670",
+      "employer_name": "LIDER PISOS CONSTRUCOES LTDA",
+      "uf": "MT",
+      "action_year": "2025",
+      "establishment": "SORRISO/MT"
+    },
+    {
+      "document": "20199244000152",
+      "document_type": "CNPJ",
+      "document_root": "20199244",
+      "employer_name": "LILIANE CARVALHO DE BRITO",
+      "uf": "PB",
+      "action_year": "2024",
+      "establishment": "SÍTIO PALMEIRAS, ZONA RURAL, ITAPOROROCA/PB"
+    },
+    {
+      "document": "43242925000151",
+      "document_type": "CNPJ",
+      "document_root": "43242925",
+      "employer_name": "LITORAL SUL CHURRASCARIA LTDA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "RUA 1, Nº 127, LOTEAMENTO CANOAS, QD 03, LT 09-A,DISTRITO DE NOSSA SENHORA DO Ó, IPOJUCA/PE"
+    },
+    {
+      "document": "44988138000116",
+      "document_type": "CNPJ",
+      "document_root": "44988138",
+      "employer_name": "LLB PRESTADORA DE SERVICOS LTDA",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA CAMPO ALEGRE, GLEBA \"F\", CORUMBÁ/MS"
+    },
+    {
+      "document": "09223081602",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUCAS RODRIGO GARCIA PIRES",
+      "uf": "MG",
+      "action_year": "2022",
+      "establishment": "RUA JUVENAL REZENDE DA SILVA, 61, GUARDA DOS FERREIROS, SÃO GOTARDO/MG"
+    },
+    {
+      "document": "84160195687",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUCEA RODRIGUES RUFINO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE LUCEA RODRIGUES RUFINO, SÃO GONÇALO DO ABAETÉ/MG"
+    },
+    {
+      "document": "09100113034",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUCIA REGINA DIAS DELL AGLIO",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE LUCIA REGINA DIAS DELL AGLIO, PORTO ALEGRE/RS"
+    },
+    {
+      "document": "95284435320",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUDJALMA DE SOUSA ARAUJO",
+      "uf": "PI",
+      "action_year": "2023",
+      "establishment": "PEDREIRA NA LOCALIDADE PÉ DO MORRO, ZONA RURAL, PIRIPIRI/PI"
+    },
+    {
+      "document": "39657264120",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUIS ALBERTO DE SOUZA",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "FAZENDA SOBRADINHO, ZONA RURAL, CARACOL/MS"
+    },
+    {
+      "document": "17560578349",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUIS MARTINS DE SOUSA",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "FAZENDA PASSARINHO, ZONA RURAL, SÃO FELIX DE BALSAS/MA"
+    },
+    {
+      "document": "11774894734",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUIZ APOLONIO",
+      "uf": "ES",
+      "action_year": "2025",
+      "establishment": "SÍTIO BOA VONTADE, VILA VALÉRIO/ES"
+    },
+    {
+      "document": "00712498699",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUIZ CARLOS DE AVELAR",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDAS RIO CLARO E RECANTO, ZONA RURAL, CONCEIÇÃO DA APARECIDA/MG"
+    },
+    {
+      "document": "78382041949",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUIZ CARLOS DE OLIVEIRA",
+      "uf": "PR",
+      "action_year": "2025",
+      "establishment": "RUA ACARAY, 425, JARDIM ITAIPU, FOZ DO IGUAÇU/PR"
+    },
+    {
+      "document": "47160349687",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUIZ CARLOS MOREIRA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "SÍTIO DA ILHA, ZONA RURAL, ALFENAS/MG"
+    },
+    {
+      "document": "05536995200",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUIZ COELHO VERAS",
+      "uf": "TO",
+      "action_year": "2025",
+      "establishment": "FAZENDA JATOBÁ, ZONA RURAL, BARROLÂNDIA/TO"
+    },
+    {
+      "document": "60394749634",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "LUIZ HENRIQUE BERNARDES",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA VALE DO OURO, ZONA RURAL, PATROCÍNIO/MG"
+    },
+    {
+      "document": "46313739000154",
+      "document_type": "CNPJ",
+      "document_root": "46313739",
+      "employer_name": "M & A DISTRIBUIDORA & CONVENIENCIA LTDA",
+      "uf": "DF",
+      "action_year": "2025",
+      "establishment": "QUADRA QNA 11 LT 33, S/N, LOJA 03, TAGUATINGA NORTE, BRASÍLIA/DF"
+    },
+    {
+      "document": "09074930000164",
+      "document_type": "CNPJ",
+      "document_root": "09074930",
+      "employer_name": "M B CINTRA E CIA LTDA",
+      "uf": "PA",
+      "action_year": "2025",
+      "establishment": "RODOVIA AUGUSTO MEIRA FILHO, KM 01, S/N, CENTRO, BENEVIDES/PA"
+    },
+    {
+      "document": "15052296000161",
+      "document_type": "CNPJ",
+      "document_root": "15052296",
+      "employer_name": "M. J. DOS SANTOS CUNHA CALCARIO LTDA",
+      "uf": "PE",
+      "action_year": "2023",
+      "establishment": "ÁREA DE EXTRAÇÃO DE PEDRAS NO SITIO GAMELEIRA, SANTA MARIA DO CAMBUCÁ/PE"
+    },
+    {
+      "document": "71904719600",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MAISA DE PAULA PIRES CAPUZZO FERREIRA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA JARACATIÁ, ZONA RURAL, CONCEIÇÃO DAS ALAGOAS/MG"
+    },
+    {
+      "document": "34244876000103",
+      "document_type": "CNPJ",
+      "document_root": "34244876",
+      "employer_name": "MAKAY INDUSTRIA DE COSMETICOS LTDA",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "TRAVESSA RODEIO Nº 100, JARDIM DOS ALPES, GRAVATAÍ/RS"
+    },
+    {
+      "document": "05324512796",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MANOEL DOS SANTOS",
+      "uf": "ES",
+      "action_year": "2025",
+      "establishment": "FAZENDA BOA SORTE, CÓRREGO DEZ DE FEVEREIRO, ZONA RURAL, RIO BANANAL/ES"
+    },
+    {
+      "document": "11248629604",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MANOEL MIGUEL DE OLIVEIRA VALENTE",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "RUA SÃO JOSÉ, 186, UBÁ/MG"
+    },
+    {
+      "document": "19456998000161",
+      "document_type": "CNPJ",
+      "document_root": "19456998",
+      "employer_name": "MANUANE DE LIMA VOGAS",
+      "uf": "RJ",
+      "action_year": "2024",
+      "establishment": "FRIGORÍFICO FRIVOGAS, ESTRADA HENRIQUE EMERICH, S/N, AMPARO, NOVA FRIBURGO/RJ"
+    },
+    {
+      "document": "54208800000121",
+      "document_type": "CNPJ",
+      "document_root": "54208800",
+      "employer_name": "MANUTEC MANUTENCAO E CONSERVACAO LTDA",
+      "uf": "PR",
+      "action_year": "2025",
+      "establishment": "ESTRADA MARISA, KM 3, S/N, SÃO PEDRO DO IVAÍ/PR"
+    },
+    {
+      "document": "13089056534",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARA RUBIA DE ANDRADE SANTANA JARA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA FAMILIAR DE MARA RUBIA DE ANDRADE SANTANA JARA, SALVADOR/BA"
+    },
+    {
+      "document": "15268537000104",
+      "document_type": "CNPJ",
+      "document_root": "15268537",
+      "employer_name": "MARCELO BOTASSINI AMBIENTAL LTDA",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "FAZENDA BERTONCIN, COXIM/MS"
+    },
+    {
+      "document": "81326297368",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCELO PEREIRA FEITOSA",
+      "uf": "CE",
+      "action_year": "2025",
+      "establishment": "SÍTIO TATAÍRA, S/N, ZONA RURAL, CARIRIAÇU/CE"
+    },
+    {
+      "document": "01199840084",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCELO QUOOS",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE MARCELO QUOOS, CANDELÁRIA/RS"
+    },
+    {
+      "document": "01483285120",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCILIO FELIX MORAES",
+      "uf": "GO",
+      "action_year": "2024",
+      "establishment": "FAZENDA BARREIRO, ZONA RURAL, OURO VERDE DE GOIÁS/GO"
+    },
+    {
+      "document": "03410898859",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCIO ANTONIO DE CARVALHO",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "FAZENDA BOA SORTE (ARRENDAMENTO FAZENDA BAHIA DOS CARNEIROS), PORTO MURTINHO/MS"
+    },
+    {
+      "document": "12052561000113",
+      "document_type": "CNPJ",
+      "document_root": "12052561",
+      "employer_name": "MARCIO ANTONIO NANTES",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA VACA BRANCA, GLEBA A, QUINHAO 02 E GLEBA B, QUINHAO 02, NOVA ALVORADA DO SUL/MS"
+    },
+    {
+      "document": "59840714287",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCIO FERNANDES BARBOSA",
+      "uf": "AM",
+      "action_year": "2024",
+      "establishment": "LINHA MONTE AZUL, S/N, ZONA RURAL, TAPAUÁ/AM"
+    },
+    {
+      "document": "33175900097",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCO AURELIO PARZIANELLO",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "FAZENDA ARIZONA, RODOVIA PA 150, KM 196, ZONA RURAL, IPIXUNA DO PARÁ/PA"
+    },
+    {
+      "document": "01204261105",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCO AURELIO PARZIANELLO II",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "FAZENDA ARIZONA, RODOVIA PA 150, KM 196, ZONA RURAL, IPIXUNA DO PARÁ/PA"
+    },
+    {
+      "document": "33444215000150",
+      "document_type": "CNPJ",
+      "document_root": "33444215",
+      "employer_name": "MARCONDES ENGENHARIA E CONSTRUCAO LTDA",
+      "uf": "ES",
+      "action_year": "2023",
+      "establishment": "ALOJAMENTOS SITUADOS NA RUA ERNESTO GEISEL, Nº 239, BAIRRO ALTOÉ E RUA MIGUEL CURE CARNEIRO, AO LADO DO Nº 320, BAIRRO RÚBIA, NOVA VENÉCIA/ES."
+    },
+    {
+      "document": "65881214668",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCONI DE QUEIROZ",
+      "uf": "MG",
+      "action_year": "2026",
+      "establishment": "FAZENDA SÃO BERNARDO PONTINHA, ÁREA RURAL, PATROCÍNIO/MG"
+    },
+    {
+      "document": "42142659000122",
+      "document_type": "CNPJ",
+      "document_root": "42142659",
+      "employer_name": "MARCOS ANTONIO DE LIMA JUNIOR",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "MURO ALTO, NOSSA SENHORA DO Ó, IPOJUCA/PE"
+    },
+    {
+      "document": "04972727683",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCOS FLORIO DE SOUZA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "SÍTIOS CÓRREGO DO JACU E PAQUERA, MATA DO SINO, ZONA RURAL, JURUAIA/MG."
+    },
+    {
+      "document": "08077657400",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCOS JOSE DE FRANCA LEITE",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "MARCOS JOSÉ DE FRANÇA LEITE, PAULISTA/PE"
+    },
+    {
+      "document": "12412243662",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCOS PARREIRA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "SÍTIO DA PRATA, CÓRREGO DO PRATA, CONSELHEIRO PENA/MG."
+    },
+    {
+      "document": "83604626749",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCOS RICARDO COELHO GOMES",
+      "uf": "RJ",
+      "action_year": "2025",
+      "establishment": "ZONA RURAL, MACAÉ/ RJ"
+    },
+    {
+      "document": "15683152879",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCOS ROBERTO TORRES",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "SÍTIO SEM FINALIDADE ECONÔMICA, RODOVIA DOUTOR MANOEL HIPÓLITO DO REGO, 1200 (BR 101, KM 148 + 700M), SÃO SEBASTIÃO/SP"
+    },
+    {
+      "document": "65418638068",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARCUS ROGERIO SILVA DE SOUZA",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "TRAVESSA SANTA CRUZ B, 71, BAIRRO SETE, SAPUCAIA DO SUL/RS"
+    },
+    {
+      "document": "08627851549",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARIA CONCEICAO OLIVEIRA",
+      "uf": "BA",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE MARIA CONCEIÇAO OLIVEIRA."
+    },
+    {
+      "document": "44640099215",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARIA DE JESUS SILVA LIMA",
+      "uf": "RR",
+      "action_year": "2024",
+      "establishment": "ESTRADA VILA DO ROXINHO, VICINAL 14, S/N, VILA DO ROXINHO, ZONA RURAL, IRACEMA/RR"
+    },
+    {
+      "document": "45166382668",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARIA DE LOURDES SILVA COLARES",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE MARIA DE LOURDES SILVA COLARES, GRÃO MOGOL/MG"
+    },
+    {
+      "document": "06817358485",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARIA ELIDA SANTANA DE ATAIDE",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "BAR DA MAMÃE, RUA DR. ARSENIO COSTA, Nº 392, CENTRO, BARREIROS/PE"
+    },
+    {
+      "document": "77170482215",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARIA IRISMAR LAGO DE LIMA (*3)",
+      "uf": "",
+      "action_year": "",
+      "establishment": ""
+    },
+    {
+      "document": "43745644387",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARIA JURACY ALVES DE ARAUJO",
+      "uf": "MA",
+      "action_year": "2024",
+      "establishment": "FAZENDA POÇO DANTAS/RENOVAR, POVOADO POÇO DANTAS, ZONA RURAL DE LAGO DA PEDRA/MA"
+    },
+    {
+      "document": "09428291587",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARIA LIDIA SAPUCAIA CALABRICH",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE MARIA LIDIA SAPUCAIA CALABRICH, SALVADOR/BA"
+    },
+    {
+      "document": "06397751520",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARIA SONIA DIAS CARDOSO",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE MARIA SÔNIA DIAS CARDOSO, POÇÕES/BA"
+    },
+    {
+      "document": "15547043672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARINHO PEREIRA BRAGA",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "FAZENDA SÃO JOÃO, RODOVIA GO-222, KM 7, ZONA RURAL, ANICUNS/GO"
+    },
+    {
+      "document": "33722080053",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MARISTELA ZAMBAN DE PIERI",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "ALOJAMENTO SITUADO NA ESTRADA VELHA DO PRADO, ZONA RURAL, VACARIA/RS"
+    },
+    {
+      "document": "00281170851",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MASAHIKO SOMA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "FAZENDA RECREIO, RODOVIA ANTÔNIO ROMANO SCHINCARIOL, KM 100, ZONA RURAL, CERQUILHO/SP."
+    },
+    {
+      "document": "32102290000170",
+      "document_type": "CNPJ",
+      "document_root": "32102290",
+      "employer_name": "MATA FRIA INDÚSTRIA E COMÉRCIO LTDA",
+      "uf": "MA",
+      "action_year": "2024",
+      "establishment": "FAZENDA SIQUISER/GLEBA 01, ZONA RURAL, GRAJAÚ/MA"
+    },
+    {
+      "document": "57036040000100",
+      "document_type": "CNPJ",
+      "document_root": "57036040",
+      "employer_name": "MATEUS DA SILVA AMARAL LTDA",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "RUA VALDELÍRIO GERREIRO VAZ, Nº 66, MUNICIPAL, BENTO GONÇALVES/RS"
+    },
+    {
+      "document": "46427146000119",
+      "document_type": "CNPJ",
+      "document_root": "46427146",
+      "employer_name": "MFL CONSTRUCOES E INCORPORACAO SPE LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "EMPREENDIMENTO MARVILLE, RUA JOÃO HENRIQUE DE MIRANDA, S/Nº, CAMBOINHA, CABEDELO/PB"
+    },
+    {
+      "document": "39456137368",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MIGUEL PEREIRA DE FREITAS",
+      "uf": "MA",
+      "action_year": "2024",
+      "establishment": "PEDREIRA MARIA PEREIRA,ZONA RURAL, E OBRA DE PAVIMENTAÇÃO DE PARALELEPÍPEDOS, DISTRITO DE OLHO D’ÁGUA, PARNARAMA/MA"
+    },
+    {
+      "document": "53426525887",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MILITAO ALBUQUERQUE E SOUSA FILHO",
+      "uf": "CE",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE MILITÃO ALBUQUERQUE E SOUSA FILHO."
+    },
+    {
+      "document": "22531017968",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MILTON HARTMANN",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "FAZENDA AGROPECUÁRIA MH, RODOVIA BR 349, KM 249, CORRENTINA/BA"
+    },
+    {
+      "document": "50047221534",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MOACIR BASTOS DE ARAUJO",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "SISAL DO VAL, ZONA RURAL, VÁRZEA NOVA/BA"
+    },
+    {
+      "document": "04305417758",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MOHAMMAD SEGALECHFAR",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA CACHOEIRA DA BOA ESPERANÇA, ESTRADA RURAL DE MARIPÁ DE MINAS AOS ALPES, MAR DE ESPANHA/MG"
+    },
+    {
+      "document": "62231740397",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "MOISES ALVES DA SILVA",
+      "uf": "PA",
+      "action_year": "2024",
+      "establishment": "CARVOARIA DO INFERNINHO, ZONA RURAL, DOM ELISEU/PA"
+    },
+    {
+      "document": "51294402000187",
+      "document_type": "CNPJ",
+      "document_root": "51294402",
+      "employer_name": "MRJ PRESTADORA DE SERVICOS LTDA",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "ALOJAMENTOS NA RUA BELO HORIZONTE, Nº 455, RUA ARGEMIRO DA SILVA, Nº 116, E NA RUA JOÃO FERREIRA ESQUINA COM A RUA SEVERIANO LIMA, ARVOREZINHA/RS."
+    },
+    {
+      "document": "32861699604",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "NELSON LUIZ FEITAL",
+      "uf": "PA",
+      "action_year": "2025",
+      "establishment": "FAZENDA SANTA IDA, ESTRADA VICINAL ENTRE MANDI/PA E CUMARU DO NORTE/PA"
+    },
+    {
+      "document": "85088196415",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "NICKOLAS KERENSKY SANTIAGO REGIS",
+      "uf": "RN",
+      "action_year": "2024",
+      "establishment": "EXTRAÇÃO DE SAL, SALINA DO FINADO LAIRE, GROSSOS/RN"
+    },
+    {
+      "document": "07340088644",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "NILCEU PATROCINIO MUNIZ JUNIOR",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA DO MEIO (COLINA), ZONA RURAL, DIVISA NOVA/MG"
+    },
+    {
+      "document": "33597324134",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "NILSON PEREIRA BENTO",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA INVERNADA DO PIRI, RESERVA INDÍGENA KADIWÉU, PORTO MURTINHO/MS."
+    },
+    {
+      "document": "42092927000149",
+      "document_type": "CNPJ",
+      "document_root": "42092927",
+      "employer_name": "NILTON DE ARAUJO GOMES 49699725168",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA SÃO JOSÉ, ZONA RURAL, CORUMBÁ/MS"
+    },
+    {
+      "document": "05360521000173",
+      "document_type": "CNPJ",
+      "document_root": "05360521",
+      "employer_name": "O VELHO CASARAO B RESTAURANTE LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA DA PRATA, Nº 406, JARDIM NOMURA, COTIA/SP."
+    },
+    {
+      "document": "32187211720",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ODACIR ANTONIO VALENTE",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA MONTE AZUL, S/N, DISTRITO DE PONTE ALTA, ZONA RURAL, CARANGOLA/MG"
+    },
+    {
+      "document": "22192638868",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ONERIO CASTANHA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "FAZENDA NOVO ASTRO, ESTRADA PROCOMP, S/N, ZONA RURAL, NOVA BANDEIRANTE/MT"
+    },
+    {
+      "document": "00769432590",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ORLANDO EMMANUEL DE CASTRO CAVALCANTE BARBOSA",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE ORLANDO EMMANUEL DE CASTRO CAVALCANTE BARBOSA"
+    },
+    {
+      "document": "21818096587",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ORLANDO PESSOA PRIMO",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "FAZENDA BAIXA GRANDE DO ORLANDO, ZONA RURAL, MAIQUINIQUE/BA."
+    },
+    {
+      "document": "72222956820",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ORNELAS RODRIGUES BORBA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "SÍTIO MARTHA HELENA, ZONA RURAL, CONCEIÇÃO DA APARECIDA/MG."
+    },
+    {
+      "document": "76455017900",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "OSMAIR MARCELINO",
+      "uf": "PR",
+      "action_year": "2024",
+      "establishment": "SÍTIO SÃO JOSÉ/JACUTINGA, ESTRADA BARRA-SANTO SALETE, ZONA RURAL, ÁGUA FRIA, MANOEL RIBAS/PR"
+    },
+    {
+      "document": "40256553149",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "OSMAN ELIAS DE SOUZA SOBRINHO",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "FAZENDA FELICIDADE, RODOVIA BR-153, ZONA RURAL, PROFESSOR JAMIL/GO"
+    },
+    {
+      "document": "20086180649",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "OSVALDO FROTA MACHADO SOUTO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA MANGA LARGA, ZONA RURAL, MONTES CLAROS/MG"
+    },
+    {
+      "document": "26614132000105",
+      "document_type": "CNPJ",
+      "document_root": "26614132",
+      "employer_name": "P FELIX DE ANDRADE LTDA",
+      "uf": "PI",
+      "action_year": "2024",
+      "establishment": "PEDREIRA DO ASSENTAMENTO TESOURA, ZONA RURAL, ALTOS/PI"
+    },
+    {
+      "document": "08618093785",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PABLO DO NASCIMENTO TESSAROLO",
+      "uf": "PA",
+      "action_year": "2025",
+      "establishment": "FAZENDA MARIA BONITA, ZONA RURAL, SÃO FÉLIX DO XINGU/PA"
+    },
+    {
+      "document": "31759842000406",
+      "document_type": "CNPJ",
+      "document_root": "31759842",
+      "employer_name": "PANTANAL RC FLORESTAS LTDA",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "CARVOARIAS NA FAZENDA PEDRA NEGRA E FAZENDA SANTA FÉ, ZONA RURAL, SANTANA DO GARAMBÉU/MG"
+    },
+    {
+      "document": "46418384000168",
+      "document_type": "CNPJ",
+      "document_root": "46418384",
+      "employer_name": "PANTANAL SUL FLORESTAS LTDA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA BOA FÉ, ENTRE OS DISTRITOS DE CONCEIÇÃO DO FORMOSO E SÃO JOÃO DA SERRA, ZONA RURAL, SANTOS DUMONT/MG."
+    },
+    {
+      "document": "18785644000106",
+      "document_type": "CNPJ",
+      "document_root": "18785644",
+      "employer_name": "PASTELARIA RECANTO DA PRAIA DO LEME LTDA",
+      "uf": "RJ",
+      "action_year": "2020",
+      "establishment": "RUA GUSTAVO SAMPAIO, Nº 448, LOJA B, LEME, RIO DE JANEIRO/RJ"
+    },
+    {
+      "document": "02686656301",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PATRICIA DE FREITAS FRANCA PINHEIRO",
+      "uf": "CE",
+      "action_year": "2023",
+      "establishment": "OBRA DE CONSTRUÇÃO CIVIL, RUA GLAURA ARRUDA ALCÂNTARA, S/N, LOURDES, FORTALEZA/CE"
+    },
+    {
+      "document": "03138775055",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PATRICK BERNARDO VEIGA GARCIA REISS",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE PATRICK BERNARDO VEIGA GARCIA REISS."
+    },
+    {
+      "document": "53963776072",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PAULINO PERUCHIN",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "PROPRIEDADE RURAL,CAXIAS DO SUL/RS"
+    },
+    {
+      "document": "27639616816",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PAULO CESAR DE OLIVEIRA",
+      "uf": "SP",
+      "action_year": "2023",
+      "establishment": "SÍTIO, ITAPIRAPUÃ PAULISTA/SP"
+    },
+    {
+      "document": "00172331781",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PAULO RAMOS DOS SANTOS",
+      "uf": "ES",
+      "action_year": "2025",
+      "establishment": "ILHA DOS DESEJOS, LINHARES/ES"
+    },
+    {
+      "document": "65108736568",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PAULO ROBERTO VICENTE LIMA",
+      "uf": "BA",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE PAULO ROBERTO VICENTE LIMA."
+    },
+    {
+      "document": "02470110882",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PEDRO ARIGONI NETO",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE PEDRO ARIGONI NETO, SANTA ROSA DE VITERBO/SP"
+    },
+    {
+      "document": "12901110738",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PEDRO MARCEU MATOS LOPES MEDEIROS",
+      "uf": "DF",
+      "action_year": "2024",
+      "establishment": "FISCALIZAÇÃO INDIRETA, CONFORME ART. 30, § 2º, INCISO II, DO REGULAMENTO DA INSPEÇÃO DO TRABALHO."
+    },
+    {
+      "document": "03256275680",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "PETRONIO MACEDO CESAR",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA CAPIM GORDURA, ZONA RURAL, TURMALINA/MG"
+    },
+    {
+      "document": "53816205000106",
+      "document_type": "CNPJ",
+      "document_root": "53816205",
+      "employer_name": "PLS GESTAO E ADMINISTRACAO LTDA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "RUA 1, Nº 127, LOTEAMENTO CANOAS, QUADRA 03, LOTE 09-A, NO DISTRITO DE NOSSA SENHORA DO Ó, IPOJUCA/PE"
+    },
+    {
+      "document": "16973969000189",
+      "document_type": "CNPJ",
+      "document_root": "16973969",
+      "employer_name": "POLO CONSTRUCOES LTDA",
+      "uf": "CE",
+      "action_year": "2021",
+      "establishment": "ALOJAMENTO À RUA PROJETADA 09 Nº 770, GERERAU, ITAITINGA/CE"
+    },
+    {
+      "document": "10230467000181",
+      "document_type": "CNPJ",
+      "document_root": "10230467",
+      "employer_name": "POSTO DOM PEDRO SALES OLIVEIRA LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RODOVIA FERNÃO DIAS, KM 880, ESPRAIADO, ESTIVA/MG"
+    },
+    {
+      "document": "39671825000173",
+      "document_type": "CNPJ",
+      "document_root": "39671825",
+      "employer_name": "PP PODAS DE ARVORES E REMOCAO DE ENTULHO LTDA",
+      "uf": "DF",
+      "action_year": "2024",
+      "establishment": "FLORESTA DE PINHEIROS, ESTRADA PARQUE CONTORNO, PARANOÁ, BRASÍLIA/DF"
+    },
+    {
+      "document": "51546825000147",
+      "document_type": "CNPJ",
+      "document_root": "51546825",
+      "employer_name": "PREMIUM LADY LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA BRIGADEIRO MACHADO, 100, BRAS, SÃO PAULO/SP"
+    },
+    {
+      "document": "50217810000172",
+      "document_type": "CNPJ",
+      "document_root": "50217810",
+      "employer_name": "PSN - SERVICOS AGRICOLA LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "ZONA RURAL DE SANTA CRUZ DA ESPERANÇA E NAS CIDADES DE GUARIBA E LUÍS ANTÔNIO/SP"
+    },
+    {
+      "document": "10808070711",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RAFAEL ARAUJO DE OLIVEIRA CELESTINO",
+      "uf": "DF",
+      "action_year": "2024",
+      "establishment": "TRAVESSA SOUSA ANDRADE, 79, CASCADURA, RIO DE JANEIRO/RJ"
+    },
+    {
+      "document": "04532294681",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RAFAEL SALDANHA JUNIOR",
+      "uf": "PA",
+      "action_year": "2024",
+      "establishment": "PONTE SOBRE O RIO CARAPANÃ, VICINAL 45-A, LADEIRA VERMELHA, ZONA RURAL, SÃO FÉLIX DO XINGU/PA"
+    },
+    {
+      "document": "05219396315",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RAIMUNDA AIRTES DE BRITO CABRAL",
+      "uf": "CE",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE RAIMUNDA AIRTES DE BRITO CABRAL, CRATO/CE"
+    },
+    {
+      "document": "01649928122",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RAIMUNDO LINO DOS SANTOS",
+      "uf": "TO",
+      "action_year": "2025",
+      "establishment": "CARVOARIA DO RAIMUNDO DO CARVÃO, BR 153, ZONA RURAL, MUNICÍPIO DE COLINAS/TO"
+    },
+    {
+      "document": "58160035500",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RAIMUNDO SOUZA DE JESUS",
+      "uf": "BA",
+      "action_year": "2024",
+      "establishment": "FAZENDA DA PROFESSORA BETE, POVOADO DE TAMBORIL, ZONA RURAL, MORRO DO CHAPÉU/BA."
+    },
+    {
+      "document": "01395361673",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RAPHAEL MACIEL MAGINA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE RAPHAEL MACIEL MAGINA."
+    },
+    {
+      "document": "31746888687",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RAYMUNDO MAURICIO RAMOS",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA LAGO AZUL, ZONA RURAL, MANGA/MG"
+    },
+    {
+      "document": "12215555882",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RENATO FERRARI DOS REIS",
+      "uf": "MG",
+      "action_year": "2022",
+      "establishment": "FAZENDA ALAGOAS, ZONA RURAL, IBIRACI/MG"
+    },
+    {
+      "document": "75177857000180",
+      "document_type": "CNPJ",
+      "document_root": "75177857",
+      "employer_name": "RENUKA VALE DO IVAI S.A. - EM RECUPERACAO JUDICIAL",
+      "uf": "PR",
+      "action_year": "2025",
+      "establishment": "USINA DE CANA DE AÇÚCAR, SÃO PEDRO DO IVAÍ/PR."
+    },
+    {
+      "document": "36211318000169",
+      "document_type": "CNPJ",
+      "document_root": "36211318",
+      "employer_name": "RESTAURANTE GAUCHAO PRIME LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "AVENIDA LEOVIGILDO DIAS VIEIRA, 1100, ITAGUÁ, UBATUBA/SP"
+    },
+    {
+      "document": "54480890000105",
+      "document_type": "CNPJ",
+      "document_root": "54480890",
+      "employer_name": "RESTAURANTE SUSHI MARAJOARA LTDA",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "RUA SOCRATES, 793, VILA SOFIA, SÃO PAULO/SP"
+    },
+    {
+      "document": "56127165000183",
+      "document_type": "CNPJ",
+      "document_root": "56127165",
+      "employer_name": "RESTAURANTES ARGENTINOS LTDA",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "RUA TOBIAS DA SILVA, 44, BAIRRO MOINHOS DE VENTO, PORTO ALEGRE/RS"
+    },
+    {
+      "document": "39566760000104",
+      "document_type": "CNPJ",
+      "document_root": "39566760",
+      "employer_name": "RIBEIRO EMPRESARIAL LTDA",
+      "uf": "GO",
+      "action_year": "2025",
+      "establishment": "RUA ANA NERI, QUADRA 03, LT. 01, SALA 01 E 02, SN, PARQUE ANHANGUERA, GOIÂNIA/GO"
+    },
+    {
+      "document": "26193019634",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RICARDO DAIBERT PINTO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "ZONA RURAL, SIMÃO PEREIRA/MG"
+    },
+    {
+      "document": "04581608651",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ROBERSON FLORINDO DA SILVA",
+      "uf": "MG",
+      "action_year": "2026",
+      "establishment": "FAZENDA SETE VOLTAS, ZONA RURAL, SACRAMENTO/MG"
+    },
+    {
+      "document": "48937720000104",
+      "document_type": "CNPJ",
+      "document_root": "48937720",
+      "employer_name": "ROBERTO DOS SANTOS",
+      "uf": "MT",
+      "action_year": "2024",
+      "establishment": "MT 235, ZONA RURAL, COMODORO/MT"
+    },
+    {
+      "document": "61104663600",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ROBERTO GONCALVES FERNANDES",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDAS ÁGUA VIVA E BARRA DO PARÁ, RODOVIA SÃO VICENTE, KM 6, ZONA RURAL, ABAETÉ/MG"
+    },
+    {
+      "document": "52898784672",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ROBERTO MURILO LEITE CARDOSO",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA BUENO, ZONA RURAL, CÓRREGO DANTA/MG"
+    },
+    {
+      "document": "21797537000102",
+      "document_type": "CNPJ",
+      "document_root": "21797537",
+      "employer_name": "ROBIEN ACHI CHOQUE QUISPE CONFECCOES",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "RUA MARIA CURUPAITI, 1517, CASA 01, BAIXOS, VILA ESTER, ZONA NORTE, SÃO PAULO/SP"
+    },
+    {
+      "document": "04065725690",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ROBSON SOARES RODRIGUES",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA SANTA INÊS, ZONA RURAL, LUZ/MG"
+    },
+    {
+      "document": "24659102807",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RODINEY EMILIANO",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "DISTRITO DE GUARDINHA, ZONA RURAL, SÃO SEBASTIÃO DO PARAÍSO/MG"
+    },
+    {
+      "document": "06122026662",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RODRIGO ADRIANO DE SOUZA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "ESTABELECIMENTO RURAL. CÓRREGO CAFELÂNDIA, S/N, ZONA RURAL, CARATINGA/MG"
+    },
+    {
+      "document": "68788851087",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ROGERIO ROGALSKI",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "REGIÃO DE VOLTA FECHADA, ZONA RURAL, ARATIBA/RS"
+    },
+    {
+      "document": "25180126568",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ROGERIO SILVA DANTAS",
+      "uf": "BA",
+      "action_year": "2022",
+      "establishment": "RESIDÊNCIA DE ROGERIO SILVA DANTAS"
+    },
+    {
+      "document": "51831090600",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RONALDO EUSTAQUIO CARDOSO",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA CABO VERDE, ZONA RURAL, AIURUOCA/MG"
+    },
+    {
+      "document": "78395607768",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RONALDO GUIMARAES DO NASCIMENTO",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "SÍTIO TATU, ZONA RURAL, SÃO JOÃO DEL REI/MG"
+    },
+    {
+      "document": "52688976400",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ROSA CASSIMIRO DOS SANTOS",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE ROSA CASSIMIRO DOS SANTOS, SANTA RITA/PB"
+    },
+    {
+      "document": "67281672004",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ROSENA DA SILVA DUTRA",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "RUA BOM RETIRO, 70, ASSENTAMENTO BELO MONTE, BAIRRO SÃO MARCOS, ELDORADO DO SUL/RS"
+    },
+    {
+      "document": "19189206134",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ROSILENE ALVES",
+      "uf": "PA",
+      "action_year": "2025",
+      "establishment": "FAZENDA CACHOEIRA,ZONA RURAL, MUNICÍPIO DE PACAJÁ/PA"
+    },
+    {
+      "document": "43162258472",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RUBEM GOMES SOARES",
+      "uf": "PE",
+      "action_year": "2023",
+      "establishment": "SÍTIO GAMELEIRA, ZONA RURAL, SANTA MARIA DO CAMBUCÁ/ PE"
+    },
+    {
+      "document": "14260670115",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "RUBENS ANTONIO CLARO",
+      "uf": "MS",
+      "action_year": "2026",
+      "establishment": "FAZENDA MR2, CORUMBÁ/MS"
+    },
+    {
+      "document": "12819589723",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SANDRO SERRA ARAUJO",
+      "uf": "DF",
+      "action_year": "2024",
+      "establishment": "FISCALIZAÇÃO INDIRETA, CONFORME ART. 30, § 2º, INCISO II, DO REGULAMENTO DA INSPEÇÃO DO TRABALHO."
+    },
+    {
+      "document": "06675932330",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SAVIO BRITO DE PINHO",
+      "uf": "PI",
+      "action_year": "2023",
+      "establishment": "FAZENDA GARGAIO, ZONA RURAL, CAJUEIRO DA PRAIA/PI"
+    },
+    {
+      "document": "44667363000150",
+      "document_type": "CNPJ",
+      "document_root": "44667363",
+      "employer_name": "SD CONSTRUCOES E REFORMAS LTDA",
+      "uf": "GO",
+      "action_year": "2024",
+      "establishment": "RUA DAS LIMEIRAS, QD. L. 9,CONJUNTO CRUZEIRO DO SUL, APARECIDA DE GOIÂNIA/GO"
+    },
+    {
+      "document": "13331086487",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SEBASTIAO FARIAS GURJAO",
+      "uf": "PB",
+      "action_year": "2023",
+      "establishment": "PEDREIRA DO SÍTIO DO BURACO DO BOSQUE, ZONA RURAL, CAMPINA GRANDE/PB"
+    },
+    {
+      "document": "01988664888",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SERGIO DONIZETI PERON",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA SALITRE, ZONA RURAL, PATROCÍNIO/MG"
+    },
+    {
+      "document": "41713582000130",
+      "document_type": "CNPJ",
+      "document_root": "41713582",
+      "employer_name": "SERRA BRANCA LOTEAMENTO DE IMOVEIS LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "OBRA DE PAVIMENTAÇÃO DO LOTEAMENTO SERRA BRANCA, RUA WAMBERTO TORREÃO, Nº 138, SERRA BRANCA/PB"
+    },
+    {
+      "document": "01705044760",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SILVAL CAMARA",
+      "uf": "ES",
+      "action_year": "2026",
+      "establishment": "PROPRIEDADE RURAL, LINHARES/ES"
+    },
+    {
+      "document": "71829288091",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SILVANO BOPSIN",
+      "uf": "RS",
+      "action_year": "2026",
+      "establishment": "ESTRADA CAMPO DA VÁRZEA, S/N, GLORINHA/RS"
+    },
+    {
+      "document": "16933508153",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SILVIO DONIZETH VAZ DOS SANTOS",
+      "uf": "MA",
+      "action_year": "2025",
+      "establishment": "FAZENDA BOM JESUS, BR-222, KM 15, PLANALTO PEQUIÁ, ZONA RURAL, AÇAILÂNDIA/MA"
+    },
+    {
+      "document": "04963083515",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SILVIO RAIMUNDO CARDOSO DE NORA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "FAZ BOA HORA, RAMAL DOS CAROTES, ITAJUÍPE/BA"
+    },
+    {
+      "document": "21921039809",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SIMONE FEITOSA BOLFARINI",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE SIMONE FEITOSA BOLFARINI, UBERABA/MG"
+    },
+    {
+      "document": "73504246715",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "SIMONE REZENDE RODRIGUES CABRAL",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE SIMONE REZENDE RODRIGUES, ALÉM PARAÍBA/MG"
+    },
+    {
+      "document": "04363966000144",
+      "document_type": "CNPJ",
+      "document_root": "04363966",
+      "employer_name": "SIPASA SERINGA INDUSTRIAL DO PARA SA",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "FAZENDA SIPASA, ZONA RURAL, MOJU/PA"
+    },
+    {
+      "document": "07329645000111",
+      "document_type": "CNPJ",
+      "document_root": "07329645",
+      "employer_name": "SISTEMA ELETRONICO DE SEGURANCA CERTA LTDA",
+      "uf": "PE",
+      "action_year": "2025",
+      "establishment": "VIA ANCHIETA, 862, VILA MOINHO VELHO, SÃO PAULO/SP"
+    },
+    {
+      "document": "42198516000132",
+      "document_type": "CNPJ",
+      "document_root": "42198516",
+      "employer_name": "SPE BELMAIS ESTANCIA DO CONDE CONDOMINIO CLUB EMPREENDIMENTOS IMOBILIARIOS LTDA (*4)",
+      "uf": "RS",
+      "action_year": "2023",
+      "establishment": "CANTEIRO DE OBRAS, AV. COMENDADOR ISMAEL CHAVES BARCELLOS, 685, BAIRRO JARDIM SANTA RITA, GUAÍBA/RS"
+    },
+    {
+      "document": "15530189000100",
+      "document_type": "CNPJ",
+      "document_root": "15530189",
+      "employer_name": "SR CONSTRUCOES LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "RUA LUIZ PEDRO DOS SANTOS, LOTEAMENTO ALPHAMARES, QUADRA C, LOTE 01A, PONTA DE CAMPINA, CABEDELO/PB"
+    },
+    {
+      "document": "12782279000191",
+      "document_type": "CNPJ",
+      "document_root": "12782279",
+      "employer_name": "STF EMPREENDIMENTOS IMOBILIÁRIOS LTDA.",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "RUA FRANSCISCO BORTOLUZZI, 175, BAIRRO IPANEMA, PORTO ALEGRE/RS"
+    },
+    {
+      "document": "42618620000139",
+      "document_type": "CNPJ",
+      "document_root": "42618620",
+      "employer_name": "SUMAIA CARVAO VEGETAL LTDA",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "FAZENDA PIÚVA, ZONA RURAL, AQUIDAUANA/MS"
+    },
+    {
+      "document": "29083926000170",
+      "document_type": "CNPJ",
+      "document_root": "29083926",
+      "employer_name": "SUÍNOS DO VALE LTDA.",
+      "uf": "PR",
+      "action_year": "2024",
+      "establishment": "ESTRADA DO VALE, S/Nº, MATO BRANCO, CONTENDA/PR"
+    },
+    {
+      "document": "47765467000196",
+      "document_type": "CNPJ",
+      "document_root": "47765467",
+      "employer_name": "T. F. ZIMPEL LTDA",
+      "uf": "MT",
+      "action_year": "2026",
+      "establishment": "FAZENDA FAZENDA ELIANE, RAQUEL E QUINHÃO, ZONA RURAL, NOVA MARINGÁ/MT"
+    },
+    {
+      "document": "19636253153",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "TADEU CAETANO ANTUNES",
+      "uf": "MT",
+      "action_year": "2024",
+      "establishment": "FAZENDA TRIÂNGULO, ZONA RURAL, PONTAL DO ARAGUAIA/MT"
+    },
+    {
+      "document": "57840953000185",
+      "document_type": "CNPJ",
+      "document_root": "57840953",
+      "employer_name": "TECIO CARLOS DOS SANTOS LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "RUA COSTA BELA VISTA, 361, PONTA DE CAMPINA, CABEDELO/PB"
+    },
+    {
+      "document": "01999130000142",
+      "document_type": "CNPJ",
+      "document_root": "01999130",
+      "employer_name": "TERRA FORTE LTDA",
+      "uf": "RO",
+      "action_year": "2025",
+      "establishment": "OBRAS DE CONSTRUÇÃO CIVIL NA ALDEIA INDÍGENA RICARDO FRANCO, ZONA RURAL, GUAJARÁ-MIRIM/RO"
+    },
+    {
+      "document": "97361038387",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "THAIS LOPES DO VALE",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "POVOADO DA PEDRA VERMELHA, ZONA RURAL, GENTIO DO OURO/BA"
+    },
+    {
+      "document": "01719675260",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "THALINY NASCIMENTO ANDRADE",
+      "uf": "RR",
+      "action_year": "2025",
+      "establishment": "TERRA INDÍGENA YANOMAMI, TIY/RR"
+    },
+    {
+      "document": "09958978750",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "THIAGO TRINDADE DE ASSIS",
+      "uf": "AM",
+      "action_year": "2026",
+      "establishment": "RESIDÊNCIA FAMILIAR DE THIAGO TRINDADE DE ASSIS, MANAUS/AM"
+    },
+    {
+      "document": "17869920000143",
+      "document_type": "CNPJ",
+      "document_root": "17869920",
+      "employer_name": "THOR MECANIZACAO AGRICOLA LTDA",
+      "uf": "SP",
+      "action_year": "2023",
+      "establishment": "SÍTIO NOSSA SENHORA APARECIDA, ZONA RURAL, SANTA RITA D’OESTE/SP"
+    },
+    {
+      "document": "98223259591",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "UILSON MOREIRA DA SILVA",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "PEDREIRA DA COOPEDRAS, POVOADO DE TOMBADOR, JACOBINA/BA."
+    },
+    {
+      "document": "45483146000173",
+      "document_type": "CNPJ",
+      "document_root": "45483146",
+      "employer_name": "USINA SANTA ROSA LTDA EM RECUPERACAO JUDICIAL",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "FAZENDA SANTA ROSA, S/N, QUILOMBO, BOITUVA/SP"
+    },
+    {
+      "document": "04838634676",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VAGNER FREIRE DA SILVA",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "SÍTIO CACHOEIRINHA, ZONA RURAL, NOVA RESENDE/MG"
+    },
+    {
+      "document": "10786375000182",
+      "document_type": "CNPJ",
+      "document_root": "10786375",
+      "employer_name": "VALDECI ANTONIO DE OLIVEIRA TRANSPORTE LTDA",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "ALOJAMENTOS LOCALIZADOS NA CIDADE DE GASTÃO VIDIGAL/SP"
+    },
+    {
+      "document": "58534254000170",
+      "document_type": "CNPJ",
+      "document_root": "58534254",
+      "employer_name": "VALDENIR ALVES DE REZENDE",
+      "uf": "SP",
+      "action_year": "2025",
+      "establishment": "ESTABELECIMENTOS RURAIS, ZONA RURAL DOS MUNICÍPIOS DE AMÉRICO DE CAMPOS/SP E MAGDA/SP."
+    },
+    {
+      "document": "27741894897",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VALDINEI APARECIDO ROQUE",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA PEDRA NEGRA, ZONA RURAL, APARECIDA DO TABOADO/MS"
+    },
+    {
+      "document": "53913256920",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VALDIR FERNANDES PESSOA",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "P. A. TAMAKAVI, LOTE 118, ZONA RURAL, ITAQUIRAÍ/MS"
+    },
+    {
+      "document": "54474094034",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VALDIR SCHROPFER",
+      "uf": "RS",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE VALDIR SCHROPFER"
+    },
+    {
+      "document": "21973601249",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VALFREDO LUIZ PINTO",
+      "uf": "RO",
+      "action_year": "2024",
+      "establishment": "FAZENDA NA RESERVA EXTRATIVISTA ESTADUAL DE JACI PARANÁ, LINHA 2, REGIÃO DE MINAS NOVAS, DISTRITO DE RIO PARDO, ZONA RURAL, PORTO VELHO/RO"
+    },
+    {
+      "document": "59669004004",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VANDERLEI LUIZ DA SILVA",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "PEDREIRA LOCALIZADA NA ESTRADA ALDUÍNO DA SILVA, S/N, PAROBÉ/RS"
+    },
+    {
+      "document": "65045220225",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VANDERSON AYRES DA SILVA",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "ESTABELECIMENTO RURAL LOCALIZADO NA REGIÃO DA TERRA DO MEIO, ZONA RURAL, SÃO FÉLIX DO XINGU/PA"
+    },
+    {
+      "document": "06697577800",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VANIO JOSE REIS E OUTRO",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "FAZENDA INVERNADINHA, ZONA RURAL, TRÊS PONTAS/MG"
+    },
+    {
+      "document": "60100516572",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VERA EUNICE DA SILVA FRANCA",
+      "uf": "BA",
+      "action_year": "2023",
+      "establishment": "RESIDÊNCIA DE VERA EUNICE DA SILVA FRANCA"
+    },
+    {
+      "document": "73384437349",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VERINALDO OLIVEIRA MILHOMEM",
+      "uf": "MA",
+      "action_year": "2023",
+      "establishment": "FAZENDA PASTO VERDE, ZONA RURAL, AMARANTE DO MARANHÃO/MA"
+    },
+    {
+      "document": "00638595000105",
+      "document_type": "CNPJ",
+      "document_root": "00638595",
+      "employer_name": "VIABRAS ENGENHARIA EIRELI",
+      "uf": "MG",
+      "action_year": "2022",
+      "establishment": "CANTEIRO DE OBRAS, RUA BARÃO DO SUASSUÍ, S/N, BAIRRO SANTA EFIGÊNIA, CONSELHEIRO LAFAIETE/MG"
+    },
+    {
+      "document": "00030912792",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VICTOR PAULO MEIRELLES DA SILVA",
+      "uf": "RJ",
+      "action_year": "2024",
+      "establishment": "RESIDÊNCIA DE VICTOR PAULO MEIRELLES DA SILVA, RIO DE JANEIRO/RJ."
+    },
+    {
+      "document": "12331172000127",
+      "document_type": "CNPJ",
+      "document_root": "12331172",
+      "employer_name": "VIESTRE ENGENHARIA LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "EDIFÍCIO RESIDENCIAL SR. EITEL SANTIAGO, RUA JOSÉ AMÉRICO DE ALMEIDA FILHO, 516, FORMOSA, CABEDELO/PB."
+    },
+    {
+      "document": "20554389991",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VILMAR FRANCISCO OGLIARI",
+      "uf": "PR",
+      "action_year": "2025",
+      "establishment": "SÍTIO SÃO PEDRO,RODOVIA BR 487, S Nº, MANOEL RIBAS/PR"
+    },
+    {
+      "document": "74367870634",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VILSON AGUIAR RIBEIRO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "FAZENDA SANTANA, ZONA RURAL, NOVA PONTE/MG"
+    },
+    {
+      "document": "42057213900",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VILSON BALOTIN",
+      "uf": "MT",
+      "action_year": "2024",
+      "establishment": "SÍTIO RECANTO FELIZ, ZONA RURAL, JUÍNA/MT"
+    },
+    {
+      "document": "10861617000155",
+      "document_type": "CNPJ",
+      "document_root": "10861617",
+      "employer_name": "VIVA BEM PENSIONATO PARA TERCEIRA IDADE LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA GUARARAPES, 710, BROOKLIN PAULISTA, SÃO PAULO/SP"
+    },
+    {
+      "document": "08829344000110",
+      "document_type": "CNPJ",
+      "document_root": "08829344",
+      "employer_name": "VIVER BEM - RESIDENCIAL PARA IDOSOS S/S LTDA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "RUA GUARARAPES, 730, BROOKLIN PAULISTA, SÃO PAULO/SP"
+    },
+    {
+      "document": "52638944572",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "VIVIANE DE OLIVEIRA ANDRADE",
+      "uf": "BA",
+      "action_year": "2025",
+      "establishment": "RESIDÊNCIA DE VIVIANE OLIVEIRA ANDRADE"
+    },
+    {
+      "document": "07954125000108",
+      "document_type": "CNPJ",
+      "document_root": "07954125",
+      "employer_name": "VULCANO EXPORT MINERACAO EXPORTACAO E IMPORTACAO LTDA",
+      "uf": "CE",
+      "action_year": "2023",
+      "establishment": "PEDREIRA LOCALIZADA NA REGIÃO DA LAGOA DO MATO, ZONA RURAL, SÃO GONÇALO DO AMARANTE/CE"
+    },
+    {
+      "document": "56753853634",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "WAGNER LUIZ DE LIMA",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "SÍTIO ENGENHO NOVO, ÁREA RURAL, PASSOS/MG"
+    },
+    {
+      "document": "20382865000177",
+      "document_type": "CNPJ",
+      "document_root": "20382865",
+      "employer_name": "WANDERLEI LOPES",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA GUARUJÁ, ZONA RURAL, CARACOL/MS"
+    },
+    {
+      "document": "37813390253",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "WANDERLEIA PEREIRA DE LIMA RAPOSO",
+      "uf": "RR",
+      "action_year": "2025",
+      "establishment": "TERRA INDÍGENA YANOMAMI, TIY/RR"
+    },
+    {
+      "document": "37572148115",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "WANDERLEY DIAS VIEIRA",
+      "uf": "PA",
+      "action_year": "2023",
+      "establishment": "FAZENDA PRIMAVERA, ZONA RURAL, SÃO FÉLIX DO XINGU/PA"
+    },
+    {
+      "document": "62191924352",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "WANGRE BRITO DE JESUS",
+      "uf": "MA",
+      "action_year": "2024",
+      "establishment": "FAZENDA, BR 010 KM 1401, ZONA RURAL, AÇAILÂNDIA/MA"
+    },
+    {
+      "document": "96542993649",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "WELITON JOSE ANTUNES",
+      "uf": "MG",
+      "action_year": "2024",
+      "establishment": "FAZENDA SANTA CRUZ DO INDAIZAINHO, ZONA RURAL, SANTA ROSA DA SERRA/MG"
+    },
+    {
+      "document": "57630011172",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "WELLINGTON GUIMARAES",
+      "uf": "PA",
+      "action_year": "2025",
+      "establishment": "FAZENDA CAPELINHA, ZONA RURAL, SÃO FÉLIX DO XINGU/PA"
+    },
+    {
+      "document": "27987265000181",
+      "document_type": "CNPJ",
+      "document_root": "27987265",
+      "employer_name": "WESDEY DE SOUSA WS CONSTRUTORA",
+      "uf": "SP",
+      "action_year": "2024",
+      "establishment": "CANTEIRO DE OBRAS, RUA REGENTE FEIJÓ, 488, JAGUARIÚNA/SP"
+    },
+    {
+      "document": "26989573600",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "WILSON JOSE DE ANDRADE GUEDES",
+      "uf": "MT",
+      "action_year": "2024",
+      "establishment": "FAZENDA PASSAGEM DA ONÇA (FAZENDA GUEDES), RODOVIA CHAPADA DOS GUIMARÃES, NOVA BRASILANDIA, KM 12, À ESQUERDA, Nº 12, COMUNIDADE LAGOINHA DE BAIXO, ZONA RURAL, CHAPADA DOS GUIMARÃES/MT"
+    },
+    {
+      "document": "03594916000105",
+      "document_type": "CNPJ",
+      "document_root": "03594916",
+      "employer_name": "WL INDUSTRIA COMERCIO SERVICOS DE MAQUINAS E EQUIPAMENT",
+      "uf": "SP",
+      "action_year": "2023",
+      "establishment": "RUA FRANCISCO MÁXIMO BALIEIRO, Nº 500, IGARAPAVA/SP"
+    },
+    {
+      "document": "48397709053",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "WLADIMIR AZEVEDO REQUIAO",
+      "uf": "RS",
+      "action_year": "2025",
+      "establishment": "TRIBO DAS LENHAS, AV. DOMINGOS DE ALMEIDA, 3061, AREAL, PELOTAS/RS"
+    },
+    {
+      "document": "50353874000109",
+      "document_type": "CNPJ",
+      "document_root": "50353874",
+      "employer_name": "WP PRESTADORA DE SERVICOS GERAIS LTDA",
+      "uf": "PI",
+      "action_year": "2025",
+      "establishment": "FAZENDA SABIÁ, ZONA RURAL, PALMEIRA DO PIAUÍ/PI"
+    },
+    {
+      "document": "41541324668",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "XISTO ANDRADE DE OLIVEIRA JUNIOR",
+      "uf": "MG",
+      "action_year": "2023",
+      "establishment": "GARIMPO CAPOEIRANA, ÁREA AC-32, ZONA RURAL, NOVA ERA/MG"
+    },
+    {
+      "document": "32264221000163",
+      "document_type": "CNPJ",
+      "document_root": "32264221",
+      "employer_name": "YS COMÉRCIO DE ALIMENTOS, BEBIDAS E PRODUÇÃO DE EVENTOS LTDA",
+      "uf": "SP",
+      "action_year": "2023",
+      "establishment": "FESTIVAL LOLLAPALOOZA BRASIL, AUTÓDROMO DE INTERLAGOS, SÃO PAULO/SP"
+    },
+    {
+      "document": "88764576000176",
+      "document_type": "CNPJ",
+      "document_root": "88764576",
+      "employer_name": "ZORAIDE CLEBE LUMERTZ SANTOS",
+      "uf": "RS",
+      "action_year": "2024",
+      "establishment": "RUA MARECHAL EURICO GASPAR DUTRA, 56, VERANOPÓLIS, CACHOEIRINHA/RS"
+    },
+    {
+      "document": "50484030000199",
+      "document_type": "CNPJ",
+      "document_root": "50484030",
+      "employer_name": "ZT INCORPORACOES DE EMPREENDIMENTOS IMOBILIARIOS LTDA",
+      "uf": "PB",
+      "action_year": "2026",
+      "establishment": "EMPREENDIMENTO RESIDENCIAL ILHA DE CAPRI, RUA FRANCISCO DO NASCIMENTO, S/N, BAIRRO PARATIBE, JOÃO PESSOA/PB"
+    }
+  ]
+}

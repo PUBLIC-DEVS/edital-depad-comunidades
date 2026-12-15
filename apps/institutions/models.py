@@ -135,3 +135,103 @@ class Institution(models.Model):
     @property
     def cnpj_hierarchy_label(self) -> str:
         return cnpj_branch_label(self.cnpj)
+
+
+class EmployerSanction(models.Model):
+    """Registro de CNPJ/CPF constante em listas restritivas federais (lista negra).
+
+    Fontes suportadas:
+    - Lista Suja do Trabalho Escravo (Cadastro de Empregadores — Portaria
+      Interministerial MTE/MDHC/MIR nº 18/2024).
+    - CEAC (Cadastro de Empregadores em Ajustamento de Conduta — mesma Portaria).
+
+    O casamento com os processos do edital é feito pelo CNPJ normalizado; CPFs
+    também são armazenados para auditoria, mas não casam com instituições.
+    """
+
+    class ListType(models.TextChoices):
+        LISTA_SUJA = "LISTA_SUJA", "Lista Suja do Trabalho Escravo"
+        CEAC = "CEAC", "Ajustamento de Conduta (CEAC)"
+
+    class DocumentType(models.TextChoices):
+        CNPJ = "CNPJ", "CNPJ"
+        CPF = "CPF", "CPF"
+
+    list_type = models.CharField(
+        max_length=20,
+        choices=ListType.choices,
+        db_index=True,
+        verbose_name="Lista de origem",
+    )
+    document = models.CharField(
+        max_length=14,
+        db_index=True,
+        verbose_name="Documento (normalizado)",
+        help_text="CNPJ (14) ou CPF (11) sem pontuação, em caixa alta.",
+    )
+    document_root = models.CharField(
+        max_length=8,
+        blank=True,
+        default="",
+        db_index=True,
+        verbose_name="Raiz do CNPJ",
+        help_text="8 primeiros caracteres do CNPJ (matriz/filial). Vazio para CPF.",
+    )
+    document_type = models.CharField(
+        max_length=4,
+        choices=DocumentType.choices,
+        verbose_name="Tipo de documento",
+    )
+    employer_name = models.CharField(
+        max_length=255, blank=True, default="", verbose_name="Empregador"
+    )
+    uf = models.CharField(max_length=2, blank=True, default="", verbose_name="UF")
+    action_year = models.CharField(
+        max_length=9, blank=True, default="", verbose_name="Ano da ação fiscal"
+    )
+    establishment = models.TextField(blank=True, default="", verbose_name="Estabelecimento")
+    source_reference = models.CharField(
+        max_length=255,
+        blank=True,
+        default="",
+        verbose_name="Referência da publicação",
+        help_text="Ex.: 'Atualização periódica de 06/10/2026'.",
+    )
+    active = models.BooleanField(default=True, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Sanção de empregador (lista restritiva)"
+        verbose_name_plural = "Sanções de empregadores (listas restritivas)"
+        ordering = ["list_type", "employer_name", "document"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["list_type", "document"],
+                name="uniq_employer_sanction_list_document",
+            ),
+        ]
+        indexes = [
+            models.Index(fields=["document", "active"]),
+            models.Index(fields=["document_root", "active"]),
+        ]
+
+    def save(self, *args, **kwargs):
+        self.document = normalize_cnpj(self.document)
+        if self.document_type == self.DocumentType.CNPJ:
+            self.document_root = extract_cnpj_root(self.document)
+        else:
+            self.document_root = ""
+        super().save(*args, **kwargs)
+
+    @property
+    def formatted_document(self) -> str:
+        if self.document_type == self.DocumentType.CNPJ:
+            return format_cnpj(self.document)
+        digits = self.document
+        if len(digits) == 11:
+            return f"{digits[:3]}.{digits[3:6]}.{digits[6:9]}-{digits[9:]}"
+        return digits
+
+    def __str__(self):
+        return f"[{self.get_list_type_display()}] {self.employer_name or self.formatted_document}"

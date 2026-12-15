@@ -193,6 +193,11 @@ def submission_create_view(request: HttpRequest) -> HttpResponse:
                 messages.success(
                     request, f"Processo {submission.processo_sei} cadastrado com sucesso."
                 )
+            sanction_alert = next(
+                (a for a in intake.alerts if a.code == "EMPLOYER_SANCTION"), None
+            )
+            if sanction_alert is not None:
+                messages.warning(request, f"⚠️ {sanction_alert.message}")
             return redirect("submission-detail", submission_id=submission.id)
     else:
         form = SubmissionIntakeForm(operational_edital=request.operational_edital)
@@ -206,7 +211,10 @@ def submission_create_view(request: HttpRequest) -> HttpResponse:
 def submission_detail_view(request: HttpRequest, submission_id: int) -> HttpResponse:
     """Exibição detalhada de um processo, atribuições, anomalias e histórico."""
     submission = enforce_submission_access(request, submission_id)
-    alerts = SubmissionAnomalyDetector.check_submission(submission)
+    all_alerts = SubmissionAnomalyDetector.check_submission(submission)
+    # Sanção federal ganha banner dedicado; removida da lista genérica para não duplicar.
+    alerts = [a for a in all_alerts if a.code != "EMPLOYER_SANCTION"]
+    sanction = next((a for a in all_alerts if a.code == "EMPLOYER_SANCTION"), None)
     assignment_history = submission.assignments.select_related("analyst", "assigned_by").order_by(
         "-assigned_at"
     )
@@ -228,6 +236,7 @@ def submission_detail_view(request: HttpRequest, submission_id: int) -> HttpResp
     context = {
         "submission": submission,
         "alerts": alerts,
+        "sanction": sanction,
         "assignment_history": assignment_history,
         "assignment_form": assignment_form,
         "duplicate_winner": duplicate_winner,

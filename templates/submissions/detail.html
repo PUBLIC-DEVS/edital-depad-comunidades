@@ -50,6 +50,18 @@
         </div>
     {% endif %}
 
+    {% if sanction %}
+        <section role="alert" class="rounded-lg border-2 border-red-600 bg-red-50 p-4 text-red-900 shadow-xs">
+            <h2 class="font-bold text-sm">⛔ CNPJ EM LISTA RESTRITIVA FEDERAL (LISTA NEGRA)</h2>
+            <p class="text-xs mt-1">{{ sanction.message }}</p>
+            <ul class="mt-2 space-y-1 text-xs">
+                {% for detail in sanction.details %}
+                    <li class="pl-2 border-l-2 border-red-300">{{ detail }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
     {% if restricted %}
         <section role="alert" class="rounded-lg border-2 border-red-600 bg-red-50 p-4 text-red-900 shadow-xs">
             <h2 class="font-bold text-sm">⛔ CONTRATO VIGENTE / PARTICIPAÇÃO BLOQUEADA</h2>

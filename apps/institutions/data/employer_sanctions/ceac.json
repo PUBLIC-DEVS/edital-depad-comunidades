@@ -1,0 +1,136 @@
+{
+  "list_type": "CEAC",
+  "list_label": "Ajustamento de Conduta (CEAC)",
+  "source_reference": "Atualização periódica de 18 de novembro de 2026.",
+  "source_file": "2026_0021.pdf",
+  "generated_at": "2026-12-15T15:00:06.741785+00:00",
+  "count": 14,
+  "entries": [
+    {
+      "document": "05078415000100",
+      "document_type": "CNPJ",
+      "document_root": "05078415",
+      "employer_name": "AGROPECUARIA RIO ARATAU LTDA.",
+      "uf": "PA",
+      "action_year": "2021",
+      "establishment": "FAZENDA ARATAÚ, RODOVIA BR 230,KM 206, NOVO REPARTIMENTO/PA"
+    },
+    {
+      "document": "36617601904",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ALAIR RIBEIRO FERNANDES",
+      "uf": "MS",
+      "action_year": "2024",
+      "establishment": "FAZENDA SÃO FRANCISCO, ZONA RURAL, BONITO/MS"
+    },
+    {
+      "document": "34959831634",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "ANTONIO ALVES DE FREITAS",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "CÓRREGO CABECEIRA DO CACHOEIRÃO S/N, ZONA RURAL, SIMONÉSIA/MG"
+    },
+    {
+      "document": "00211620181",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "CARLOS ALBERTO TAVARES OLIVA",
+      "uf": "MS",
+      "action_year": "2025",
+      "establishment": "FAZENDA REBOJO, CORUMBÁ/MS"
+    },
+    {
+      "document": "19079237000138",
+      "document_type": "CNPJ",
+      "document_root": "19079237",
+      "employer_name": "COINBRA - CONSTRUTORA E INCORPORADORA BRASILEIRA SOCIED",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "RUA ROSA VIEIRA, 249-309, LOTEAMENTO LEONOR, PRAIA DO POÇO, CABEDELO/PB"
+    },
+    {
+      "document": "05776652000136",
+      "document_type": "CNPJ",
+      "document_root": "05776652",
+      "employer_name": "CONSTRUTORA ITALIANA S.A.",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": ""
+    },
+    {
+      "document": "30421632000270",
+      "document_type": "CNPJ",
+      "document_root": "30421632",
+      "employer_name": "CONSTRUTORA NEO LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "OBRA DO EMPREENDIMENTO RIO BAY NEO, AVENIDA OCEANO ATLANTICO, QUADRA 11, LOTE 3ª, INTERMARES, CABEDELO/PB"
+    },
+    {
+      "document": "09578064000149",
+      "document_type": "CNPJ",
+      "document_root": "09578064",
+      "employer_name": "EAJ ENGENHARIA LTDA",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "RUA JOÃO RUFINO DE SOUZA, 260, 1º ANDAR, FRENTE, CENTRO, NOSSA SENHORA DO Ó, IPOJUCA/PE"
+    },
+    {
+      "document": "18568718000144",
+      "document_type": "CNPJ",
+      "document_root": "18568718",
+      "employer_name": "F T S CONSTRUTORA LTDA",
+      "uf": "PI",
+      "action_year": "2026",
+      "establishment": "MALHADA VERMELHA, ZONA RURAL, FRANCINÓPOLIS/PI"
+    },
+    {
+      "document": "07693988000160",
+      "document_type": "CNPJ",
+      "document_root": "07693988",
+      "employer_name": "FRF CONSTRUCOES LTDA",
+      "uf": "PE",
+      "action_year": "2024",
+      "establishment": "ALOJAMENTOS LOCALIZADOS NA RUA SILVINO ALVES DA SILVA, 191, 1º ANDAR E RUA PEDRO SERAFIM DE SOUZA, 215-B, 1º ANDAR, NOSSA SENHORA DO Ó, IPOJUCA/PE"
+    },
+    {
+      "document": "18510965668",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "JOSE CUSTODIO RIBEIRO",
+      "uf": "MG",
+      "action_year": "2025",
+      "establishment": "SÍTIO SERRA/RIO DO PEIXE, S/N, ZONA RURAL, CAMPESTRE/MG"
+    },
+    {
+      "document": "31085644000153",
+      "document_type": "CNPJ",
+      "document_root": "31085644",
+      "employer_name": "KANT ENGENHARIA LTDA",
+      "uf": "PB",
+      "action_year": "2025",
+      "establishment": "OBRA DO EMPREENDIMENTO LAGO MALAWY, RUA SANTA CAVALCANTE, Nº 638, LOTEAMENTO LEONOR, PRAIA DO POÇO, CABEDELO/PB."
+    },
+    {
+      "document": "12366476000120",
+      "document_type": "CNPJ",
+      "document_root": "12366476",
+      "employer_name": "R.B.O PARTICIPACOES LTDA",
+      "uf": "PR",
+      "action_year": "2024",
+      "establishment": "FAZENDA CANAÃ, RDV. DEPUTADO BRANCO MENDES, S/N, SANTA INÊS/PR"
+    },
+    {
+      "document": "24636584015",
+      "document_type": "CPF",
+      "document_root": "",
+      "employer_name": "TOMAS ANDRZEJEWSKI",
+      "uf": "MT",
+      "action_year": "2022",
+      "establishment": "FAZENDA ALTO GUAPORÉ, ZONA RURAL, VILA BELA DA SANTÍSSIMA TRINDADE-MT"
+    }
+  ]
+}
