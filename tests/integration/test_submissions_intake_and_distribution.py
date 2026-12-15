@@ -156,6 +156,54 @@ class TestSubmissionsIntakeAndDistribution:
         response_exc = client.get(reverse("submission-anomalies"))
         assert response_exc.status_code == 200
 
+    def test_duplicates_only_filter(self, client, setup_data):
+        from tests.operational_helpers import publish_fixture
+
+        import datetime
+
+        base = setup_data["now"] - datetime.timedelta(days=1)
+        # Duas inscrições do mesmo CNPJ (grupo de duplicidade) + uma de CNPJ distinto.
+        dup1 = Submission.objects.create(
+            edital=setup_data["edital"],
+            institution=setup_data["inst"],
+            processo_sei="71000.DUP1/2024",
+            received_at=base,
+            municipality=setup_data["mun"],
+            workflow_status=Submission.WorkflowStatus.RECEIVED,
+        )
+        dup2 = Submission.objects.create(
+            edital=setup_data["edital"],
+            institution=setup_data["inst"],
+            processo_sei="71000.DUP2/2024",
+            received_at=base + datetime.timedelta(hours=1),
+            municipality=setup_data["mun"],
+            workflow_status=Submission.WorkflowStatus.RECEIVED,
+        )
+        solo_inst = Institution.objects.create(
+            cnpj="45997418000153", name="OSC Solo", municipality=setup_data["mun"]
+        )
+        solo = Submission.objects.create(
+            edital=setup_data["edital"],
+            institution=solo_inst,
+            processo_sei="71000.SOLO/2024",
+            received_at=base,
+            municipality=setup_data["mun"],
+            workflow_status=Submission.WorkflowStatus.RECEIVED,
+        )
+
+        publish_fixture(setup_data["edital"])
+        client.force_login(setup_data["distrib"])
+
+        # Sem filtro: todas aparecem.
+        all_body = client.get(reverse("submission-list")).content.decode()
+        assert solo.processo_sei in all_body
+
+        # Com dup=1: só as duplicadas (1º ao último do grupo), sem a solo.
+        body = client.get(reverse("submission-list"), {"dup": "1"}).content.decode()
+        assert dup1.processo_sei in body
+        assert dup2.processo_sei in body
+        assert solo.processo_sei not in body
+
     def test_vacancy_range_and_matriz_filial_anomaly_alerts(self, setup_data):
         filial_inst = Institution.objects.create(
             cnpj="00000000000272",

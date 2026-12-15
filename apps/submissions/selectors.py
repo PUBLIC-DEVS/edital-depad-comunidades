@@ -40,10 +40,23 @@ def operational_process_context(request, *, distribute=True):
             | Q(institution__name__icontains=search)
             | Q(institution__cnpj__icontains=search)
         )
+    # CNPJs com mais de uma inscrição no edital (grupos de duplicidade).
+    duplicate_cnpjs = {
+        row["institution__cnpj"]
+        for row in Submission.objects.filter(edital=edital)
+        .values("institution__cnpj")
+        .annotate(total=Count("id"))
+        .filter(total__gt=1)
+    }
     filters = {
         key: request.GET.get(key, "").strip()
         for key in ("status", "group", "analyst", "uf", "municipality")
     }
+    # Filtro "somente duplicadas": mostra todos os registros do 1º ao último de
+    # cada grupo de CNPJ duplicado no edital.
+    dup_filter = request.GET.get("dup", "").strip()
+    if dup_filter:
+        qs = qs.filter(institution__cnpj__in=duplicate_cnpjs or [""])
     if filters["status"]:
         qs = qs.filter(workflow_status=filters["status"])
     if filters["group"]:
@@ -58,9 +71,14 @@ def operational_process_context(request, *, distribute=True):
         qs = qs.filter(municipality__state=filters["uf"].upper())
     if filters["municipality"]:
         qs = qs.filter(municipality__name__icontains=filters["municipality"])
-    page = Paginator(qs.order_by("received_at", "processo_sei"), 25).get_page(
-        request.GET.get("page")
+    # Ordena por CNPJ quando filtrando duplicadas, para agrupar visualmente cada
+    # conjunto (1º registro e suas duplicatas) em sequência.
+    order = (
+        ("institution__cnpj", "received_at", "processo_sei")
+        if dup_filter
+        else ("received_at", "processo_sei")
     )
+    page = Paginator(qs.order_by(*order), 25).get_page(request.GET.get("page"))
     # Sinalização da planilha de distribuição: vermelho = contrato vigente
     # (participação vedada, item 2.5.3), amarelo = CNPJ duplicado no edital.
     restricted_cnpjs = set(
@@ -68,13 +86,6 @@ def operational_process_context(request, *, distribute=True):
             "cnpj", flat=True
         )
     )
-    duplicate_cnpjs = {
-        row["institution__cnpj"]
-        for row in Submission.objects.filter(edital=edital)
-        .values("institution__cnpj")
-        .annotate(total=Count("id"))
-        .filter(total__gt=1)
-    }
     for sub in page:
         sub.operational_status = STATUS_LABELS.get(sub.workflow_status, "Registro histórico")
         sub.operational_analyst = (
@@ -92,6 +103,8 @@ def operational_process_context(request, *, distribute=True):
         "edital": edital,
         "page_obj": page,
         "search_query": search,
+        "dup_filter": dup_filter,
+        "duplicate_count": len(duplicate_cnpjs),
         **{f"{key}_filter": value for key, value in filters.items()},
         "workflow_statuses": STATUS_LABELS.items(),
         "total_count": page.paginator.count,
