@@ -104,6 +104,39 @@ class TestReviewsAndDiligenceIntegration:
         assert "Data de Encaminhamento" in det_html
         assert "Hora de Encaminhamento" in det_html
 
+    def test_review_queue_shows_only_inaptas(self, client, setup_data):
+        """A fila de revisão exibe apenas análises inaptas; aptas não aparecem."""
+        edital = setup_data["sub"].edital
+        mun = Municipality.objects.get(ibge_code="3550308")
+        now = timezone.now()
+        inst_apta = Institution.objects.create(
+            cnpj="11444777000161", name="OSC Apta", municipality=mun
+        )
+        sub_apta = Submission.objects.create(
+            edital=edital,
+            institution=inst_apta,
+            processo_sei="71000.999/2024",
+            received_at=now,
+            municipality=mun,
+            workflow_status=Submission.WorkflowStatus.ASSIGNED,
+        )
+        Assignment.objects.create(
+            submission=sub_apta,
+            analyst=setup_data["analyst"],
+            assigned_by=setup_data["coord"],
+            status=Assignment.Status.ACTIVE,
+        )
+        eval_apta = EvaluationService.start_evaluation(sub_apta, analyst=setup_data["analyst"])
+        CheckResult.objects.filter(evaluation=eval_apta).update(status=CheckResult.Status.ATENDE)
+        EvaluationService.conclude_evaluation(eval_apta, actor=setup_data["analyst"])
+        eval_apta.refresh_from_db()
+        assert eval_apta.result == Evaluation.Result.APTA
+
+        client.force_login(setup_data["reviewer"])
+        html = client.get(reverse("review-list") + "?status=").content.decode("utf-8")
+        assert "71000.333/2024" in html  # inapta aparece
+        assert "71000.999/2024" not in html  # apta não aparece
+
     def test_review_item_decision_agreement_and_divergence(self, setup_data):
         review = setup_data["review"]
         check_result = CheckResult.objects.get(evaluation=review.evaluation)

@@ -13,7 +13,7 @@ from apps.accounts.permissions import RolePermissionPolicy, require_role
 from apps.editais.operational import operational_edital_required
 from apps.evaluations.analysis_guide import guide_for
 from apps.evaluations.assessment import blocking_results, definition_rows
-from apps.evaluations.models import CheckResult
+from apps.evaluations.models import CheckResult, Evaluation
 from apps.evaluations.validation_rules import ValidationRuleEvaluator
 from apps.numbering import to_roman
 from apps.reviews.forms import DiligenceCreateForm, DiligenceResponseForm, ReviewConcludeForm
@@ -33,7 +33,10 @@ def review_list_view(request: HttpRequest) -> HttpResponse:
     search = request.GET.get("q", "").strip()
 
     qs = (
-        Review.objects.filter(submission__edital=request.operational_edital)
+        Review.objects.filter(
+            submission__edital=request.operational_edital,
+            evaluation__result=Evaluation.Result.INAPTA,
+        )
         .select_related(
             "submission",
             "submission__institution",
