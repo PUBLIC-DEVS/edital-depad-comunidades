@@ -237,7 +237,10 @@ def test_validators_are_support_alerts(domain):
     evaluation.refresh_from_db()
     assert evaluation.result == "APTA"
     assert evaluation.status == "COMPLETED"
-    assert Review.objects.exists()
+    # Apta dispensa revisão: segue direto ao ranking, sem criar tarefa de revisão.
+    assert not Review.objects.exists()
+    domain["sub"].refresh_from_db()
+    assert domain["sub"].workflow_status == "ELIGIBLE_FOR_RANKING"
 
 
 @pytest.mark.parametrize(

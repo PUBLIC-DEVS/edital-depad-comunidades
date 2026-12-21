@@ -233,13 +233,25 @@ class WorkflowService:
     def on_evaluation_completed(cls, evaluation: Evaluation, actor: User) -> None:
         """Chamado quando o analista conclui sua avaliação documental.
 
-        Cria automaticamente a tarefa de revisão para que o revisor aprove ou divirja.
+        - Análise APTA: dispensa revisão e segue direto para elegibilidade ao ranking.
+        - Análise INAPTA: cria a tarefa de revisão para o revisor confirmar ou divergir.
         """
         submission = evaluation.submission
 
         if evaluation.result not in (Evaluation.Result.APTA, Evaluation.Result.INAPTA):
             raise ValidationError("Análise em andamento não pode ser concluída.")
-        # Toda análise concluída (apta ou inapta) passa pela revisão.
+
+        # Aptas não passam pela revisão: vão direto para "Elegível para Ranking".
+        if evaluation.result == Evaluation.Result.APTA:
+            cls.transition(
+                submission=submission,
+                target_status=Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
+                actor=actor,
+                reason="Análise concluída APTA — dispensada de revisão, encaminhada ao ranking.",
+            )
+            return
+
+        # Inaptas passam pela revisão.
         cls.transition(
             submission=submission,
             target_status=Submission.WorkflowStatus.PENDING_REVIEW,
