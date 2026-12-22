@@ -28,6 +28,12 @@
     <button class="btn-primary" type="submit">Assumir revisão</button>
    </form>
    {% endif %}
+   {% if can_reopen %}
+   <form method="post" action="{% url 'review-reopen' review.pk %}" onsubmit="return confirm('Reabrir esta revisão concluída? O processo volta para Pendente de Revisão e as decisões já tomadas são preservadas.');">
+    {% csrf_token %}
+    <button class="btn-secondary" type="submit">Reabrir revisão</button>
+   </form>
+   {% endif %}
   </div>
 
   <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-100 text-xs">

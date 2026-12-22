@@ -131,6 +131,24 @@ class RolePermissionPolicy:
             return review.reviewer_id == user.pk
         return False
 
+    @staticmethod
+    def can_reopen_review(user: User, review: Review) -> bool:
+        """Quem pode reabrir uma revisão concluída para correção.
+
+        O revisor responsável pela revisão pode reabrir a própria; coordenação e
+        administração também. A reabertura em si ainda é restrita pelas regras de
+        ReviewService.reopen_review (apenas revisões concluídas, processo não ranqueado).
+        """
+        if not user.is_authenticated:
+            return False
+        if user.is_superuser:
+            return True
+        if user.role in {User.Role.COORDENADOR, User.Role.ADMINISTRADOR}:
+            return True
+        if user.role == User.Role.REVISOR:
+            return review.reviewer_id == user.pk
+        return False
+
 
 class ScopedQuerySetSelector:
     """Centraliza a segregação de escopo de dados no banco de dados por usuário logado."""

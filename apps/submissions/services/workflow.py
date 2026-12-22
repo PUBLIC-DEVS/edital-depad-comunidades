@@ -63,6 +63,7 @@ class WorkflowService:
         Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING: {
             Submission.WorkflowStatus.RANKED,
             Submission.WorkflowStatus.INELIGIBLE,
+            Submission.WorkflowStatus.PENDING_REVIEW,  # Reabertura de revisão concluída
             Submission.WorkflowStatus.PENDING_DILIGENCE,
             Submission.WorkflowStatus.CLOSED,
         },
@@ -73,6 +74,7 @@ class WorkflowService:
         Submission.WorkflowStatus.INELIGIBLE: {
             Submission.WorkflowStatus.RECEIVED,  # Formal pre-analysis restriction release
             Submission.WorkflowStatus.PENDING_DILIGENCE,  # Fase recursal / esclarecimento
+            Submission.WorkflowStatus.PENDING_REVIEW,  # Reabertura de revisão concluída
             Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,  # Provimento de recurso
             Submission.WorkflowStatus.CLOSED,
         },

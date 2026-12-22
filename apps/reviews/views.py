@@ -95,12 +95,16 @@ def review_detail_view(request: HttpRequest, review_id: int) -> HttpResponse:
     )
 
     evaluation = review.evaluation
+    # Revisor pode CONSULTAR revisões já concluídas por outros (somente leitura — a
+    # edição segue barrada por can_edit_review/enforce_edit). Só fica vedado abrir uma
+    # revisão PENDENTE em andamento que pertence a outro revisor.
     if (
         request.user.role == User.Role.REVISOR
         and review.reviewer_id not in (None, request.user.pk)
+        and review.status != Review.Status.COMPLETED
         and not request.user.is_superuser
     ):
-        raise PermissionDenied("Revisão atribuída a outro responsável.")
+        raise PermissionDenied("Revisão em andamento atribuída a outro responsável.")
     decisions_map = {d.check_result_id: d for d in review.item_decisions.all()}
     sections = {}
     rows = definition_rows(evaluation)
@@ -193,6 +197,10 @@ def review_detail_view(request: HttpRequest, review_id: int) -> HttpResponse:
         "conclude_form": conclude_form,
         "can_edit": can_edit,
         "can_claim": review.status == Review.Status.PENDING and review.reviewer_id is None,
+        "can_reopen": (
+            ReviewService.is_review_reopenable(review)
+            and RolePermissionPolicy.can_reopen_review(request.user, review)
+        ),
         "blocking_count": len(blocking_list),
         "resolved_blocking_count": len(blocking_list) - len(unresolved_checks),
         "unresolved_checks": unresolved_checks,
@@ -215,6 +223,23 @@ def review_claim_view(request, review_id):
         ReviewService.claim_review(review, request.user)
     except ValidationError as exc:
         messages.error(request, "; ".join(exc.messages))
+    return redirect("review-detail", review_id=review.pk)
+
+
+@login_required
+@require_role(User.Role.REVISOR, User.Role.COORDENADOR, User.Role.ADMINISTRADOR)
+@require_POST
+def review_reopen_view(request, review_id):
+    """Reabre uma revisão concluída para correção (preserva as decisões já tomadas)."""
+    review = get_object_or_404(Review, pk=review_id)
+    try:
+        ReviewService.reopen_review(review, request.user)
+        messages.success(
+            request,
+            "Revisão reaberta para correção. Ajuste os itens e conclua novamente.",
+        )
+    except (ValidationError, PermissionDenied) as exc:
+        messages.error(request, "; ".join(getattr(exc, "messages", [str(exc)])))
     return redirect("review-detail", review_id=review.pk)
 
 

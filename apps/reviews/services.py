@@ -44,6 +44,72 @@ class ReviewService:
         )
         return locked
 
+    # Estados finais de uma revisão concluída que ainda podem ser reabertos para correção.
+    REOPENABLE_SUBMISSION_STATES = {
+        Submission.WorkflowStatus.INELIGIBLE,
+        Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
+    }
+
+    @staticmethod
+    def is_review_reopenable(review: Review) -> bool:
+        """Indica (sem efeitos colaterais) se uma revisão concluída pode ser reaberta agora."""
+        if review.status != Review.Status.COMPLETED:
+            return False
+        return review.submission.workflow_status in ReviewService.REOPENABLE_SUBMISSION_STATES
+
+    @classmethod
+    @transaction.atomic
+    def reopen_review(cls, review: Review, actor: User) -> Review:
+        """Reabre uma revisão concluída, devolvendo-a a 'pendente' para correção.
+
+        Preserva as decisões item a item já tomadas pelo revisor — só zera o resultado
+        e o estado de conclusão — e devolve o processo para 'Pendente de Revisão'. Usada
+        quando a revisão foi concluída antes da hora (ex.: item impeditivo não resolvido).
+        """
+        from apps.accounts.permissions import RolePermissionPolicy
+
+        locked = (
+            Review.objects.select_for_update()
+            .select_related("submission", "evaluation")
+            .get(pk=review.pk)
+        )
+        if not RolePermissionPolicy.can_reopen_review(actor, locked):
+            raise PermissionDenied("Você não tem permissão para reabrir esta revisão.")
+        if locked.status != Review.Status.COMPLETED:
+            raise ValidationError("Apenas revisões concluídas podem ser reabertas.")
+
+        submission = Submission.objects.select_for_update().get(pk=locked.submission_id)
+        if submission.workflow_status not in cls.REOPENABLE_SUBMISSION_STATES:
+            raise ValidationError(
+                "A reabertura não é permitida no estágio atual do processo "
+                f"({submission.get_workflow_status_display()}). Solicite à coordenação."
+            )
+
+        previous_result = locked.preliminary_result
+        locked.status = Review.Status.PENDING
+        locked.preliminary_result = Review.PreliminaryResult.PENDING_DECISION
+        locked.completed_at = None
+        locked.save(update_fields=["status", "preliminary_result", "completed_at", "updated_at"])
+
+        WorkflowService.transition(
+            submission=submission,
+            target_status=Submission.WorkflowStatus.PENDING_REVIEW,
+            actor=actor,
+            reason="Reabertura da revisão para correção pelo responsável.",
+            metadata={"review_id": locked.id, "previous_result": previous_result},
+        )
+
+        AuditEvent.objects.create(
+            actor=actor,
+            entity_type="Review",
+            entity_id=str(locked.id),
+            action="REOPEN_REVIEW",
+            old_value=previous_result,
+            new_value=Review.PreliminaryResult.PENDING_DECISION,
+            metadata={"processo_sei": submission.processo_sei},
+        )
+        return locked
+
     @staticmethod
     def enforce_edit(review, actor):
         from apps.accounts.permissions import RolePermissionPolicy

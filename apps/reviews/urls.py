@@ -12,4 +12,5 @@ urlpatterns = [
         name="review-item-decision",
     ),
     path("<int:review_id>/concluir/", views.review_conclude_view, name="review-conclude"),
+    path("<int:review_id>/reabrir/", views.review_reopen_view, name="review-reopen"),
 ]
