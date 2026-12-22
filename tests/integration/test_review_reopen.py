@@ -91,14 +91,15 @@ def test_reopen_button_visible_to_coord_and_action_works(client, domain):
     assert domain["sub"].workflow_status == "PENDING_REVIEW"
 
 
-def test_completed_review_viewable_by_other_reviewer_but_pending_is_not(client, domain):
+def test_any_reviewer_can_view_reviews_regardless_of_owner(client, domain):
     ev, review = _completed_inapt_review(domain)
-    # Revisão concluída: outro revisor PODE consultar (somente leitura).
+    # Sem atribuição: outro revisor PODE consultar qualquer revisão (concluída...).
     client.force_login(domain["other_reviewer"])
     resp = client.get(reverse("review-detail", args=[review.pk]))
     assert resp.status_code == 200
-    assert "Reabrir revisão" not in resp.content.decode()  # revisor comum não reabre
-    # Reabre e deixa pendente com dono = reviewer: outro revisor NÃO pode abrir.
+    # Reabrir é mais restrito: revisor que não concluiu não vê o botão.
+    assert "Reabrir revisão" not in resp.content.decode()
+    # ... e também uma revisão pendente conduzida/concluída por outro revisor.
     ReviewService.reopen_review(review, domain["coord"])
     resp2 = client.get(reverse("review-detail", args=[review.pk]))
-    assert resp2.status_code == 403
+    assert resp2.status_code == 200

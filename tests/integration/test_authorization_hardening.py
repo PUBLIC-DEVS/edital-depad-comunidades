@@ -62,8 +62,10 @@ def review(domain):
     return ReviewService.claim_review(ev.review, domain["reviewer"])
 
 
-@pytest.mark.parametrize("role", ["other_reviewer", "analyst", "consulta"])
-def test_review_post_ownership_and_roles(client, domain, role):
+# Sem atribuição de revisor: o analista do próprio processo e o perfil de consulta
+# continuam barrados ao editar/concluir a revisão (403).
+@pytest.mark.parametrize("role", ["analyst", "consulta"])
+def test_review_post_blocked_for_analyst_and_consulta(client, domain, role):
     rev = review(domain)
     client.force_login(domain[role])
     response = client.post(
@@ -78,6 +80,18 @@ def test_review_post_ownership_and_roles(client, domain, role):
         ).status_code
         == 403
     )
+
+
+def test_any_reviewer_can_edit_any_review(client, domain):
+    # Qualquer revisor conduz qualquer revisão pendente, mesmo que outro a tenha assumido.
+    rev = review(domain)  # assumida por domain["reviewer"]
+    client.force_login(domain["other_reviewer"])
+    response = client.post(
+        reverse("review-item-decision", args=[rev.pk, rev.evaluation.check_results.get().pk]),
+        {"reviewer_status": "ATENDE", "justification": "Confere na revisão."},
+    )
+    assert response.status_code in (200, 302)
+    assert ReviewItemDecision.objects.exists()
 
 
 @pytest.mark.parametrize("role", ["other_reviewer", "analyst", "consulta"])

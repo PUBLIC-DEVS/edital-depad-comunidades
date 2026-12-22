@@ -1,5 +1,5 @@
 import pytest
-from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.exceptions import ValidationError
 from django.urls import reverse
 from django.utils import timezone
 
@@ -60,17 +60,14 @@ def test_start_requires_assigned_analyst_post(client, domain):
     assert Evaluation.objects.get().analyst == domain["analyst"]
 
 
-def test_review_claim_stale_competitor_and_ownership(domain):
+def test_review_claim_stale_competitor(domain):
     ev = complete(domain, "NAO_ATENDE")
     first, stale = Review.objects.get(pk=ev.review.pk), Review.objects.get(pk=ev.review.pk)
-    claimed = ReviewService.claim_review(first, domain["reviewer"])
+    ReviewService.claim_review(first, domain["reviewer"])
+    # Dois revisores "assumindo" ao mesmo tempo: o segundo (visão desatualizada) falha.
+    # (A edição em si não exige mais atribuição — qualquer revisor conduz qualquer revisão.)
     with pytest.raises(ValidationError):
         ReviewService.claim_review(stale, domain["other_reviewer"])
-    with pytest.raises(PermissionDenied):
-        ReviewService.record_item_decision(
-            claimed, ev.check_results.get().pk, True, actor=domain["other_reviewer"]
-        )
-    assert not ReviewItemDecision.objects.exists()
 
 
 def test_cross_process_review_item_rejected(domain):

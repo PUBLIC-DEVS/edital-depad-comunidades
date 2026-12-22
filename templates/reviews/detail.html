@@ -22,12 +22,6 @@
      {% endif %}
     </p>
    </div>
-   {% if can_claim %}
-   <form method="post" action="{% url 'review-claim' review.pk %}">
-    {% csrf_token %}
-    <button class="btn-primary" type="submit">Assumir revisão</button>
-   </form>
-   {% endif %}
    {% if can_reopen %}
    <form method="post" action="{% url 'review-reopen' review.pk %}" onsubmit="return confirm('Reabrir esta revisão concluída? O processo volta para Pendente de Revisão e as decisões já tomadas são preservadas.');">
     {% csrf_token %}

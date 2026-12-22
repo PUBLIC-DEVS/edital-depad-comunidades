@@ -120,15 +120,20 @@ class RolePermissionPolicy:
 
     @staticmethod
     def can_edit_review(user: User, review: Review) -> bool:
-        """Revisor só pode editar sua própria revisão enquanto pendente."""
+        """Qualquer revisor pode conduzir qualquer revisão pendente.
+
+        Não há atribuição de revisor: qualquer REVISOR (além de coordenação e
+        administração) edita qualquer revisão enquanto ela estiver pendente. A única
+        restrição de integridade é que o analista do próprio processo não pode revisá-lo.
+        """
         if not user.is_authenticated:
             return False
-        if review.status != Review.Status.PENDING or review.reviewer_id is None:
+        if review.status != Review.Status.PENDING:
             return False
         if user.is_superuser or user.role in {User.Role.COORDENADOR, User.Role.ADMINISTRADOR}:
             return True
         if user.role == User.Role.REVISOR:
-            return review.reviewer_id == user.pk
+            return review.evaluation.analyst_id != user.pk
         return False
 
     @staticmethod
@@ -146,6 +151,8 @@ class RolePermissionPolicy:
         if user.role in {User.Role.COORDENADOR, User.Role.ADMINISTRADOR}:
             return True
         if user.role == User.Role.REVISOR:
+            # Reabrir uma revisão concluída é mais sensível que conduzi-la: fica restrito
+            # a quem a concluiu (além de coordenação/administração).
             return review.reviewer_id == user.pk
         return False
 

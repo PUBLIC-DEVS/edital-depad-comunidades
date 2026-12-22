@@ -58,9 +58,8 @@ def review_list_view(request: HttpRequest) -> HttpResponse:
         .order_by("created_at")
     )
 
-    if request.user.role == User.Role.REVISOR and not request.user.is_superuser:
-        qs = qs.filter(Q(reviewer=request.user) | Q(reviewer__isnull=True))
-
+    # Sem atribuição de revisor: todos os revisores veem a fila inteira e podem pegar
+    # qualquer processo. Por isso não há filtro por "dono" da revisão aqui.
     if status_filter:
         qs = qs.filter(status=status_filter)
     if search:
@@ -95,16 +94,10 @@ def review_detail_view(request: HttpRequest, review_id: int) -> HttpResponse:
     )
 
     evaluation = review.evaluation
-    # Revisor pode CONSULTAR revisões já concluídas por outros (somente leitura — a
-    # edição segue barrada por can_edit_review/enforce_edit). Só fica vedado abrir uma
-    # revisão PENDENTE em andamento que pertence a outro revisor.
-    if (
-        request.user.role == User.Role.REVISOR
-        and review.reviewer_id not in (None, request.user.pk)
-        and review.status != Review.Status.COMPLETED
-        and not request.user.is_superuser
-    ):
-        raise PermissionDenied("Revisão em andamento atribuída a outro responsável.")
+    # Não há atribuição de revisor: qualquer revisor/coordenação/administração (já
+    # restritos pelo @require_role) pode ABRIR qualquer revisão. A edição em si continua
+    # controlada por can_edit_review/enforce_edit (analista não revisa o próprio processo;
+    # revisão concluída é somente leitura).
     decisions_map = {d.check_result_id: d for d in review.item_decisions.all()}
     sections = {}
     rows = definition_rows(evaluation)
@@ -196,7 +189,6 @@ def review_detail_view(request: HttpRequest, review_id: int) -> HttpResponse:
         "req_sections": req_sections,
         "conclude_form": conclude_form,
         "can_edit": can_edit,
-        "can_claim": review.status == Review.Status.PENDING and review.reviewer_id is None,
         "can_reopen": (
             ReviewService.is_review_reopenable(review)
             and RolePermissionPolicy.can_reopen_review(request.user, review)

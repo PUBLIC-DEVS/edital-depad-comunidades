@@ -270,6 +270,10 @@ class ReviewService:
         review.preliminary_result = preliminary_result
         review.decision_notes = decision_notes
         review.completed_at = timezone.now()
+        # Como não há atribuição prévia, o revisor "responsável" registrado é quem conclui
+        # (quando ninguém havia assumido). Serve apenas de histórico de autoria.
+        if review.reviewer_id is None and actor is not None:
+            review.reviewer = actor
         review.save()
 
         submission = review.submission
