@@ -73,6 +73,24 @@ class DuplicateService:
         return cls.suppressed_duplicate_winner(submission) is not None
 
     @classmethod
+    def suppressed_pks_for_edital(cls, edital) -> set[int]:
+        """Conjunto de PKs de inscrições do edital que são duplicatas suprimidas.
+
+        Calcula de uma vez (uma consulta) todas as duplicatas que não prevalecem,
+        usando a mesma política/escopo do ranking oficial. Útil para filtrar listas
+        (ex.: esconder duplicatas da fila do analista) sem O(n) consultas por item.
+        """
+        subs = list(
+            Submission.objects.filter(edital=edital).select_related("institution")
+        )
+        resolution = cls.resolve_duplicates(
+            subs,
+            edital.duplicate_policy,
+            include_closed=edital.duplicate_scope == "ABSOLUTE",
+        )
+        return {s.pk for s in resolution.suppressed}
+
+    @classmethod
     def resolve_duplicates(
         cls,
         submissions: Iterable[Submission],

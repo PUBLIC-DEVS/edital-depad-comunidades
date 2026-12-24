@@ -106,6 +106,8 @@ def analysis_overview_view(request: HttpRequest) -> HttpResponse:
 @operational_edital_required
 def my_evaluations_view(request: HttpRequest) -> HttpResponse:
     """Lista as análises atribuídas ao analista logado."""
+    from apps.submissions.services.duplicates import DuplicateService
+
     # Garante isolamento estrito
     submissions = (
         ScopedQuerySetSelector.for_submissions(request.user)
@@ -117,6 +119,12 @@ def my_evaluations_view(request: HttpRequest) -> HttpResponse:
         )
         .distinct()
     )
+
+    # Duplicidade por CNPJ: só o 1º registro vale (não aceitamos retificação). As demais
+    # inscrições do mesmo CNPJ não devem aparecer para o analista — não podem ser
+    # analisadas (o início já é bloqueado) e serão excluídas do ranking.
+    suppressed = DuplicateService.suppressed_pks_for_edital(request.operational_edital)
+    submissions = [s for s in submissions if s.pk not in suppressed]
 
     evaluations_by_sub = {
         e.submission_id: e

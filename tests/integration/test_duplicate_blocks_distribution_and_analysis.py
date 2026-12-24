@@ -108,3 +108,29 @@ class TestDuplicateBlocksDistributionAndAnalysis:
         )
         ev = EvaluationService.start_evaluation(first, analyst=data["analyst"])
         assert ev.pk
+
+    def test_suppressed_pks_for_edital(self, data):
+        pks = DuplicateService.suppressed_pks_for_edital(data["edital"])
+        assert pks == {data["second"].pk}
+
+    def test_my_evaluations_hides_suppressed_duplicate(self, client, data):
+        from django.urls import reverse
+
+        from apps.submissions.models import Assignment
+        from tests.operational_helpers import publish_fixture
+
+        publish_fixture(data["edital"])
+        # Mesmo já designados ao analista, a duplicata (2º registro) não deve aparecer.
+        for sub in (data["first"], data["second"]):
+            sub.workflow_status = Submission.WorkflowStatus.ASSIGNED
+            sub.save(update_fields=["workflow_status"])
+            Assignment.objects.create(
+                submission=sub,
+                analyst=data["analyst"],
+                assigned_by=data["distributor"],
+                status=Assignment.Status.ACTIVE,
+            )
+        client.force_login(data["analyst"])
+        html = client.get(reverse("my-evaluations")).content.decode()
+        assert "71000.001/2026" in html  # 1º registro (prevalece) aparece
+        assert "71000.002/2026" not in html  # duplicata suprimida fica escondida

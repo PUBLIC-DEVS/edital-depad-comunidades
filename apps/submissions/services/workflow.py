@@ -25,6 +25,10 @@ class InvalidWorkflowTransitionError(WorkflowError):
 class WorkflowService:
     """Orquestrador do ciclo de vida e transições de estado das inscrições."""
 
+    # Quantidade mínima de documentos não apresentados (DOC_NAO_APRESENTADO) que faz a
+    # análise INAPTA ser inaptada direto, sem passar por revisão.
+    AUTO_INELIGIBLE_MISSING_DOCS = 5
+
     # Matriz explícita de transições permitidas
     ALLOWED_TRANSITIONS: dict[str, set[str]] = {
         Submission.WorkflowStatus.RECEIVED: {
@@ -253,7 +257,27 @@ class WorkflowService:
             )
             return
 
-        # Inaptas passam pela revisão.
+        # Inaptas com muitos documentos ausentes são inaptadas direto, sem revisão:
+        # a ausência de 5+ documentos é motivo suficiente de inaptidão, dispensando o revisor.
+        from apps.evaluations.models import CheckResult
+
+        missing_docs = CheckResult.objects.filter(
+            evaluation=evaluation, status=CheckResult.Status.DOC_NAO_APRESENTADO
+        ).count()
+        if missing_docs >= cls.AUTO_INELIGIBLE_MISSING_DOCS:
+            cls.transition(
+                submission=submission,
+                target_status=Submission.WorkflowStatus.INELIGIBLE,
+                actor=actor,
+                reason=(
+                    f"Análise INAPTA com {missing_docs} documentos não apresentados "
+                    f"(≥ {cls.AUTO_INELIGIBLE_MISSING_DOCS}): inaptada automaticamente, "
+                    "dispensada de revisão."
+                ),
+            )
+            return
+
+        # Demais inaptas passam pela revisão.
         cls.transition(
             submission=submission,
             target_status=Submission.WorkflowStatus.PENDING_REVIEW,
