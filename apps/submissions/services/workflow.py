@@ -163,8 +163,12 @@ class WorkflowService:
             Submission.WorkflowStatus.ASSIGNED,
         }:
             raise ValidationError("Processo não está em estágio permitido para distribuição.")
-        if analyst.role != User.Role.ANALISTA:
-            raise ValidationError("Responsável deve ser analista.")
+        if not (
+            analyst.is_superuser
+            or analyst.role
+            in {User.Role.ANALISTA, User.Role.COORDENADOR, User.Role.ADMINISTRADOR}
+        ):
+            raise ValidationError("Responsável deve ser analista, coordenação ou administração.")
         from apps.submissions.services.duplicates import DuplicateService
         from apps.submissions.services.eligibility import ParticipationEligibilityService
 

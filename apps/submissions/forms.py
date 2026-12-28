@@ -374,8 +374,11 @@ class SingleAssignmentForm(forms.Form):
     """Formulário para atribuição ou redistribuição individual de um processo."""
 
     analyst = forms.ModelChoiceField(
-        queryset=User.objects.filter(role=User.Role.ANALISTA, is_active=True),
-        label="Analista Designado",
+        queryset=User.objects.filter(
+            role__in=[User.Role.ANALISTA, User.Role.COORDENADOR, User.Role.ADMINISTRADOR],
+            is_active=True,
+        ),
+        label="Responsável Designado",
         widget=forms.Select(attrs={"class": "form-select"}),
     )
     reason = forms.CharField(
@@ -391,8 +394,11 @@ class BulkAssignmentForm(forms.Form):
 
     selected_ids = forms.CharField(widget=forms.HiddenInput())
     analyst = forms.ModelChoiceField(
-        queryset=User.objects.filter(role=User.Role.ANALISTA, is_active=True),
-        label="Analista para Atribuição em Lote",
+        queryset=User.objects.filter(
+            role__in=[User.Role.ANALISTA, User.Role.COORDENADOR, User.Role.ADMINISTRADOR],
+            is_active=True,
+        ),
+        label="Responsável para Atribuição em Lote",
         widget=forms.Select(attrs={"class": "form-select"}),
     )
     reason = forms.CharField(

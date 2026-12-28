@@ -104,6 +104,36 @@ class TestWorkflowService:
         assert asgn2.status == Assignment.Status.ACTIVE
         assert sub.assigned_analyst == user2
 
+    def test_assign_to_coordination_or_admin(self, setup_data):
+        """Coordenação e administração também podem ser designadas como responsáveis."""
+        sub = setup_data["sub"]
+        coord = setup_data["coord"]
+        admin = User.objects.create_user(
+            username="admin_wf", email="adminwf@mds.gov.br", role=User.Role.ADMINISTRADOR
+        )
+
+        asgn = WorkflowService.assign_analyst(sub, coord, admin, reason="Coordenação analisa")
+        sub.refresh_from_db()
+        assert sub.assigned_analyst == coord
+        assert asgn.status == Assignment.Status.ACTIVE
+
+        asgn2 = WorkflowService.reassign_analyst(sub, admin, admin, reason="Admin assume")
+        sub.refresh_from_db()
+        assert sub.assigned_analyst == admin
+        assert asgn2.status == Assignment.Status.ACTIVE
+
+    def test_assign_rejects_non_operational_role(self, setup_data):
+        """Papéis sem atribuição operacional (ex.: CONSULTA) não podem ser responsáveis."""
+        from django.core.exceptions import ValidationError
+
+        sub = setup_data["sub"]
+        coord = setup_data["coord"]
+        consulta = User.objects.create_user(
+            username="consulta_wf", email="consultawf@mds.gov.br", role=User.Role.CONSULTA
+        )
+        with pytest.raises(ValidationError):
+            WorkflowService.assign_analyst(sub, consulta, coord)
+
     def test_diligence_lifecycle_disabled(self, setup_data):
         from django.core.exceptions import ValidationError
 
