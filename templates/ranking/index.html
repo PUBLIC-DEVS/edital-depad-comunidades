@@ -169,6 +169,69 @@
         </div>
     </div>
 
+    <!-- Registro de duplicidades (ao vivo): não entram na classificação final -->
+    {% if live and duplicate_records %}
+        <div class="table-wrapper" x-data="{ open: false }">
+            <button type="button" @click="open = !open"
+                    class="w-full flex items-center justify-between px-4 py-3 text-xs font-bold text-slate-700 bg-slate-50 border-b border-slate-200 hover:bg-slate-100">
+                <span>
+                    &#9888; Registro de inscrições duplicadas
+                    <span class="font-normal text-slate-500">({{ duplicate_records|length }}) — não entram na classificação final; vale o 1º registro</span>
+                </span>
+                <span x-text="open ? '&minus;' : '+'" class="text-base"></span>
+            </button>
+            <div x-show="open" x-cloak class="overflow-x-auto">
+                <table class="min-w-full text-left text-xs">
+                    <thead>
+                        <tr>
+                            <th class="px-4 py-3">Processo duplicado</th>
+                            <th class="px-4 py-3">Instituição / CNPJ</th>
+                            <th class="px-4 py-3">Recebimento</th>
+                            <th class="px-4 py-3">Situação</th>
+                            <th class="px-4 py-3">1º registro (vale)</th>
+                            <th class="px-4 py-3">Recebimento do 1º</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rec in duplicate_records %}
+                            <tr class="hover:bg-slate-50/80 transition">
+                                <td class="px-4 py-3 font-mono text-slate-500 line-through">
+                                    <a href="{% url 'submission-detail' submission_id=rec.duplicate.id %}" class="hover:underline">
+                                        {{ rec.duplicate.processo_sei }}
+                                    </a>
+                                </td>
+                                <td class="px-4 py-3">
+                                    <div class="font-medium text-slate-700">{{ rec.duplicate.institution.name }}</div>
+                                    <div class="text-[11px] text-slate-400 font-mono">{{ rec.duplicate.institution.cnpj }}</div>
+                                </td>
+                                <td class="px-4 py-3 whitespace-nowrap font-mono text-[11px] text-slate-500">
+                                    {{ rec.duplicate.received_at|date:"d/m/Y H:i" }}
+                                </td>
+                                <td class="px-4 py-3">
+                                    <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                                        Duplicidade suprimida
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3 font-semibold text-[#0248AB]">
+                                    {% if rec.winner %}
+                                        <a href="{% url 'submission-detail' submission_id=rec.winner.id %}" class="hover:underline font-mono">
+                                            {{ rec.winner.processo_sei }}
+                                        </a>
+                                    {% else %}
+                                        <span class="text-slate-400">—</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-4 py-3 whitespace-nowrap font-mono text-[11px] text-slate-500">
+                                    {% if rec.winner %}{{ rec.winner.received_at|date:"d/m/Y H:i" }}{% else %}—{% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+
     <!-- Modal for Generating New Snapshot (Coordinators/Admins) -->
     {% if can_generate %}
         <dialog x-ref="generateModal" class="p-6 rounded-xl shadow-xl border border-slate-200 max-w-md w-full backdrop:bg-slate-900/50">

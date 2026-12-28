@@ -210,3 +210,41 @@ class TestClassificationAndRankingService:
         assert RankingService.last_change_at(edital) is not None
         # Não gravou snapshot nenhum.
         assert RankingSnapshot.objects.filter(edital=edital).count() == 0
+
+    def test_live_duplicate_records(self, setup_data):
+        now = setup_data["now"]
+        edital = setup_data["edital"]
+        edital.duplicate_policy = Edital.DuplicatePolicy.KEEP_EARLIEST_SUBMISSION
+        edital.duplicate_scope = "ABSOLUTE"
+        edital.save(update_fields=["duplicate_policy", "duplicate_scope"])
+
+        first = Submission.objects.create(
+            edital=edital,
+            institution=setup_data["inst1"],
+            processo_sei="71000.301",
+            received_at=now - timezone.timedelta(hours=3),
+            municipality=setup_data["mun_normal"],
+            vagas_masculinas=10,
+            workflow_status=Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
+            target_group="G3",
+        )
+        # Mesma instituição (mesmo CNPJ), recebida depois → duplicata suprimida.
+        dup = Submission.objects.create(
+            edital=edital,
+            institution=setup_data["inst1"],
+            processo_sei="71000.302",
+            received_at=now - timezone.timedelta(hours=1),
+            municipality=setup_data["mun_normal"],
+            vagas_masculinas=10,
+            workflow_status=Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
+            target_group="G3",
+        )
+
+        records = RankingService.live_duplicate_records(edital)
+        assert len(records) == 1
+        assert records[0].duplicate.pk == dup.pk
+        assert records[0].winner.pk == first.pk
+        # A duplicata não entra na classificação ao vivo.
+        ranked = {e.submission.pk for e in RankingService.compute_live(edital)}
+        assert dup.pk not in ranked
+        assert first.pk in ranked

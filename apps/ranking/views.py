@@ -30,6 +30,7 @@ def ranking_view(request: HttpRequest) -> HttpResponse:
     entries = []
     live = False
     last_updated = None
+    duplicate_records = []
     if edital:
         if snapshot_id:
             # Visualização congelada de um snapshot histórico específico.
@@ -50,6 +51,7 @@ def ranking_view(request: HttpRequest) -> HttpResponse:
             live = True
             entries = RankingService.compute_live(edital, group_filter=group_filter)
             last_updated = RankingService.last_change_at(edital)
+            duplicate_records = RankingService.live_duplicate_records(edital)
 
     can_generate = bool(
         edital
@@ -63,6 +65,7 @@ def ranking_view(request: HttpRequest) -> HttpResponse:
         "entries": entries,
         "live": live,
         "last_updated": last_updated,
+        "duplicate_records": duplicate_records,
         "group_filter": group_filter,
         "target_groups": list(
             edital.target_groups.filter(active=True).values_list("code", flat=True)

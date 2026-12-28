@@ -272,8 +272,16 @@ class TestRankingFlowIntegration:
         assert "Classificação automática" in body
         assert "71000.101" in body
         assert "71000.102" in body
-        assert "71000.103" not in body  # duplicata suprimida
-        assert "71000.104" not in body  # em análise
+        assert "71000.104" not in body  # em análise: fora da classificação
+
+        # A duplicata NÃO entra no ranking (entries), mas aparece no registro de duplicidades.
+        ranked = {e.submission.processo_sei for e in res.context["entries"]}
+        assert "71000.103" not in ranked
+        records = res.context["duplicate_records"]
+        rec = next(r for r in records if r.duplicate.pk == s_dup.pk)
+        assert rec.winner.pk == s_a.pk
+        assert "Registro de inscrições duplicadas" in body
+        assert "71000.103" in body  # agora consta como registro
 
         # Exportação CSV ao vivo (sem snapshot).
         res_csv = client.get(reverse("ranking-export-live-csv"))

@@ -225,6 +225,41 @@ class RankingService:
         return entries
 
     @classmethod
+    def live_duplicate_records(cls, edital):
+        """Registro (ao vivo) das inscrições duplicadas e o 1º registro de cada CNPJ.
+
+        Somente leitura. Não entram na classificação final — servem apenas como
+        registro de transparência: cada duplicata apontando para o 1º registro
+        (o que vale / foi analisado de fato).
+        """
+        from types import SimpleNamespace
+
+        eligible = {"ELIGIBLE_FOR_RANKING", "RANKED"}
+        universe = list(
+            Submission.objects.filter(edital=edital).select_related("institution", "municipality")
+        )
+        duplicate_universe = (
+            universe
+            if edital.duplicate_scope == "ABSOLUTE"
+            else [s for s in universe if s.workflow_status in eligible]
+        )
+        resolution = DuplicateService.resolve_duplicates(
+            duplicate_universe,
+            edital.duplicate_policy,
+            include_closed=edital.duplicate_scope == "ABSOLUTE",
+        )
+        winners = {s.institution.cnpj: s for s in resolution.retained}
+        records = []
+        for sub in sorted(
+            resolution.suppressed,
+            key=lambda s: (s.institution.cnpj, s.received_at, s.processo_sei),
+        ):
+            records.append(
+                SimpleNamespace(duplicate=sub, winner=winners.get(sub.institution.cnpj))
+            )
+        return records
+
+    @classmethod
     def last_change_at(cls, edital):
         """Data da última alteração relevante à classificação neste edital."""
         from django.db.models import Max
