@@ -15,7 +15,11 @@
             <a href="{% url 'ranking-history' %}" class="btn-secondary text-xs">
                 Histórico de resultados
             </a>
-            {% if latest_snapshot.policy_metadata.eligible_statuses %}
+            {% if live %}
+                <a href="{% url 'ranking-export-live-csv' %}" class="btn-secondary text-xs text-emerald-800 border-emerald-300 hover:bg-emerald-50">
+                    &darr; Exportar CSV
+                </a>
+            {% elif latest_snapshot.policy_metadata.eligible_statuses %}
                 <a href="{% url 'ranking-export-csv' snapshot_id=latest_snapshot.id %}" class="btn-secondary text-xs text-emerald-800 border-emerald-300 hover:bg-emerald-50">
                     &darr; Exportar CSV Oficial
                 </a>
@@ -28,15 +32,31 @@
         </div>
     </div>
 
-    <!-- Active Snapshot Info Banner -->
-    {% if latest_snapshot %}
+    <!-- Banner de estado da classificação -->
+    {% if live %}
+        <div class="card p-4 bg-emerald-50/70 border-emerald-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs">
+            <div>
+                <span class="font-bold text-emerald-900 uppercase tracking-wider text-[11px] block">Classificação automática</span>
+                <span class="text-sm font-bold text-slate-900">Atualizada em tempo real conforme análises e revisões</span>
+                {% if last_updated %}
+                    <span class="text-slate-600 ml-2">última alteração em {{ last_updated|date:"d/m/Y H:i" }}</span>
+                {% endif %}
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="px-2.5 py-1 rounded text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                    &check; Em tempo real
+                </span>
+            </div>
+        </div>
+    {% elif latest_snapshot %}
         <div class="card p-4 bg-blue-50/70 border-blue-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs">
             <div>
-                <span class="font-bold text-[#171B55] uppercase tracking-wider text-[11px] block">Resultado publicado:</span>
+                <span class="font-bold text-[#171B55] uppercase tracking-wider text-[11px] block">Registro histórico (congelado):</span>
                 <span class="text-sm font-bold text-slate-900">{{ latest_snapshot.get_snapshot_type_display }}</span>
                 <span class="text-slate-600 ml-2">
                     ({{ latest_snapshot.created_at|date:"d/m/Y H:i" }})
                 </span>
+                <a href="?group={{ group_filter|urlencode }}" class="text-[#0248AB] font-semibold hover:underline ml-2">&larr; Voltar à classificação ao vivo</a>
             </div>
             <div class="flex items-center space-x-2">
                 <span class="px-2.5 py-1 rounded text-[11px] font-bold {% if latest_snapshot.policy_metadata.eligible_statuses %}bg-emerald-100 text-emerald-900 border border-emerald-300{% else %}bg-amber-100 text-amber-900 border border-amber-300{% endif %}">
@@ -50,7 +70,7 @@
         </div>
     {% else %}
         <div class="card p-4 bg-amber-50 border-amber-200 text-xs text-amber-900 flex justify-between items-center">
-            <span>Nenhum snapshot de ranking foi gerado ainda para este edital. Coordenadores podem gerar o snapshot oficial acima.</span>
+            <span>Snapshot não encontrado para este edital.</span>
         </div>
     {% endif %}
 

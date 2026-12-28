@@ -199,6 +199,90 @@ class TestRankingFlowIntegration:
         assert "71000.001" in content
         assert "71000.002" in content
 
+    def test_live_classification_without_snapshot(self, client, setup_data):
+        from apps.ranking.services import ClassificationService
+
+        edital = setup_data["edital"]
+        coord = setup_data["coord"]
+        now = setup_data["now"]
+
+        inst_a = Institution.objects.create(
+            cnpj="00000000000191", name="OSC Alpha", municipality=setup_data["mun_normal"]
+        )
+        inst_b = Institution.objects.create(
+            cnpj="00000000000272", name="OSC Beta", municipality=setup_data["mun_normal"]
+        )
+        inst_c = Institution.objects.create(
+            cnpj="00000000000353", name="OSC Gama", municipality=setup_data["mun_normal"]
+        )
+
+        s_a = Submission.objects.create(
+            edital=edital,
+            institution=inst_a,
+            processo_sei="71000.101",
+            received_at=now - timezone.timedelta(hours=2),
+            municipality=setup_data["mun_normal"],
+            vagas_masculinas=10,
+            vagas_solicitadas=10,
+            workflow_status=Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
+        )
+        s_b = Submission.objects.create(
+            edital=edital,
+            institution=inst_b,
+            processo_sei="71000.102",
+            received_at=now - timezone.timedelta(hours=1),
+            municipality=setup_data["mun_normal"],
+            vagas_masculinas=15,
+            vagas_solicitadas=15,
+            workflow_status=Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
+        )
+        # Duplicata da OSC Alpha (mais recente): deve ser suprimida ao vivo.
+        s_dup = Submission.objects.create(
+            edital=edital,
+            institution=inst_a,
+            processo_sei="71000.103",
+            received_at=now - timezone.timedelta(minutes=30),
+            municipality=setup_data["mun_normal"],
+            vagas_masculinas=10,
+            vagas_solicitadas=10,
+            workflow_status=Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
+        )
+        # Ainda em análise: não entra na classificação.
+        s_pending = Submission.objects.create(
+            edital=edital,
+            institution=inst_c,
+            processo_sei="71000.104",
+            received_at=now - timezone.timedelta(hours=3),
+            municipality=setup_data["mun_normal"],
+            vagas_masculinas=5,
+            vagas_solicitadas=5,
+            workflow_status=Submission.WorkflowStatus.UNDER_ANALYSIS,
+        )
+        for sub in (s_a, s_b, s_dup, s_pending):
+            ClassificationService.classify_and_update(sub)
+
+        client.force_login(coord)
+        res = client.get(reverse("ranking-index"))
+        assert res.status_code == 200
+        assert res.context["live"] is True
+        assert res.context["last_updated"] is not None
+        assert RankingSnapshot.objects.filter(edital=edital).count() == 0
+
+        body = res.content.decode("utf-8")
+        assert "Classificação automática" in body
+        assert "71000.101" in body
+        assert "71000.102" in body
+        assert "71000.103" not in body  # duplicata suprimida
+        assert "71000.104" not in body  # em análise
+
+        # Exportação CSV ao vivo (sem snapshot).
+        res_csv = client.get(reverse("ranking-export-live-csv"))
+        assert res_csv.status_code == 200
+        assert "text/csv" in res_csv["Content-Type"]
+        content = res_csv.content.decode("utf-8-sig")
+        assert "71000.101" in content
+        assert "71000.103" not in content
+
     def test_analyst_cannot_generate_snapshot(self, client, setup_data):
         analyst = setup_data["analyst"]
         edital = setup_data["edital"]

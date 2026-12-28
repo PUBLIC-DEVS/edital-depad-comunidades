@@ -27,26 +27,29 @@ def ranking_view(request: HttpRequest) -> HttpResponse:
     snapshot_id = request.GET.get("snapshot_id")
 
     latest_snapshot = None
+    entries = []
+    live = False
+    last_updated = None
     if edital:
         if snapshot_id:
+            # Visualização congelada de um snapshot histórico específico.
             if not snapshot_id.isdecimal():
                 raise Http404
             latest_snapshot = RankingSnapshot.objects.filter(edital=edital, id=snapshot_id).first()
+            if latest_snapshot:
+                qs = latest_snapshot.entries.select_related(
+                    "submission",
+                    "submission__institution",
+                    "submission__municipality",
+                ).order_by("target_group", "position")
+                if group_filter:
+                    qs = qs.filter(target_group=group_filter)
+                entries = list(qs)
         else:
-            latest_snapshot = (
-                RankingSnapshot.objects.filter(edital=edital).order_by("-created_at").first()
-            )
-
-    entries = []
-    if latest_snapshot:
-        qs = latest_snapshot.entries.select_related(
-            "submission",
-            "submission__institution",
-            "submission__municipality",
-        ).order_by("target_group", "position")
-        if group_filter:
-            qs = qs.filter(target_group=group_filter)
-        entries = list(qs)
+            # Padrão: classificação automática (ao vivo), sempre atualizada.
+            live = True
+            entries = RankingService.compute_live(edital, group_filter=group_filter)
+            last_updated = RankingService.last_change_at(edital)
 
     can_generate = bool(
         edital
@@ -58,6 +61,8 @@ def ranking_view(request: HttpRequest) -> HttpResponse:
         "edital": edital,
         "latest_snapshot": latest_snapshot,
         "entries": entries,
+        "live": live,
+        "last_updated": last_updated,
         "group_filter": group_filter,
         "target_groups": list(
             edital.target_groups.filter(active=True).values_list("code", flat=True)
@@ -121,6 +126,57 @@ def ranking_snapshots_history_view(request: HttpRequest) -> HttpResponse:
     )
 
 
+def _write_ranking_csv(response: HttpResponse, entries) -> HttpResponse:
+    writer = SafeCsvWriter(response, delimiter=";")
+    writer.writerow(
+        [
+            "Posição",
+            "Grupo",
+            "Processo SEI",
+            "Instituição",
+            "CNPJ",
+            "Município",
+            "UF",
+            "Recebimento",
+            "Vagas",
+            "Status de Qualificação",
+            "Duplicidade Suprimida",
+            "Critérios de Desempate",
+        ]
+    )
+    for entry in entries:
+        writer.writerow(
+            [
+                entry.position,
+                entry.target_group,
+                entry.snapshot_data.get("processo_sei", entry.submission.processo_sei),
+                entry.snapshot_data.get("institution", ""),
+                entry.snapshot_data.get("cnpj", ""),
+                entry.snapshot_data.get("municipality", ""),
+                entry.snapshot_data.get("state", ""),
+                entry.received_at.strftime("%d/%m/%Y %H:%M:%S"),
+                entry.total_vacancies,
+                entry.qualification_status,
+                "SIM" if entry.is_duplicate_suppressed else "NÃO",
+                entry.tie_breaker_notes,
+            ]
+        )
+    return response
+
+
+@login_required
+@require_role(User.Role.COORDENADOR, User.Role.ADMINISTRADOR, User.Role.CONSULTA, User.Role.REVISOR)
+@operational_edital_required
+def ranking_export_live_csv_view(request: HttpRequest) -> HttpResponse:
+    """Exporta a classificação automática (ao vivo) em CSV, sem snapshot."""
+    edital = request.operational_edital
+    entries = RankingService.compute_live(edital)
+    response = HttpResponse(content_type="text/csv; charset=utf-8-sig")
+    filename = f"classificacao_{edital.number}_{edital.year}_ao_vivo.csv"
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    return _write_ranking_csv(response, entries)
+
+
 @login_required
 @require_role(User.Role.COORDENADOR, User.Role.ADMINISTRADOR, User.Role.CONSULTA, User.Role.REVISOR)
 @operational_edital_required
@@ -143,41 +199,4 @@ def ranking_export_csv_view(request: HttpRequest, snapshot_id: int) -> HttpRespo
         f"ranking_{snapshot.edital.number}_{snapshot.edital.year}_{snapshot.snapshot_type}.csv"
     )
     response["Content-Disposition"] = f'attachment; filename="{filename}"'
-
-    writer = SafeCsvWriter(response, delimiter=";")
-    writer.writerow(
-        [
-            "Posição",
-            "Grupo",
-            "Processo SEI",
-            "Instituição",
-            "CNPJ",
-            "Município",
-            "UF",
-            "Recebimento",
-            "Vagas",
-            "Status de Qualificação",
-            "Duplicidade Suprimida",
-            "Critérios de Desempate",
-        ]
-    )
-
-    for entry in entries:
-        writer.writerow(
-            [
-                entry.position,
-                entry.target_group,
-                entry.snapshot_data.get("processo_sei", entry.submission.processo_sei),
-                entry.snapshot_data.get("institution", ""),
-                entry.snapshot_data.get("cnpj", ""),
-                entry.snapshot_data.get("municipality", ""),
-                entry.snapshot_data.get("state", ""),
-                entry.received_at.strftime("%d/%m/%Y %H:%M:%S"),
-                entry.total_vacancies,
-                entry.qualification_status,
-                "SIM" if entry.is_duplicate_suppressed else "NÃO",
-                entry.tie_breaker_notes,
-            ]
-        )
-
-    return response
+    return _write_ranking_csv(response, entries)

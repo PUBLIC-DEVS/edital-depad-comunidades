@@ -161,3 +161,52 @@ class TestClassificationAndRankingService:
 
         s_g3_first.refresh_from_db()
         assert s_g3_first.workflow_status == Submission.WorkflowStatus.RANKED
+
+    def test_compute_live_ranking_without_snapshot(self, setup_data):
+        now = setup_data["now"]
+        edital = setup_data["edital"]
+
+        s_first = Submission.objects.create(
+            edital=edital,
+            institution=setup_data["inst1"],
+            processo_sei="71000.201",
+            received_at=now - timezone.timedelta(hours=2),
+            municipality=setup_data["mun_normal"],
+            vagas_masculinas=10,
+            workflow_status=Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
+            target_group="G3",
+        )
+        s_second = Submission.objects.create(
+            edital=edital,
+            institution=setup_data["inst3"],
+            processo_sei="71000.202",
+            received_at=now - timezone.timedelta(hours=1),
+            municipality=setup_data["mun_normal"],
+            vagas_masculinas=15,
+            workflow_status=Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING,
+            target_group="G3",
+        )
+        s_not_eligible = Submission.objects.create(
+            edital=edital,
+            institution=setup_data["inst4"],
+            processo_sei="71000.203",
+            received_at=now - timezone.timedelta(hours=3),
+            municipality=setup_data["mun_normal"],
+            vagas_masculinas=5,
+            workflow_status=Submission.WorkflowStatus.UNDER_ANALYSIS,
+            target_group="G3",
+        )
+
+        entries = RankingService.compute_live(edital)
+        g3 = [e for e in entries if e.target_group == "G3"]
+        # Ordenado por recebimento; não-elegível fica de fora; sem persistir nada.
+        assert [e.submission.pk for e in g3] == [s_first.pk, s_second.pk]
+        assert g3[0].position == 1
+        assert g3[1].position == 2
+        assert all(e.submission.pk != s_not_eligible.pk for e in entries)
+        # Filtro por grupo inexistente devolve vazio.
+        assert RankingService.compute_live(edital, group_filter="G1") == []
+        # Data da última alteração disponível.
+        assert RankingService.last_change_at(edital) is not None
+        # Não gravou snapshot nenhum.
+        assert RankingSnapshot.objects.filter(edital=edital).count() == 0
