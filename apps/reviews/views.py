@@ -235,6 +235,22 @@ def review_reopen_view(request, review_id):
     return redirect("review-detail", review_id=review.pk)
 
 
+def _review_locked_message(review: Review, user: User) -> str:
+    """Mensagem amigável quando a revisão não pode mais ser editada/concluída.
+
+    Evita devolver um 403 cru quando o revisor abriu a revisão numa página antiga
+    (outra pessoa já concluiu) ou quando é o próprio analista do processo.
+    """
+    if review.status != Review.Status.PENDING:
+        return (
+            "Esta revisão já foi concluída e não pode ser alterada. "
+            "Se precisar ajustá-la, reabra-a para correção."
+        )
+    if review.evaluation.analyst_id == user.pk:
+        return "Você analisou este processo; a revisão precisa ser conduzida por outra pessoa."
+    return "Você não tem permissão para alterar esta revisão."
+
+
 @login_required
 @require_role(User.Role.REVISOR, User.Role.COORDENADOR, User.Role.ADMINISTRADOR)
 @require_POST
@@ -244,10 +260,11 @@ def review_item_decision_view(
     check_result_id: int,
 ) -> HttpResponse:
     """Salva decisão individual de confirmação ou divergência de um item."""
-    review = get_object_or_404(Review, id=review_id)
-    ReviewService.enforce_edit(review, request.user)
-    if review.status != Review.Status.PENDING:
-        messages.error(request, "Revisão já concluída não pode ser alterada.")
+    review = get_object_or_404(Review.objects.select_related("evaluation"), id=review_id)
+    try:
+        ReviewService.enforce_edit(review, request.user)
+    except PermissionDenied:
+        messages.warning(request, _review_locked_message(review, request.user))
         return redirect("review-detail", review_id=review.id)
 
     if request.method == "POST":
@@ -277,8 +294,12 @@ def review_item_decision_view(
 @require_POST
 def review_conclude_view(request: HttpRequest, review_id: int) -> HttpResponse:
     """Conclui a revisão e emite o parecer oficial."""
-    review = get_object_or_404(Review, id=review_id)
-    ReviewService.enforce_edit(review, request.user)
+    review = get_object_or_404(Review.objects.select_related("evaluation"), id=review_id)
+    try:
+        ReviewService.enforce_edit(review, request.user)
+    except PermissionDenied:
+        messages.warning(request, _review_locked_message(review, request.user))
+        return redirect("review-detail", review_id=review.id)
     if request.method == "POST":
         form = ReviewConcludeForm(request.POST, instance=review)
         if form.is_valid():

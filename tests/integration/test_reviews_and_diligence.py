@@ -201,6 +201,41 @@ class TestReviewsAndDiligenceIntegration:
         sub.refresh_from_db()
         assert sub.workflow_status == Submission.WorkflowStatus.ELIGIBLE_FOR_RANKING
 
+    def test_conclude_completed_review_redirects_instead_of_403(self, client, setup_data):
+        """Concluir/alterar uma revisão já concluída devolve mensagem amigável, não 403.
+
+        Cenário real: dois revisores abrem a mesma revisão pendente; um conclui e o
+        outro clica em "Finalizar" numa página antiga. Antes isso estourava 403 cru.
+        """
+        review = setup_data["review"]
+        review.status = Review.Status.COMPLETED
+        review.save(update_fields=["status"])
+        client.force_login(setup_data["reviewer"])
+
+        detail_url = reverse("review-detail", kwargs={"review_id": review.id})
+
+        res = client.post(
+            reverse("review-conclude", kwargs={"review_id": review.id}),
+            {"decision_notes": "tentativa tardia"},
+        )
+        assert res.status_code == 302
+        assert res.url == detail_url
+
+        cr = CheckResult.objects.filter(evaluation=setup_data["eval_obj"]).first()
+        res_item = client.post(
+            reverse(
+                "review-item-decision",
+                kwargs={"review_id": review.id, "check_result_id": cr.id},
+            ),
+            {"reviewer_status": "ATENDE", "justification": ""},
+        )
+        assert res_item.status_code == 302
+        assert res_item.url == detail_url
+
+        # A revisão permanece intacta (concluída), sem alteração indevida.
+        review.refresh_from_db()
+        assert review.status == Review.Status.COMPLETED
+
     def test_diligence_workflow_and_views_disabled(self, client, setup_data):
         sub = setup_data["sub"]
         client.force_login(setup_data["reviewer"])
